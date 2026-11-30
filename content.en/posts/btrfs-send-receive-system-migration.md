@@ -15,8 +15,8 @@ I have an Arch system that has followed me since my ThinkPad days. Years of accu
 rsync moves files, but it cannot carry three things that matter on btrfs:
 
 - Subvolume structure. My layout splits root, home, and caches across five sibling subvolumes (`@`, `@home`, `@var@cache`, `@var@log`, `@var@lib@docker`). After rsync they become plain directories; the subvolume boundaries are gone.
-- Data verification. Every btrfs block has a checksum. send/receive streams filesystem instructions, so the data is trustworthy the moment it lands — no post-copy comparison pass needed.
-- Compression. My drives are mounted with `compress-force=zstd`. send/receive preserves filesystem semantics instead of decompressing and recompressing at the target the way rsync would.
+- Data verification. Every btrfs block has a checksum. send/receive streams filesystem instructions, but you should still check that every subvolume arrived and spot-check important files.
+- Compression. My drives are mounted with `compress-force=zstd`. A regular send does not transmit compressed blocks directly. Use `--compressed-data` to skip decompression and recompression when the receiver supports writing compressed data directly.
 
 And since snapshots are copy-on-write, taking a read-only snapshot is near-instant while the system keeps running — that is what makes this an online migration.
 
@@ -52,36 +52,50 @@ compress-force=zstd,noatime,ssd,space_cache=v2
 ### 1. Mount source and target
 
 ```bash
-sudo mount -t btrfs -o compress-force=zstd,noatime,ssd,space_cache=v2 /dev/sda2 /tmp/src
-sudo mount -t btrfs -o compress-force=zstd,noatime,ssd,space_cache=v2 /dev/nvme0n1p4 /tmp/dst
+sudo mkdir -p /tmp/src /tmp/dst
+sudo mount -t btrfs -o compress-force=zstd,subvolid=5,noatime,ssd,space_cache=v2 /dev/sda2 /tmp/src
+sudo mount -t btrfs -o compress-force=zstd,subvolid=5,noatime,ssd,space_cache=v2 /dev/nvme0n1p4 /tmp/dst
 ```
+
+Mount both filesystems at their top level with `subvolid=5` so all five sibling subvolumes are visible. Substitute your own device names.
 
 ### 2. Take a read-only snapshot of every subvolume
 
 send only accepts read-only snapshots:
 
 ```bash
-for i in $(ls -d @* | grep -v _ub); do sudo btrfs subvolume snapshot -r $i ${i}_ro; done
+(
+  set -e
+  for subvol in @ @home @var@log @var@cache @var@lib@docker; do
+    sudo btrfs subvolume snapshot -r "/tmp/src/$subvol" "/tmp/src/${subvol}_ro"
+  done
+)
 ```
 
 ### 3. Send each one
 
 ```bash
-sudo btrfs send @_ro | sudo btrfs receive /tmp/dst
-sudo btrfs send @var@log_ro | sudo btrfs receive /tmp/dst
-sudo btrfs send @var@cache_ro | sudo btrfs receive /tmp/dst
-sudo btrfs send @var@lib@docker_ro | sudo btrfs receive /tmp/dst
+(
+  set -e -o pipefail
+  for subvol in @ @home @var@log @var@cache @var@lib@docker; do
+    sudo btrfs send "/tmp/src/${subvol}_ro" | sudo btrfs receive /tmp/dst
+  done
+)
 ```
+
+After all transfers finish, run `sudo btrfs subvolume list /tmp/dst` to check that all five `_ro` subvolumes arrived. Spot-check home files and dotfiles in `/tmp/dst/@home_ro`. If any step reports an error, fix it before continuing.
 
 ### 4. Promote the snapshots
 
-What receive produces are read-only subvolumes named `@_ro` and so on. Take a writable snapshot of each to get the real `@`, then delete the `_ro` intermediates:
+On the target disk, take a writable snapshot of each received subvolume. For example, restore `@home_ro` as `@home`. Keep the `_ro` copies until you have booted from the new disk and checked your data:
 
 ```bash
-for i in $(ls -d *_ro); do
-  sudo btrfs subvolume snapshot $i $(echo $i | cut -d '_' -f 1)
-  sudo btrfs subvolume delete $i
-done
+(
+  set -e
+  for subvol in @ @home @var@log @var@cache @var@lib@docker; do
+    sudo btrfs subvolume snapshot "/tmp/dst/${subvol}_ro" "/tmp/dst/$subvol"
+  done
+)
 ```
 
 ### 5. Replace UUIDs
