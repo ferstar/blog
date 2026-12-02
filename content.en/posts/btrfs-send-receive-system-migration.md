@@ -111,8 +111,17 @@ boot/grub/grub-btrfs.cfg      # btrfs snapshot boot menu
 
 ### 6. Handle the ESP and boot entry
 
+Mount the target drive’s EFI System Partition (ESP), check which device is mounted, then check the EFI file used in the example. Substitute the device and file path for your setup.
+
 ```bash
 sudo mount /dev/nvme0n1p1 /tmp/dst/@/boot/efi
+findmnt -no SOURCE,FSTYPE --mountpoint /tmp/dst/@/boot/efi
+sudo test -f /tmp/dst/@/boot/efi/EFI/BOOT/BOOTX64.EFI
+```
+
+Register the entry only after both checks pass. `efibootmgr -c` writes a firmware boot entry; it does not copy or install a loader. If the ESP is new, first install or restore a loader that can boot the migrated system and matches the target machine’s Secure Boot setup. Then register the actual EFI file path.
+
+```bash
 sudo efibootmgr -c -d /dev/nvme0n1 -p 1 -L "Arch" -l '\efi\boot\bootx64.efi'
 ```
 
@@ -123,8 +132,17 @@ sync
 sudo umount /tmp/dst/@/boot/efi
 sudo umount /tmp/dst
 reboot
-sudo efibootmgr -v   # verify the boot entry after reboot
 ```
+
+After rebooting, check:
+
+```bash
+sudo efibootmgr -v
+findmnt -no SOURCE,UUID /
+findmnt -no SOURCE,UUID --mountpoint /boot/efi
+```
+
+Compare the UUID for `/` with the target Btrfs UUID from step 5, and make sure `/boot/efi` is mounted from the target ESP. With the old drive still connected, firmware can fall back to it. Keep the old drive and snapshots until you have confirmed the new root and checked your data.
 
 ## Online migration costs and boundaries
 
@@ -138,7 +156,7 @@ Both migrations above were disk swaps on the same machine, which skips the harde
 
 - CPU vendor change (Intel ↔ AMD): swap the microcode package (`intel-ucode` / `amd-ucode`)
 - GPU vendor change: swap the graphics driver
-- Boot mode differences: the target machine's UEFI setup may differ (CSM off, Secure Boot state); create a new ESP if needed and re-register the boot entry
+- Boot mode differences: the target machine's UEFI setup may differ (CSM off, Secure Boot state); if you need a new ESP, install a loader on it before registering the boot entry
 
 Two improvements I plan to make next time:
 

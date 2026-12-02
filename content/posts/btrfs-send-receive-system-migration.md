@@ -109,8 +109,17 @@ boot/grub/grub-btrfs.cfg      # btrfs 快照引导菜单
 
 ### 6. 处理 ESP 和引导项
 
+挂载目标盘的 EFI 系统分区（ESP），先核对挂载来源，再检查下面示例用到的 EFI 文件。设备名和文件路径按实际情况替换。
+
 ```bash
 sudo mount /dev/nvme0n1p1 /tmp/dst/@/boot/efi
+findmnt -no SOURCE,FSTYPE --mountpoint /tmp/dst/@/boot/efi
+sudo test -f /tmp/dst/@/boot/efi/EFI/BOOT/BOOTX64.EFI
+```
+
+上面两项都确认后，再注册引导项。`efibootmgr -c` 只写固件引导项，不会复制或安装引导文件。如果 ESP 是新建的，先在目标盘安装或恢复能引导新系统、符合目标机 Secure Boot 设置的引导程序，再用实际存在的 EFI 路径注册。
+
+```bash
 sudo efibootmgr -c -d /dev/nvme0n1 -p 1 -L "Arch" -l '\efi\boot\bootx64.efi'
 ```
 
@@ -121,8 +130,17 @@ sync
 sudo umount /tmp/dst/@/boot/efi
 sudo umount /tmp/dst
 reboot
-sudo efibootmgr -v   # 重启后确认引导项
 ```
+
+重启后再查：
+
+```bash
+sudo efibootmgr -v
+findmnt -no SOURCE,UUID /
+findmnt -no SOURCE,UUID --mountpoint /boot/efi
+```
+
+把 `/` 的 UUID 和第 5 步记下的目标 Btrfs UUID 对一下，`/boot/efi` 也应挂在目标 ESP 上。旧盘还连着时，固件可能回退到旧盘；光看系统能起来不算切盘成功。确认根分区和数据无误后，再清理旧盘和快照。
 
 ## 在线迁移的代价和边界
 
@@ -136,7 +154,7 @@ sudo efibootmgr -v   # 重启后确认引导项
 
 - CPU 换厂商（Intel ↔ AMD）：microcode 包要换（`intel-ucode` / `amd-ucode`）
 - GPU 换厂商：显卡驱动要换
-- 引导方式差异：目标机 UEFI 设置不同（如 CSM 开关、Secure Boot 状态），必要时新建 ESP 分区并重新注册引导项
+- 引导方式差异：目标机 UEFI 设置不同（如 CSM 开关、Secure Boot 状态），必要时新建 ESP 分区，装好引导程序后再注册引导项
 
 另外两处在下次迁移时可以顺手改掉：
 
