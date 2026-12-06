@@ -12,7 +12,7 @@ Qwen4-35B-A3B 刚出，我就在测试机的单卡 RTX 4090 D（24,564 MiB，Ada
 
 ## 上游代码缺了什么
 
-翻了一遍上游仓库，当时只有两个拆散且未合并的 OPEN PR：`#7797` 做了几何维度泛化和 serve 启动校验，但已经和 main 冲突，且缺少 causal attention；`#7810` 单补了 causal block attention。
+翻了一遍上游仓库，当时只有两个拆开还没合进去的 PR：`#7797` 做了几何维度泛化和 serve 启动校验，但已经和 main 冲突，且缺少 causal attention；`#7810` 单补了 causal block attention。
 
 两者共同漏掉了一个核心环节：CUDA Prefill 阶段的 `block-input` tap 采集。Verifier 已经改为从 `mixed_`（HC mix 和 per-stream norm 之后、attention 之前的向量，层号映射 `id+1`，即 `[19,23,27,31,35] -> [20,24,28,32,36]`）采特征，但 CUDA Prefill 的 `run_impl` 和 `run_layer_major` 仍在采 post-layer residual 均值，而且 CLI 和 serve 也没把 `--draft-tap block-input` 透传给 Prefill。
 
@@ -32,7 +32,7 @@ Qwen4-35B-A3B 刚出，我就在测试机的单卡 RTX 4090 D（24,564 MiB，Ada
 
 ### 窗口剪枝与显存控制
 
-DFlash2 直接开 `--spec 8` 时，如果不加置信度剪枝，宽窗口 verify 的计算开销会抵消多接受的 token。配合 `--draft-conf 0.35` 剪掉低置信 draft 后，verify 代价明显下降。
+DFlash2 直接开 `--spec 8` 时，如果不做置信度剪枝，宽窗口 verify 的开销会把多接受那几个 token 的收益抵消掉。加上 `--draft-conf 0.35` 剪掉低置信 draft 后，verify 代价才压下来。
 
 显存方面，复用目标卡现有的 Q6_K NativeHead（`STRATA_DF2_HEAD=native`）和目标 embedding，不重复拷贝全词表 head；draft ring 固定 2048 滑窗，每个 slot 只占 20.16 MiB，不会随 262K 逻辑上下文线性增长。
 
@@ -72,7 +72,7 @@ PR `#7927` 提交后，社区开发者 `zacharyblasczyk` 在 RTX 5090（sm_120�
 | N=8 | 402.05 tok/s | 58.42 tok/s | 631.3 / 1,390.2 ms | 71.6% | - |
 | N=12 | 328.19 tok/s | - | - | 46.8% | 15 MiB |
 
-对 24 GB 显存来说，3 并发是零专家换出的甜点。到 4 并发时显存开始挤占专家权重，聚合吞吐先跌了一截；继续加到 8 并发虽然聚合能摸到 402 tok/s（wave2 达 428.8 tok/s），但 TTFT 已经拉得很长；12 并发直接顶到显存上限。
+对 24 GB 显存来说，3 并发正好卡在零专家换出的位置。到 4 并发时显存开始挤占专家权重，聚合吞吐先跌了一截；继续加到 8 并发虽然聚合能摸到 402 tok/s（wave2 达 428.8 tok/s），但 TTFT 已经拉得很长；12 并发直接顶到显存上限。
 
 最后现网定在 `parallel=3`（带 `clear_deferred` 修复）：idle 占 22,587 MiB，3 路满载 23,531 MiB，剩 1,033 MiB 余量，端到端 11.95 秒吐出 4,608 tokens，聚合 385.67 tok/s，没有串味。
 
