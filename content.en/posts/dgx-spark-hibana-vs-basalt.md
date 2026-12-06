@@ -26,11 +26,13 @@ Both engines ran on the same GB10 using the same RadixArk Qwen4-35B-A3B NVFP4 (`
 | :--- | :---: | :---: |
 | ~50 tokens (TTFT / decode) | 267 ms / 98.8 tok/s | 385 ms / 74.0 tok/s |
 | ~1.3K tokens (median of 3, TTFT / decode) | 494 ms / 99.5 tok/s | 225 ms / 92.1 tok/s |
+| ~1.3K tokens (effective prefill, input / TTFT) | 2,693 tok/s | 5,961 tok/s |
 | ~8.3K tokens (first uncached, TTFT / decode) | 2.06 s / 87.6 tok/s | 8.51 s / 84.5 tok/s |
+| ~8.3K tokens (effective prefill, input / TTFT) | 4,044 tok/s | 981 tok/s |
 | 2-way ~1.3K aggregate output (median of 2) | 110.4 tok/s | 113.0 tok/s |
 | GPU process memory | 31.2 GiB steady | 40.6 GiB ready, 42.4 GiB peak |
 
-Hibana's one clear bright spot is medium-prompt prefill: after a 1.53 s first run at 1.3K tokens, the next two runs brought median TTFT down to less than half of Basalt's. Re-sending the exact same 8.3K request also hit the in-process prefix cache (8,320 / 8,343 tokens), dropping TTFT to 562 ms.
+Hibana's one clear bright spot is medium-prompt prefill: after a 1.53 s first run at 1.3K tokens, the next two runs brought median TTFT down to less than half of Basalt's, with effective prefill more than double Basalt's. Re-sending the exact same 8.3K request also hit the in-process prefix cache (8,320 / 8,343 tokens), dropping TTFT to 562 ms.
 
 Everywhere else, it fell behind. Short 50-token requests were slower in both TTFT and decode; single-stream decode at 1.3K and 8.3K was slightly slower; 2-way aggregate throughput was essentially tied. The 8.51 s uncached 8.3K TTFT was dragged down by on-the-fly cubin compilation for the sparse NVFP4 kernel.
 

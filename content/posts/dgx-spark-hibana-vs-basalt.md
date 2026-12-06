@@ -24,11 +24,13 @@ description: "在 DGX Spark（GB10）上用同源 Qwen4-35B-A3B NVFP4 和 DFlash
 | :--- | :---: | :---: |
 | 约 50 token（TTFT / decode） | 267 ms / 98.8 tok/s | 385 ms / 74.0 tok/s |
 | 约 1.3K token（三次中位 TTFT / decode） | 494 ms / 99.5 tok/s | 225 ms / 92.1 tok/s |
+| 约 1.3K token（有效 prefill，输入 token / TTFT） | 2,693 tok/s | 5,961 tok/s |
 | 约 8.3K token（首次无缓存 TTFT / decode） | 2.06 s / 87.6 tok/s | 8.51 s / 84.5 tok/s |
+| 约 8.3K token（有效 prefill，输入 token / TTFT） | 4,044 tok/s | 981 tok/s |
 | 两路 1.3K 聚合输出（两轮中位数） | 110.4 tok/s | 113.0 tok/s |
 | GPU 进程内存 | 31.2 GiB 稳态 | 40.6 GiB 就绪，42.4 GiB 峰值 |
 
-Hibana 唯一拿得出手的是中短输入的 prefill：1.3K 首次跑完 1.53 s 后，后两次中位 TTFT 压到了 Basalt 的一半不到；重复发送同一条 8.3K 请求也能命中进程内前缀缓存（8,320 / 8,343 token），TTFT 降到 562 ms。
+Hibana 唯一拿得出手的是中短输入的 prefill：1.3K 首次跑完 1.53 s 后，后两次中位 TTFT 压到了 Basalt 的一半不到，有效 prefill 达到 Basalt 的两倍以上；重复发送同一条 8.3K 请求也能命中进程内前缀缓存（8,320 / 8,343 token），TTFT 降到 562 ms。
 
 除此之外基本全面落风。50 token 短请求的 TTFT 和 decode 都慢于 Basalt；1.3K 和 8.3K 的单路 decode 全都略慢；双路并发基本持平。8.3K 首次无缓存冲到 8 秒多，是因为请求期间触发了稀疏 NVFP4 内核的 cubin 编译。
 
