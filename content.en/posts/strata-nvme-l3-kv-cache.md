@@ -28,7 +28,7 @@ Phase 2 (`STRATA_SESSION_READ=async`) adapted `MFlashKV`'s fixed-chunk pipeline 
 
 We pre-allocate four aligned 4 MiB pinned staging slabs (16 MiB total). While `io_uring` reads the next chunk from NVMe, the current chunk runs CRC verification, populates the host pool, and issues `cudaMemcpyAsync` (GDN, PLE, indexer, and resident pages H2D) in parallel. State is published atomically only after all chunks pass verification.
 
-```mermaid
+{{< mermaid >}}
 flowchart LR
     NVMe["NVMe V1 Snapshot (4 MiB chunks)"] -->|"io_uring async read"| Slab["4x4 MiB Pinned Staging Slab"]
     Slab -->|"overlap with next chunk"| CRC["CRC Verify"]
@@ -36,7 +36,7 @@ flowchart LR
     CRC --> H2D["cudaMemcpyAsync H2D (GDN / PLE / Indexer / Resident)"]
     Host --> Publish["Atomic State Publish"]
     H2D --> Publish
-```
+{{< /mermaid >}}
 
 ## 120 Cold-Disk Benchmarks and a 1M Context Smoke Test
 

@@ -26,7 +26,7 @@ MiniMax 开源了 GPU 直连 NVMe 的 KV Cache 引擎 `MiniMax-AI/MFlashKV`，�
 
 内存里预分配固定 4 个 4 MiB（共 16 MiB）对齐的 pinned staging slab。这样下一块 NVMe 读盘就能和当前块的 CRC 校验、host pool 填充以及 `cudaMemcpyAsync`（GDN、PLE、indexer 和驻留页 H2D）并行重叠，全部校验通过后才原子发布状态。
 
-```mermaid
+{{< mermaid >}}
 flowchart LR
     NVMe["NVMe V1 Snapshot (4 MiB chunks)"] -->|"io_uring async read"| Slab["4x4 MiB Pinned Staging Slab"]
     Slab -->|"overlap with next chunk"| CRC["CRC Verify"]
@@ -34,7 +34,7 @@ flowchart LR
     CRC --> H2D["cudaMemcpyAsync H2D (GDN / PLE / Indexer / Resident)"]
     Host --> Publish["Atomic State Publish"]
     H2D --> Publish
-```
+{{< /mermaid >}}
 
 ## 120 次冷盘实测与 1M 上下文冒烟
 
