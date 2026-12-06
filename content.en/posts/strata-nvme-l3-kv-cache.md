@@ -28,6 +28,16 @@ Phase 2 (`STRATA_SESSION_READ=async`) adapted `MFlashKV`'s fixed-chunk pipeline 
 
 We pre-allocate four aligned 4 MiB pinned staging slabs (16 MiB total). While `io_uring` reads the next chunk from NVMe, the current chunk runs CRC verification, populates the host pool, and issues `cudaMemcpyAsync` (GDN, PLE, indexer, and resident pages H2D) in parallel. State is published atomically only after all chunks pass verification.
 
+```mermaid
+flowchart LR
+    NVMe["NVMe V1 Snapshot (4 MiB chunks)"] -->|"io_uring async read"| Slab["4x4 MiB Pinned Staging Slab"]
+    Slab -->|"overlap with next chunk"| CRC["CRC Verify"]
+    CRC --> Host["Host Pool Fill"]
+    CRC --> H2D["cudaMemcpyAsync H2D (GDN / PLE / Indexer / Resident)"]
+    Host --> Publish["Atomic State Publish"]
+    H2D --> Publish
+```
+
 ## 120 Cold-Disk Benchmarks and a 1M Context Smoke Test
 
 The test box is a single RTX 4090 D (24 GB VRAM), 125 GB RAM, and a KIOXIA EXCERIA PLUS G3 NVMe (4 MiB `O_DIRECT` sequential read 3,272 MiB/s, write 3,329 MiB/s), running `Qwen4-35B-A3B` (`UD-IQ3_XXS`) with `DFlash2 Q8_0`. Across 32K, 128K, and near-256K contexts, we ran 20 cold-disk A/B iterations per tier (120 samples total), recomputing only 5 uncached tokens, with 100% token-for-token parity across the first 64 output tokens against cold prefill:
