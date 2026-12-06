@@ -1,7 +1,7 @@
 ---
 title: "在 DGX Spark 上实测 Hibana 推理框架对比 Basalt"
 slug: "dgx-spark-hibana-vs-basalt"
-date: "2026-12-06T20:30:00+08:00"
+date: "2026-12-06T20:25:00+08:00"
 tags: ["dgx-spark", "gb10", "hibana", "basalt", "qwen4", "benchmark"]
 description: "在 DGX Spark（GB10）上用同源 Qwen4-35B-A3B NVFP4 和 DFlash2 权重实测 sharar-project/hibana 对比 Basalt。Hibana 仅在 1.3K 输入 TTFT 上占优，单路 decode、内存占用和冷启动稳定性均不如 Basalt，测完继续保留 Basalt。"
 ---

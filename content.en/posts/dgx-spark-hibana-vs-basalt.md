@@ -1,7 +1,7 @@
 ---
 title: "Benchmarking Hibana Against Basalt on DGX Spark"
 slug: "dgx-spark-hibana-vs-basalt"
-date: "2026-12-06T20:30:00+08:00"
+date: "2026-12-06T20:25:00+08:00"
 tags: ["dgx-spark", "gb10", "hibana", "basalt", "qwen4", "benchmark"]
 description: "Benchmarking sharar-project/hibana against Basalt on DGX Spark (GB10) using the same RadixArk Qwen4-35B-A3B NVFP4 and DFlash2 weights. Hibana only led on 1.3K-token TTFT, while trailing Basalt in single-stream decode, memory footprint, and cold-start stability—so production stays on Basalt."
 ---
