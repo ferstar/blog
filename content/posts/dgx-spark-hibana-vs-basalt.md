@@ -32,7 +32,7 @@ description: "在 DGX Spark（GB10）上用同源 Qwen4-35B-A3B NVFP4 和 DFlash
 
 Hibana 唯一拿得出手的是中短输入的 prefill：1.3K 首次跑完 1.53 s 后，后两次中位 TTFT 压到了 Basalt 的一半不到，有效 prefill 达到 Basalt 的两倍以上；重复发送同一条 8.3K 请求也能命中进程内前缀缓存（8,320 / 8,343 token），TTFT 降到 562 ms。
 
-除此之外基本全面落风。50 token 短请求的 TTFT 和 decode 都慢于 Basalt；1.3K 和 8.3K 的单路 decode 全都略慢；双路并发基本持平。8.3K 首次无缓存冲到 8 秒多，是因为请求期间触发了稀疏 NVFP4 内核的 cubin 编译。
+其他几项基本都落后于 Basalt。50 token 短请求的 TTFT 和 decode 都慢于 Basalt；1.3K 和 8.3K 的单路 decode 全都略慢；双路并发基本持平。8.3K 首次无缓存冲到 8 秒多，是因为请求期间触发了稀疏 NVFP4 内核的 cubin 编译。
 
 内存开销差距更大。Hibana 就绪时 PyTorch 就占了 39.88 GiB，其中权重 20.53 GiB、KV 页 2.66 GiB，光循环状态池就占了约 14.3 GiB，实测峰值比 Basalt 稳态多出 11 GiB 以上。
 
