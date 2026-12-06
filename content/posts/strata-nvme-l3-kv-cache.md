@@ -22,7 +22,7 @@ MiniMax 开源了 GPU 直连 NVMe 的 KV Cache 引擎 `MiniMax-AI/MFlashKV`，�
 
 ### `io_uring` 异步分块恢复
 
-第二期（`STRATA_SESSION_READ=async`）借鉴 `MFlashKV` 的固定块流水思路，把原来同步整像读盘拆成 Linux `io_uring` 的 4 MiB 分块异步读（非 Linux 或不支持的环境平滑回退到 worker `pread` 或同步读）。
+第二期（`STRATA_SESSION_READ=async`）借鉴 `MFlashKV` 的固定块流水思路，把原来同步读整个快照文件拆成 Linux `io_uring` 的 4 MiB 分块异步读（非 Linux 或不支持的环境平滑回退到 worker `pread` 或同步读）。
 
 内存里预分配固定 4 个 4 MiB（共 16 MiB）对齐的 pinned staging slab。这样下一块 NVMe 读盘就能和当前块的 CRC 校验、host pool 填充以及 `cudaMemcpyAsync`（GDN、PLE、indexer 和驻留页 H2D）并行重叠，全部校验通过后才原子发布状态。
 
@@ -46,7 +46,7 @@ flowchart LR
 | 128K（131,008 tok） | 19,727 ms | 89.7 ms | 1,496.7 / 1,519.7 ms | 967.8 / 1,077.6 ms | 20.4× |
 | 近 256K（262,048 tok） | 44,419 ms | 137.7 ms | 3,045.6 / 3,068.7 ms | 2,011.0 / 2,044.4 ms | 22.1× |
 
-相比同步整像读盘，`io_uring` 把三档的 P95 延迟又砍掉了 29% 到 37%。近 256K 场景下，峰值 RSS 也从 41.72 GiB 降到了 38.63 GiB。
+相比同步读盘，`io_uring` 把三档的 P95 延迟又砍掉了 29% 到 37%。近 256K 场景下，峰值 RSS 也从 41.72 GiB 降到了 38.63 GiB。
 
 顺手还跑了一把 1M 上下文冒烟（约 100 万 prompt tokens，V1 快照 12.9 GB）：冷 prefill TTFT 要 321.92 秒（5.4 分钟），跨重启同步 SSD 降到 13.65 秒，开 `io_uring` 进一步压到 7.95 秒（40.5× 加速，峰值 RSS 从 79.95 GiB 降到 70.09 GiB，同样只补算 5 个 token）。这里也如实交代一条边界：1M 下同步与异步 SSD 输出彼此完全一致，但从第 19 个 token 起和 1M 冷 prefill 出现分歧，32K、128K 和 256K 则全部逐 token 一致，这条已经写进 PR 说明里。
 
