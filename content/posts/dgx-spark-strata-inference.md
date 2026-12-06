@@ -1,5 +1,5 @@
 ---
-title: "在 DGX Spark 上折腾 Strata 推理引擎：从 MTP、DFlash2 到 Inkling 实测"
+title: "在 DGX Spark 上折腾 Strata 推理引擎的几轮实测"
 slug: "dgx-spark-strata-inference"
 date: "2026-12-06T18:25:00+08:00"
 tags: ["dgx-spark", "gb10", "strata", "llm", "benchmark"]

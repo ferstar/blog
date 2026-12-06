@@ -1,5 +1,5 @@
 ---
-title: "DGX Spark 推理引擎换血：从 Strata 切到 Basalt NVFP4 跑 Qwen4-35B-A3B"
+title: "在 DGX Spark 上把 Qwen4-35B-A3B 从 Strata 切到 Basalt NVFP4"
 slug: "dgx-spark-basalt-nvfp4-qwen4"
 date: "2026-12-06T18:40:00+08:00"
 tags: ["dgx-spark", "gb10", "basalt", "nvfp4", "qwen4", "dflash2"]

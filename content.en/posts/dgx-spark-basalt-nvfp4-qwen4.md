@@ -1,5 +1,5 @@
 ---
-title: "Swapping DGX Spark's Inference Engine: Moving Qwen4-35B-A3B from Strata to Basalt NVFP4"
+title: "Moving Qwen4-35B-A3B from Strata to Basalt NVFP4 on DGX Spark"
 slug: "dgx-spark-basalt-nvfp4-qwen4"
 date: "2026-12-06T18:40:00+08:00"
 tags: ["dgx-spark", "gb10", "basalt", "nvfp4", "qwen4", "dflash2"]

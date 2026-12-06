@@ -1,5 +1,5 @@
 ---
-title: "Tinkering with Strata on DGX Spark: From MTP and DFlash2 to Benchmarking Inkling"
+title: "Benchmarking Strata, DFlash2, and Inkling on DGX Spark"
 slug: "dgx-spark-strata-inference"
 date: "2026-12-06T18:25:00+08:00"
 tags: ["dgx-spark", "gb10", "strata", "llm", "benchmark"]
