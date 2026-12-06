@@ -16,15 +16,15 @@ MiniMax 开源了 GPU 直连 NVMe 的 KV Cache 引擎 `MiniMax-AI/MFlashKV`，�
 
 ### 持久化前缀索引与冷热池
 
-第一期先把盘落稳。用递推 SHA-256 前缀索引加逐项 token 和图像键最终比对，把跨会话共享的 root 前缀物化成独立不可变的 V1 文件，不同会话共享系统前缀时可以直接复用。
+第一期先把盘落稳。用递推 SHA-256 前缀索引加逐项 token 和图像键最终比对，把跨会话共享的 root 前缀单独存成不可变的 V1 文件，不同会话共享系统前缀时可以直接复用。
 
-每次落盘都带完整的部署 manifest SHA-256 校验（覆盖模型权重、PLE、量化、RoPE、tokenizer、chat template 和视觉文件），通过原子 `fsync + rename` 提交，避免读到半截坏文件。同时补齐了安静期主动落盘（idle writer）、带时间上限的 QUIT drain，以及低 RAM 时直接写冷层的路径，配 16 个 RAM 停放 slot 和 128 GiB NVMe 配额与 LRU 淘汰。
+每次落盘都带完整的部署 manifest SHA-256 校验（覆盖模型权重、PLE、量化、RoPE、tokenizer、chat template 和视觉文件），通过原子 `fsync + rename` 提交，避免读到半截坏文件。同时补齐了空闲时主动落盘（idle writer）、带时间上限的 QUIT drain，以及低 RAM 时直接写冷层的路径，配 16 个 RAM 缓存 slot 和 128 GiB NVMe 配额与 LRU 淘汰。
 
 ### `io_uring` 异步分块恢复
 
 第二期（`STRATA_SESSION_READ=async`）借鉴 `MFlashKV` 的固定块流水思路，把原来同步读整个快照文件拆成 Linux `io_uring` 的 4 MiB 分块异步读（非 Linux 或不支持的环境平滑回退到 worker `pread` 或同步读）。
 
-内存里预分配固定 4 个 4 MiB（共 16 MiB）对齐的 pinned staging slab。这样下一块 NVMe 读盘就能和当前块的 CRC 校验、host pool 填充以及 `cudaMemcpyAsync`（GDN、PLE、indexer 和驻留页 H2D）并行重叠，全部校验通过后才原子发布状态。
+内存里预分配固定 4 个 4 MiB（共 16 MiB）对齐的 pinned staging slab。这样下一块 NVMe 读盘就能和当前块的 CRC 校验、host pool 填充以及 `cudaMemcpyAsync`（GDN、PLE、indexer 和驻留页 H2D）并行执行，全部校验通过后才原子发布状态。
 
 {{< mermaid >}}
 flowchart LR
