@@ -8,7 +8,7 @@ description: "在 DGX Spark（GB10）上用同源 Qwen4-35B-A3B NVFP4 和 DFlash
 
 刚把 DGX Spark（GB10）切到 Basalt 稳跑 Qwen4-35B-A3B，又刷到一个专攻 GB10 的新框架 `sharar-project/hibana`（原名 Sharar）。主页标语写得很响：“Tailored to the model. Tuned to the machine. Built for agents.”，论文、博客、FlashInfer、Triton、CuTe、手写 CUDA、SSD 前缀缓存一整套全挂上了。
 
-手头正好有现成的 RadixArk Qwen4-35B-A3B NVFP4 和 DFlash2 权重，我直接零拷贝复用，在同一台 Spark 上把 Hibana 拉起来，和现网的 Basalt 正面跑了一轮对照。
+手头正好有现成的 RadixArk Qwen4-35B-A3B NVFP4 和 DFlash2 权重，我直接零拷贝复用，在同一台 Spark 上把 Hibana 拉起来，和线上跑着的 Basalt 正面跑了一轮对照。
 
 ## 冷启动与 slot 预热的坑
 
@@ -18,7 +18,7 @@ description: "在 DGX Spark（GB10）上用同源 Qwen4-35B-A3B NVFP4 和 DFlash
 
 ## 同源权重正面对比 Basalt
 
-两边硬件相同，模型源都是 RadixArk Qwen4-35B-A3B NVFP4（`7d83fac3`），drafter 都是 DFlash2（`cb9d9b21`），最大上下文均设 262,144，请求正文一致、温度 0、关闭思考。Basalt 跑本地打包加现网 2 slot 配置；Hibana 走自带分片加载、`fast` profile、默认 4 slot 并关闭 SSD，客户端最多发两路（单流输出 128 token，双路各 256 token）：
+两边硬件相同，模型源都是 RadixArk Qwen4-35B-A3B NVFP4（`7d83fac3`），drafter 都是 DFlash2（`cb9d9b21`），最大上下文均设 262,144，请求正文一致、温度 0、关闭思考。Basalt 跑本地打包加线上 2 slot 配置；Hibana 走自带分片加载、`fast` profile、默认 4 slot 并关闭 SSD，客户端最多发两路（单流输出 128 token，双路各 256 token）：
 
 | 测试项 | Basalt | Hibana |
 | :--- | :---: | :---: |

@@ -58,9 +58,9 @@ DFlash2 直接开 `--spec 8` 时，如果不做置信度剪枝，宽窗口 verif
 
 PR `#7927` 提交后，社区开发者 `zacharyblasczyk` 在 RTX 5090（sm_120，Q4_0 pack + `draft_vocab_en.bin`）上做了第三方复验，同样 bit-exact greedy parity 一致。他在 UD-Q4_K_XL（2,611-tok 长 prompt）上还跑了一组消融：去掉 Prefill `block-input` tap 后吞吐会跌到 468.25 tok/s，反而慢于 MTP 的 482.85 tok/s；加上之后回升到 570.52 tok/s（完整配置跑到 579.04 tok/s）。在代码 prompt 上，UD-IQ4_XS 跑到 649.53 tok/s（+26.3%），UD-IQ2_XXS 跑到 880.33 tok/s（+29.2%）。
 
-## 现网切流与并发压测
+## 线上切流与并发压测
 
-现网 `strata.service` 切到 DFlash2 Q8_0（`--spec 6 --draft-conf 0.35`）后，单并发下空闲显存比原 MTP 多出约 1.24 GiB，`/v1/chat/completions` 中文端到端实测在 334.7 到 342.7 tok/s。
+线上 `strata.service` 切到 DFlash2 Q8_0（`--spec 6 --draft-conf 0.35`）后，单并发下空闲显存比原 MTP 多出约 1.24 GiB，`/v1/chat/completions` 中文端到端实测在 334.7 到 342.7 tok/s。
 
 接着从 `N=1` 到 `N=12` 压了一轮并发（每个 slot 约占 811 MiB）：
 
@@ -74,7 +74,7 @@ PR `#7927` 提交后，社区开发者 `zacharyblasczyk` 在 RTX 5090（sm_120�
 
 对 24 GB 显存来说，3 并发正好卡在零专家换出的位置。到 4 并发时显存开始挤占专家权重，聚合吞吐先跌了一截；继续加到 8 并发虽然聚合能摸到 402 tok/s（wave2 达 428.8 tok/s），但 TTFT 已经拉得很长；12 并发直接顶到显存上限。
 
-最后现网定在 `parallel=3`（带 `clear_deferred` 修复）：idle 占 22,587 MiB，3 路满载 23,531 MiB，剩 1,033 MiB 余量，端到端 11.95 秒吐出 4,608 tokens，聚合 385.67 tok/s，没有串味。
+最后线上定在 `parallel=3`（带 `clear_deferred` 修复）：idle 占 22,587 MiB，3 路满载 23,531 MiB，剩 1,033 MiB 余量，端到端 11.95 秒吐出 4,608 tokens，聚合 385.67 tok/s，没有串味。
 
 看着 3 路并发稳稳跑在 385 tok/s，两个 PR 也陆续拿到社区的 5090 复验。一个对 CUDA 一窍不通的人，靠 AI 干完这种底层活，放在上古手作年代，想都不敢想。
 

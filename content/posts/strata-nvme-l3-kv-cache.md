@@ -3,12 +3,12 @@ title: "在单卡 4090 D 上给 Strata 手搓 NVMe L3 KV Cache"
 slug: "strata-nvme-l3-kv-cache"
 date: "2026-12-07T06:55:00+08:00"
 tags: ["cuda", "io_uring", "nvme", "kv-cache", "strata", "qwen4"]
-description: "受 MiniMax-AI/MFlashKV 启发，在单卡 RTX 4090 D 上用 Linux io_uring 和固定 16 MiB pinned staging slab 为 Strata 实现 NVMe L3 KV Cache（PR #8512）。近 256K 跨重启恢复缩至 2 秒、1M 上下文从 5.4 分钟压到 7.95 秒，现网 3 并发稳跑 389.74 tok/s。"
+description: "受 MiniMax-AI/MFlashKV 启发，在单卡 RTX 4090 D 上用 Linux io_uring 和固定 16 MiB pinned staging slab 为 Strata 实现 NVMe L3 KV Cache（PR #8512）。近 256K 跨重启恢复缩至 2 秒、1M 上下文从 5.4 分钟压到 7.95 秒，线上 3 并发稳跑 389.74 tok/s。"
 ---
 
 MiniMax 开源了 GPU 直连 NVMe 的 KV Cache 引擎 `MiniMax-AI/MFlashKV`，我第一时间去翻了源码，想给单卡 RTX 4090 D 上的 Strata 摘个果子。拆开一看，三个硬门槛直接把消费级单机堵死了：要 Hopper（`SM90+`）GPU，要 DOCA 3.4 GPUNetIO 加 RoCEv2 ConnectX RDMA 网卡，还得解绑原生驱动独占一块离线裸 NVMe 盘。
 
-但我确实需要硬盘级 KV Cache——服务重启后不用重新冷 prefill，几十个长会话也能留着上下文。既然代码搬不过来，干脆只借它“固定块 + 两阶段异步流水”的思路，在 Strata 现有底座上用 Linux `io_uring` 加固定 16 MiB pinned staging slab 写了一套单机消费级实现，最后提了 PR `#8512` 并推上了现网。
+但我确实需要硬盘级 KV Cache——服务重启后不用重新冷 prefill，几十个长会话也能留着上下文。既然代码搬不过来，干脆只借它“固定块 + 两阶段异步流水”的思路，在 Strata 现有底座上用 Linux `io_uring` 加固定 16 MiB pinned staging slab 写了一套单机消费级实现，最后提了 PR `#8512` 并推上了线上。
 
 ## 不碰裸盘和 RDMA 的两阶段改造
 
@@ -50,7 +50,7 @@ flowchart LR
 
 顺手还跑了一把 1M 上下文冒烟（约 100 万 prompt tokens，V1 快照 12.9 GB）：冷 prefill TTFT 要 321.92 秒（5.4 分钟），跨重启同步 SSD 降到 13.65 秒，开 `io_uring` 进一步压到 7.95 秒（40.5× 加速，峰值 RSS 从 79.95 GiB 降到 70.09 GiB，同样只补算 5 个 token）。这里也如实交代一条边界：1M 下同步与异步 SSD 输出彼此完全一致，但从第 19 个 token 起和 1M 冷 prefill 出现分歧，32K、128K 和 256K 则全部逐 token 一致，这条已经写进 PR 说明里。
 
-## 现网效果
+## 线上效果
 
 现在这台 4090 D 的 8080 端口已经跑着 3 并发 + `DFlash2 Q8_0` + 128 GiB 持久化 NVMe L3 + `STRATA_SESSION_READ=async`。10,240 个专家全驻显存，3 路并发 SSE 聚合 389.74 tok/s，没有串味。
 
