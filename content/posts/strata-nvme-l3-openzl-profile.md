@@ -8,7 +8,7 @@ description: "在单卡 RTX 4090 D 上用 OpenZL 原生框架定制 9.2 KB 静�
 
 把 NVMe L3 KV Cache 跑起来后，我很快盯上了硬盘空间：1M 上下文的 V1 快照要占 12.9 GB，能不能顺手压一压？先拿通用的 `Zstd 1` 试了一把，效果很一般。真实长上下文快照里 INT8 K/V 占了一半以上，信息熵高达 7.5 bit/B，黑盒压缩只省下 6.24% 到 6.52% 的空间，4-worker 下长上下文的 P95 尾延迟反而涨了 11.6% 到 15.8%。
 
-通用算法看不懂张量排布，硬压只会白烧 CPU。干脆不改 `OpenZL` 本体，直接把它当框架用：按引擎版本定好 schema，给 Strata 定制一套 KV 压缩 Profile。
+通用算法看不懂张量排布，硬压只会白烧 CPU。换个思路，直接把 `OpenZL` 当框架用：按引擎版本定好 schema，给 Strata 定制一套 KV 压缩 Profile。
 
 ## 9.2 KB 静态 256-channel Profile
 
