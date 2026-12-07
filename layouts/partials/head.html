@@ -12,8 +12,9 @@
     <title>{{ .Site.Title | emojify }}</title>
     <meta name="title" content="{{ .Site.Title | emojify }}">
   {{ else }}
-    <title>{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}</title>
-    <meta name="title" content="{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}">
+    {{ $pageTitle := .Params.seoTitle | default .Title }}
+    <title>{{ $pageTitle | plainify | emojify }} &middot; {{ .Site.Title | emojify }}</title>
+    <meta name="title" content="{{ $pageTitle | plainify | emojify }} &middot; {{ .Site.Title | emojify }}">
   {{ end }}
 
   {{/* Metadata */}}
@@ -146,7 +147,9 @@
     integrity="{{ $bundleCSS.Data.Integrity }}">
 
   {{/* JS loaded immediately */}}
-  {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | resources.Minify | resources.Fingerprint $alg }}
+  {{/* Use a distinct template output for each language's switcher labels. */}}
+  {{ $appearancePath := printf "js/appearance.%s.js" .Language.Lang }}
+  {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate $appearancePath . | resources.Minify | resources.Fingerprint $alg }}
   {{/* Prevent Rocket Loader from delaying appearance initialization past DOMContentLoaded. */}}
   <script
     data-cfasync="false"

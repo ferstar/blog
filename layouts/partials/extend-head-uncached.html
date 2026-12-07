@@ -1,6 +1,13 @@
 {{ if .Page.HasShortcode "mermaid" }}
   <script data-cfasync="false">
+    window.addEventListener("DOMContentLoaded", function () {
+      // Blowfish starts rendering at DOMContentLoaded. Skip Mermaid's second pass at load.
+      if (typeof mermaid !== "undefined") mermaid.startOnLoad = false;
+    });
+
     window.addEventListener("load", function () {
+      // The bundle can also arrive between DOMContentLoaded and load.
+      if (typeof mermaid !== "undefined") mermaid.startOnLoad = false;
       var attempts = 0;
       var timer = window.setInterval(function () {
         if (typeof mermaid === "undefined") {
@@ -8,11 +15,11 @@
           return;
         }
 
-        var pending = document.querySelector("pre.mermaid:not([data-processed])");
-        if (!pending) {
-          window.clearInterval(timer);
-          return;
-        }
+        window.clearInterval(timer);
+        // Rocket Loader can defer the bundle past DOMContentLoaded.
+        mermaid.startOnLoad = false;
+        // Mermaid 12 marks diagrams one at a time, while Blowfish saves all source first.
+        if (document.querySelector("pre.mermaid[data-graph], pre.mermaid[data-processed]")) return;
 
         if (typeof updateMermaidTheme === "function") {
           updateMermaidTheme();
@@ -25,7 +32,6 @@
         } else {
           mermaid.run();
         }
-        window.clearInterval(timer);
       }, 100);
     });
   </script>
