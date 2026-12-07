@@ -10,7 +10,7 @@ description: "Built a 9.2 KB static 256-channel OpenZL KV compression profile fo
 
 Once the NVMe L3 KV Cache was up and running, disk usage was the next thing on my mind: a 1M-context V1 snapshot takes 12.9 GB, so could we compress it? Trying general-purpose `Zstd 1` first gave a sobering result. Over half of a real long-context snapshot is INT8 K/V with ~7.5 bit/B entropy; black-box compression saved only 6.24% to 6.52%, while 4-worker P95 tail latency on long contexts actually regressed by 11.6% to 15.8%.
 
-General compressors cannot see tensor structure and end up burning CPU for almost nothing. Rather than forking `OpenZL`, I used it as a framework: define a versioned schema for Strata and build a dedicated static compression profile for inference KV snapshots.
+General compressors cannot see tensor structure and end up burning CPU for almost nothing. Instead, I used `OpenZL` as a framework: define a versioned schema for Strata and build a dedicated static compression profile for inference KV snapshots.
 
 ## A 9.2 KB Static 256-Channel Profile
 
