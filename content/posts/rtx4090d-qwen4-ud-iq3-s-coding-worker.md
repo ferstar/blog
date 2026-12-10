@@ -83,6 +83,85 @@ flowchart LR
 2. Task 2 null-prototype 数组识别：`Object.setPrototypeOf([1, 2], null)` 创建的值依然是数组。候选根补丁检查只判断了 prototype，没把数组从普通对象检查里排除，运行时错误提交了数组索引。
 3. Task 4 超长行内存峰值：喂入一条 8 MiB 超长记录并设 64 B 行上限，候选虽然返回了正确的超限错误事件并正常恢复，但它是先切片写入 `bytearray` 之后才检查大小，`tracemalloc` 实测额外峰值 16.78 MB，而参考实现只有 2.16 KB。
 
+## 本地配置直接抄作业
+
+服务端在 24GB 4090 D 上跑 Strata，关键参数都集中在三槽并发、INT8 KV、DFlash2 投机解码和 OpenZL 8-worker 异步 L3 恢复上（路径与密钥已脱敏）：
+
+```json
+{
+  "exe": "/path/to/strata-runtimes/engine/strata",
+  "args": [
+    "--pack", "/path/to/Qwen4-35B-A3B-UD-IQ3_S/strata-pack",
+    "--native", "/path/to/Qwen4-35B-A3B-UD-IQ3_S-trunk40.gguf",
+    "--native-dense-gguf", "/path/to/Qwen4-35B-A3B-UD-IQ3_S-trunk40.gguf",
+    "--ple-gguf", "/path/to/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+    "--expert-profile", "/path/to/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--kv-resident", "65536",
+    "--vram-reserve-mib", "1024",
+    "--draft", "dflash2",
+    "--draft-model", "/path/to/qwen4-dflash2.q8_0.pack",
+    "--draft-fallback", "none",
+    "--draft-tap", "block-input",
+    "--spec", "6",
+    "--draft-conf", "0.35",
+    "--draft-cap", "6",
+    "--conversation-spill-dir", "/path/to/conversation-spill",
+    "--conversation-spill-persist",
+    "--conversation-spill-mib", "131072",
+    "--conversation-cache-mib", "32000",
+    "--conversation-cache-slots", "16",
+    "--batch", "3"
+  ],
+  "model_name": "qwen4-35b-a3b",
+  "port": 8080,
+  "host": "0.0.0.0",
+  "api_key": "<YOUR_API_KEY>",
+  "parallel": 3,
+  "env": {
+    "STRATA_PF_FUSED": "1",
+    "STRATA_NO_ARENA_THP": "1",
+    "STRATA_DF2_HEAD": "native",
+    "STRATA_DF2_ATTN_MODE": "causal",
+    "STRATA_SESSION_READ": "async",
+    "STRATA_SESSION_COMPRESS": "openzl",
+    "STRATA_SESSION_DECOMPRESS_WORKERS": "8",
+    "STRATA_SESSION_READ_QD": "8"
+  }
+}
+```
+
+客户端在主力机的 `~/.config/opencode/opencode.json` 里加一个 `openai-compatible` provider，把 `tool_call` 和 `reasoning` 打开就能直接给 Orca / OpenCode 调用：
+
+```json
+{
+  "provider": {
+    "strata-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata Local",
+      "options": {
+        "baseURL": "http://<GPU_HOST>:8080/v1",
+        "apiKey": "<YOUR_API_KEY>"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B (Strata Local)",
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          },
+          "tool_call": true,
+          "reasoning": true
+        }
+      }
+    }
+  }
+}
+```
+
 ## 什么活交给它，什么活别交给它
 
 跑完这一整套实测，我给这张 4090 D 定的路由边界很清楚：

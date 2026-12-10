@@ -83,6 +83,85 @@ After grading, three targeted probes against the reference solutions mapped out 
 2. Task 2 null-prototype array check: `Object.setPrototypeOf([1, 2], null)` is still an array, but the candidate's root patch check only inspected the prototype without excluding arrays.
 3. Task 4 oversized-line memory bound: feeding an 8 MiB single record with a 64 B line cap returned the right error event and recovered, but buffered the slice into a `bytearray` before checking length—peaking at 16.78 MB extra in `tracemalloc` versus 2.16 KB for the reference implementation.
 
+## Local Configuration
+
+On the GPU host, Strata runs on the 24GB RTX 4090 D with 3-slot concurrency, INT8 KV cache, DFlash2 speculative decoding, and 8-worker async OpenZL L3 recovery (paths and key sanitized):
+
+```json
+{
+  "exe": "/path/to/strata-runtimes/engine/strata",
+  "args": [
+    "--pack", "/path/to/Qwen4-35B-A3B-UD-IQ3_S/strata-pack",
+    "--native", "/path/to/Qwen4-35B-A3B-UD-IQ3_S-trunk40.gguf",
+    "--native-dense-gguf", "/path/to/Qwen4-35B-A3B-UD-IQ3_S-trunk40.gguf",
+    "--ple-gguf", "/path/to/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+    "--expert-profile", "/path/to/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--kv-resident", "65536",
+    "--vram-reserve-mib", "1024",
+    "--draft", "dflash2",
+    "--draft-model", "/path/to/qwen4-dflash2.q8_0.pack",
+    "--draft-fallback", "none",
+    "--draft-tap", "block-input",
+    "--spec", "6",
+    "--draft-conf", "0.35",
+    "--draft-cap", "6",
+    "--conversation-spill-dir", "/path/to/conversation-spill",
+    "--conversation-spill-persist",
+    "--conversation-spill-mib", "131072",
+    "--conversation-cache-mib", "32000",
+    "--conversation-cache-slots", "16",
+    "--batch", "3"
+  ],
+  "model_name": "qwen4-35b-a3b",
+  "port": 8080,
+  "host": "0.0.0.0",
+  "api_key": "<YOUR_API_KEY>",
+  "parallel": 3,
+  "env": {
+    "STRATA_PF_FUSED": "1",
+    "STRATA_NO_ARENA_THP": "1",
+    "STRATA_DF2_HEAD": "native",
+    "STRATA_DF2_ATTN_MODE": "causal",
+    "STRATA_SESSION_READ": "async",
+    "STRATA_SESSION_COMPRESS": "openzl",
+    "STRATA_SESSION_DECOMPRESS_WORKERS": "8",
+    "STRATA_SESSION_READ_QD": "8"
+  }
+}
+```
+
+On the workstation, add an `openai-compatible` provider in `~/.config/opencode/opencode.json` with `tool_call` and `reasoning` enabled so Orca / OpenCode can route directly to it:
+
+```json
+{
+  "provider": {
+    "strata-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata Local",
+      "options": {
+        "baseURL": "http://<GPU_HOST>:8080/v1",
+        "apiKey": "<YOUR_API_KEY>"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B (Strata Local)",
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          },
+          "tool_call": true,
+          "reasoning": true
+        }
+      }
+    }
+  }
+}
+```
+
 ## What to Route Here, and What to Keep on Cloud Models
 
 After these runs, my routing boundary for the 4090 D is straightforward:
