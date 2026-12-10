@@ -10,7 +10,7 @@ A cheap secondhand Lenovo ThinkSmart View gives you an MSM8953, Adreno 506, ARM6
 
 So I stripped out the heavy desktop stack and wrote `thinksmart-hub`—a native Go + MyGo v1.0 foreground app running directly on Weston (DRM + pixman). Voice assistant, adaptive photo frame, Bluetooth Hi-Fi speaker, AirPlay/DLNA casting, and every onboard hardware sensor now fit cleanly inside 2GB of RAM. All modifications and fixes are open-sourced.
 
-![ThinkSmart Hub Home Screen](/images/thinksmart-hub-home.png)
+![ThinkSmart Hub Home Screen](/images/thinksmart-hub-home.webp)
 
 ## Architecture and Open-Source Repositories
 

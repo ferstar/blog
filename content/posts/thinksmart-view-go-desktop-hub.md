@@ -10,7 +10,7 @@ description: "放弃 Phosh 与全屏浏览器，在 Weston 上用原生 Go + MyG
 
 干脆把笨重的桌面环境全砍了，直接在 Weston（DRM + pixman）上用原生 Go + MyGo v1.0 写了一套前台应用 `thinksmart-hub`。语音助手、自适应电子相册、蓝牙音箱、AirPlay/DLNA 投屏和机身全套传感器全部塞进 2GB 内存里跑，顺手把所有魔改和踩坑都整理开源了。
 
-![ThinkSmart Hub 实机首页](/images/thinksmart-hub-home.png)
+![ThinkSmart Hub 实机首页](/images/thinksmart-hub-home.webp)
 
 ## 整体架构与代码仓库
 
