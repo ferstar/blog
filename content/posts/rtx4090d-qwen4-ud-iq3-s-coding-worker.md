@@ -162,6 +162,33 @@ flowchart LR
 }
 ```
 
+## 2026-12-11 补充实测：换用 GSQ-RCO `IQ3_XXS` 并开启 BF16 视觉
+
+发完上面这版之后，GSQ-RCO 作者更新了 `Qwen4-35B-A3B` 的动态量化档位，3.25 bpw 的 `IQ3_XXS` 在静态短题基准上标称 99.6%。顺手拉进上面相同的 5 题 Bubblewrap 考场测了一遍，结果不错，就切过去了：
+
+- 体积口径：原推说的 `<12GB`（11.88 GB）对应的是 2.75 bpw `IQ2_S`；3.25 bpw `IQ3_XXS` 主片 15.54 GB（GPU 权重 14.03 GB），搭配官方 Q8_0 PLE（21.76 GB，走系统内存不占显存）总计 37.30 GB。
+- 同考场 5 题盲测：`GSQ-RCO IQ3_XXS` 公开 10/10、隐藏 35/35（Task 5 非法 UTF-8 行号用例通过），3 个考后补充探针通过 1/3（`UD-IQ3_S` 为 0/3），90 次工具调用 0 坏 JSONL / 0 参数错误。代价是推理 token 多了 46.2%（122,446 vs 83,728），五题总耗时 445.7 s（+14.9%）。
+- 显存与视觉：纯文本状态下比 `UD-IQ3_S` 少占 4.1 GiB 显存，顺手挂上了 903 MB BF16 `mmproj` 和独立编译的 CUDA 13.2 `sm_89` `strata-vision` 编码器（增量 1,415 MiB）。挂完后静默显存 21,385 MiB（峰值 21,659 MiB），比切换前纯文本 `UD-IQ3_S`（22,934 MiB）低 1,549 MiB，100% 全专家常驻，重启前后 4 张真实图片验收 4/4 通过。
+
+| 指标 | 原线上 `UD-IQ3_S`（纯文本） | `GSQ-RCO IQ3_XXS`（纯文本 PK） | `GSQ-RCO IQ3_XXS` + BF16 视觉 |
+| :--- | :---: | :---: | :---: |
+| 24GB 三槽专家常驻 | 10,109 / 10,240（98.7%） | 10,240 / 10,240（100%） | 10,240 / 10,240（100%） |
+| 整卡显存（静默 / 峰值） | 22,934 / 24,156 MiB | 19,970 / 20,590 MiB | 21,385 / 21,659 MiB |
+| 单路代码吞吐 | 384.67 tok/s | 434.80 tok/s | 433.62 tok/s |
+| 3 路聚合吞吐 | 329.56 tok/s | 340.37 tok/s | 340.26 tok/s |
+| 32K 冷 Prefill | 9,308.6 tok/s | 9,478.5 tok/s | 9,493.6 tok/s |
+
+{{< mermaid >}}
+flowchart LR
+    REQ["OpenCode / Orca Request (text + image)"] --> API["Strata Server (:8080, --batch 3)"]
+    API -->|"Image Input"| VIS["strata-vision (CUDA 13.2 sm_89 + BF16 mmproj, +1,415 MiB)"]
+    VIS -->|"Embeddings"| LLM["GSQ-RCO IQ3_XXS (100% Experts Resident)"]
+    API -->|"Text Input"| LLM
+    LLM <-->|"8-Worker Async"| L3["OpenZL NVMe L3 (32,742 tok reuse)"]
+{{< /mermaid >}}
+
+目前线上 4090 D 已经平滑切到 `GSQ-RCO IQ3_XXS` + BF16 视觉，OpenZL 跨重启正常复用 32,742 tokens，`/health` 返回 `loaded=true, images=true`。
+
 ## 什么活交给它，什么活别交给它
 
 跑完这一整套实测，我给这张 4090 D 定的路由边界很清楚：

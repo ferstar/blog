@@ -162,6 +162,33 @@ On the workstation, add an `openai-compatible` provider in `~/.config/opencode/o
 }
 ```
 
+## 2026-12-11 Update: Switching to GSQ-RCO `IQ3_XXS` With BF16 Vision
+
+After publishing this post, GSQ-RCO's author released updated `Qwen4-35B-A3B` dynamic quants listing 99.6% static retention at 3.25 bpw (`IQ3_XXS`). I ran it through the same 5-task Bubblewrap benchmark and switched over:
+
+- Size breakdown: the `<12GB` (11.88 GB) figure corresponds to 2.75 bpw `IQ2_S`. The 3.25 bpw `IQ3_XXS` main shard is 15.54 GB (14.03 GB GPU weights), paired with the official Q8_0 PLE (21.76 GB in system RAM, zero VRAM) for 37.30 GB total.
+- Same-sandbox 5-task benchmark: `GSQ-RCO IQ3_XXS` passed 10/10 public and 35/35 hidden tests (including the Task 5 invalid-UTF-8 line-number case), passed 1/3 post-exam probes (vs 0/3), and logged 90 tool calls with 0 malformed JSONL and 0 argument errors. The trade-off was 46.2% more reasoning tokens (122,446 vs 83,728) and 445.7 s total wall time (+14.9%).
+- VRAM & vision: text-only PK used 4.1 GiB less VRAM than `UD-IQ3_S`, leaving room for the 903 MB BF16 `mmproj` and a standalone CUDA 13.2 `sm_89` `strata-vision` encoder (+1,415 MiB). Idle VRAM sits at 21,385 MiB (21,659 MiB peak)—1,549 MiB lower than the old text-only `UD-IQ3_S` (22,934 MiB)—with 100% of experts resident and 4/4 real image checks passing across restarts.
+
+| Metric | Old `UD-IQ3_S` (Text) | `GSQ-RCO IQ3_XXS` (Text PK) | `GSQ-RCO IQ3_XXS` + BF16 Vision |
+| :--- | :---: | :---: | :---: |
+| 24GB 3-Slot Resident Experts | 10,109 / 10,240 (98.7%) | 10,240 / 10,240 (100%) | 10,240 / 10,240 (100%) |
+| Total VRAM (Idle / Peak) | 22,934 / 24,156 MiB | 19,970 / 20,590 MiB | 21,385 / 21,659 MiB |
+| Single-Stream Code | 384.67 tok/s | 434.80 tok/s | 433.62 tok/s |
+| 3-Slot Aggregate | 329.56 tok/s | 340.37 tok/s | 340.26 tok/s |
+| 32K Cold Prefill | 9,308.6 tok/s | 9,478.5 tok/s | 9,493.6 tok/s |
+
+{{< mermaid >}}
+flowchart LR
+    REQ["OpenCode / Orca Request (text + image)"] --> API["Strata Server (:8080, --batch 3)"]
+    API -->|"Image Input"| VIS["strata-vision (CUDA 13.2 sm_89 + BF16 mmproj, +1,415 MiB)"]
+    VIS -->|"Embeddings"| LLM["GSQ-RCO IQ3_XXS (100% Experts Resident)"]
+    API -->|"Text Input"| LLM
+    LLM <-->|"8-Worker Async"| L3["OpenZL NVMe L3 (32,742 tok reuse)"]
+{{< /mermaid >}}
+
+The production 4090 D is now running `GSQ-RCO IQ3_XXS` + BF16 vision with 32,742-token cross-restart OpenZL L3 reuse and `/health` reporting `loaded=true, images=true`.
+
 ## What to Route Here, and What to Keep on Cloud Models
 
 After these runs, my routing boundary for the 4090 D is straightforward:
