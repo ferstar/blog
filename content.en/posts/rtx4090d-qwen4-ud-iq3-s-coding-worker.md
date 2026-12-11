@@ -16,7 +16,7 @@ I started with `GSQ-RCO-IQ3_S` in production. It kept all MoE experts resident i
 
 Testing `UD-IQ4_XS` hit a wall immediately. Under 3-slot concurrency (`--batch 3`) on Strata (`2855160a`), the 24GB 4090 D couldn't hold every expert—roughly 15% spilled out of VRAM, dragging throughput down. Even dropping to a single slot barely improved speed while giving up concurrency.
 
-Digging into the ISTA-DASLab discussions and Unsloth's 35.1B-token long-context agentic evaluations cleared things up: `GSQ-RCO` excels at preserving scores on static short benchmarks, whereas Unsloth UD consistently holds up better (roughly 10%–20% ahead) in complex engineering generation and long-context agentic loops. Looking one notch down led to `UD-IQ3_S`—lower KLD than `UD-IQ3_XXS` (0.081), coding quality on par with `UD-IQ4_XS`, and a footprint right in the 24GB 3-slot sweet spot.
+Digging into the ISTA-DASLab discussions and Unsloth's 35.1B-token long-context agentic evaluations left a secondhand impression: `GSQ-RCO` excels at preserving scores on static short benchmarks, whereas community and external evaluations reported Unsloth UD holding up better (roughly 10%–20% ahead) in complex engineering generation and long-context agentic loops. Looking one notch down led to `UD-IQ3_S`—lower KLD than `UD-IQ3_XXS` (0.081), coding quality on par with `UD-IQ4_XS`, and a footprint right in the 24GB 3-slot sweet spot.
 
 Here is how the three tiers compared on the same 24GB RTX 4090 D:
 
@@ -171,4 +171,4 @@ After these runs, my routing boundary for the 4090 D is straightforward:
 - Route to local `UD-IQ3_S`: ops scripts, scheduled cleanups, medium-complexity multi-file feature work, regression tests, and routine bug fixes. At 333 tok/s aggregate across 3 slots, ~80s per task, and zero tool-call errors, it handles daily work smoothly at zero API cost.
 - Keep on frontier cloud models: overlapping async cancellation races, strict streaming memory bounds, and major architectural overhauls.
 
-Getting this level of speed, stability, and zero tool-call errors out of a single 24GB consumer card is more than enough to absorb ~70% of everyday engineering chores.
+Getting this level of speed, stability, and zero tool-call errors out of a single 24GB consumer card is more than enough to absorb most everyday engineering chores.

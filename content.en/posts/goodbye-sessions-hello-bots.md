@@ -74,7 +74,7 @@ The exact cap N depends on the task and your token budget. My default PR fix loo
 
 ## Autonomous End-to-End Verification Environments
 
-Merging on green unit tests alone breaks down fast under multi-agent concurrency. For workers to run end-to-end verification autonomously, the verification environment itself must support isolated parallelism.
+Unit tests often end up full of mocks written just to make tests pass—merging on green unit tests alone breaks down fast under multi-agent concurrency. For workers to run end-to-end verification autonomously, the verification environment itself must support isolated parallelism.
 
 My setup pairs each CoW workspace with an isolated runtime: dedicated ports, data directories, lock files, and headless or isolated display sessions. Multiple desktop or web instances can run verification concurrently without stealing host focus or colliding on ports. Every verification handoff must include test evidence and screenshots tied to the exact commit SHA—anything less gets sent back.
 
@@ -112,4 +112,4 @@ Android has a well-known limitation: only one VPN slot can be active at a time, 
 
 Once your toolchain runs smoothly, it's easy to settle into using AI only for bug fixes and CRUD. Leave a dedicated slot for ambitious bets—I created a specialist performance-optimization bot whose sole brief is cutting 80%+ redundant code and pushing performance by 100x. Watching it break down and validate refactors I previously wouldn't have dared start is genuinely fun. What if it actually works? Might as well kick it off.
 
-Right now, though, you specifically want Gemini 4 Neon for these 100x bets—other models don't cut it, and definitely don't use GPT-6.2 Astra here or you're going to have a bad time.
+Right now, though, you specifically want Gemini 4 Neon for these 100x bets—other models don't cut it, and definitely don't use GPT-6.2 Astra here (X is already full of people complaining about it) or you're going to have a bad time.
