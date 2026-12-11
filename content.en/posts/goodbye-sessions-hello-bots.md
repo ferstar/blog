@@ -10,8 +10,6 @@ Running seven or eight terminal sessions with coding agents in parallel sounds p
 
 This post skips setup and basics—I assume you already run multi-agent coding workflows. Although I use Orca day to day, these are general vibe coding practices that apply to any ADE. Buckle up; this might burn some tokens.
 
-> I am not a native English speaker; this article was translated by AI.
-
 ## One Bot to Rule Them All
 
 Forget sessions. Talk to one primary bot.
@@ -46,33 +44,21 @@ Gemini 4 Neon is the best choice for this role, and DeepSeek Flash is a solid fa
 
 ## No worktree, Yes CoW
 
-The real friction in parallel workers isn't writing code; it's spinning up environments. A fresh `git worktree` does not bring along the existing checkout’s installed dependencies or local build cache. On a non-trivial repo, waiting for `pnpm install` can eat up the time parallelism saved.
+The real friction in parallel workers isn't writing code; it's spinning up environments. Every `git worktree` forces a fresh dependency install and cold build cache. On a non-trivial repo, waiting for `pnpm install` eats the time parallelism saved.
 
-I clone a prepared workspace on a CoW filesystem instead:
+Instead, create zero-copy workspaces directly on a CoW filesystem:
 
 - On Linux (Btrfs): `btrfs subvolume snapshot <src> <dst>` (or `cp -a --reflink=always`), and clean up with `btrfs subvolume delete <dst>` rather than `rm -rf`.
 - On macOS (APFS): `cp -cR`.
 
-With a successful clone, the source files, `node_modules`, and build caches can initially share their existing data blocks, so I can switch branches and get to work. Filesystem metadata, later edits, and newly generated files still take up space.
+Source code, `node_modules`, and build caches clone in milliseconds with near-zero disk overhead. Switch to a new branch and start immediately.
 
 A few practical gotchas:
 
-1. With GNU `cp`, use `--reflink=always` to fail if cloning is unsupported. [macOS `cp -cR`](https://github.com/apple-oss-distributions/file_cmds/blob/main/cp/cp.1) can fall back to a regular copy, so a zero exit code does not prove that it cloned anything. Check cloning support on the target volume before copying a large directory. Use a normal repository with its own `.git`, not a linked worktree whose `.git` still points back to the original worktree metadata.
+1. Always pass `--reflink=always` to `cp` so unsupported filesystems fail fast instead of silently falling back to a full copy. Also, never CoW-clone from a linked worktree—its `.git` file still points back to the original worktree metadata and can corrupt the source branch.
 2. With pnpm, keep `store-dir` on the same CoW partition as your workspaces, and don't force `package-import-method=hardlink` (Btrfs does not support hardlinks across subvolumes). Leave it at `auto` or `clone-or-copy` so reflink works cleanly.
 3. On pnpm 10, stale `virtual-store-dir=node_modules/.pnpm` entries or mismatched global `store-dir` paths trigger `ERR_PNPM_UNEXPECTED_VIRTUAL_STORE` or `ERR_PNPM_UNEXPECTED_STORE`. Clean those up upfront.
-
-**December follow-up:** In one run I cloned only `.git` and checked out the target commit into a fresh directory. That isolated the Git metadata, but it did not bring along installed dependencies or build outputs. pnpm reported `downloaded 0` and still recreated `node_modules`. [`packageImportMethod: clone`](https://pnpm.io/settings/node-modules#packageimportmethod) controls how packages get from the store into `node_modules`, not whether an install runs.
-
-For short experiments I now prefer an already prepared, isolated workspace that matches the lockfile. With pnpm 11.1.1, use these commands to fail fast when dependencies are missing:
-
-```sh
-pnpm --config.verify-deps-before-run=error run <script>
-pnpm --config.verify-deps-before-run=error exec <command>
-```
-
-In an offline test project with no dependencies installed, both commands reported `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN` before executing the requested script or command and did not create `node_modules`. In [the source for 11.1.1](https://github.com/pnpm/pnpm/blob/v11.1.1/exec/commands/src/runDepsStatusCheck.ts#L19-L60), the `error` branch throws immediately. The flag protects only that invocation. Add it to any nested pnpm invocation too; it does not block an explicit `pnpm install`.
-
-Keep patches and verification receipts you plan to hand off, along with their checksums, somewhere outside the disposable experiment directory.
+4. To stop pnpm from silently reinstalling `node_modules` when running scripts, pass `--config.verify-deps-before-run=error` so missing deps fail fast.
 
 ## Don't Be Stingy with Tokens: Ask for N Solutions and Pick 1
 

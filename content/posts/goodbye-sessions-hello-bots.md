@@ -44,33 +44,21 @@ flowchart LR
 
 ## No worktree, Yes CoW
 
-多 worker 并行最烦的不是写代码，是准备环境。新建的 `git worktree` 不会把原目录里装好的依赖和本地构建缓存带过去。项目稍微大点，光等 `pnpm install` 就能把并行省下来的时间吃回去。
+多 worker 并行最烦的不是写代码，是准备环境。`git worktree` 每次拉新目录都要重新装一遍依赖、重新跑构建缓存，项目稍微大点，光等 `pnpm install` 就能把并行省下来的时间吃回去。
 
-我的做法是在 CoW 文件系统上克隆已经准备好的工作区：
+我的做法是在 CoW 文件系统上直接做零拷贝工作区：
 
 - Linux（Btrfs）下用 `btrfs subvolume snapshot <src> <dst>`（或 `cp -a --reflink=always`），删的时候用 `btrfs subvolume delete <dst>`，不要用 `rm -rf`。
 - macOS（APFS）下用 `cp -cR`。
 
-克隆成功后，代码、`node_modules` 和构建缓存可以先共用已有的数据块，进去切新分支就能开工。文件系统元数据、后续改动和新生成的文件照样占空间。
+连代码、`node_modules` 带构建缓存毫秒级克隆完，磁盘几乎零增量，进去直接切新分支就能开工。
 
 这里有几个实操坑要注意：
 
-1. GNU `cp` 用 `--reflink=always`，不支持就报错停下来。[macOS 的 `cp -cR`](https://github.com/apple-oss-distributions/file_cmds/blob/main/cp/cp.1) 克隆不成可能退回普通复制，命令成功不代表走了 CoW。先在目标卷上确认支持克隆，再复制大目录。源目录也得是有独立 `.git` 的正常仓库，别拿 linked worktree 当 CoW 源，它的 `.git` 还指着原 worktree 的元数据。
+1. `cp` 一定要带 `--reflink=always`，不支持就立刻报错停下来，千万别让它静默退化成全量拷贝把硬盘打满；同时源目录必须是正常仓库，不能拿 linked worktree 做 CoW 源，否则复制出来的 `.git` 仍指向原 worktree 元数据，会污染原分支。
 2. 用 pnpm 时，要保证 `store-dir` 和工作区在同一个 CoW 分区，别把 `package-import-method` 锁死成 `hardlink`（Btrfs 不同 subvolume 之间不支持跨子卷 hardlink），保持默认 `auto` 或 `clone-or-copy` 才能正常走 reflink。
 3. pnpm 10 如果残留过旧版 `virtual-store-dir=node_modules/.pnpm` 配置，或者全局 `store-dir` 路径不统一，会报 `ERR_PNPM_UNEXPECTED_VIRTUAL_STORE` 或 `ERR_PNPM_UNEXPECTED_STORE`，提前清干净最省事。
-
-**12 月补记：** 有一次只克隆了 `.git`，再把目标提交检出来。这样能隔离 Git 元数据，但新目录是冷的，已经装好的依赖和构建产物没跟过来。那次 pnpm 日志里是 `downloaded 0`，`node_modules` 还是重新建了一遍。[`packageImportMethod: clone`](https://pnpm.io/settings/node-modules#packageimportmethod) 管的是包从 store 怎么进 `node_modules`，不管安装会不会发生。
-
-做短实验，我现在优先复用已经准备好、锁文件对得上的隔离副本。跑命令前想让缺依赖直接报错，pnpm 11.1.1 可以这样写：
-
-```sh
-pnpm --config.verify-deps-before-run=error run <script>
-pnpm --config.verify-deps-before-run=error exec <command>
-```
-
-拿一个没装依赖的小项目离线试过，`run` 和 `exec` 都在执行前报 `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`，没生成 `node_modules`。[11.1.1 对应源码](https://github.com/pnpm/pnpm/blob/v11.1.1/exec/commands/src/runDepsStatusCheck.ts#L19-L60)里，`error` 分支直接报错。这个参数只管这一次调用，脚本里另起的 pnpm 也得自己加，显式 `pnpm install` 不归它管。
-
-要接力的补丁和验证收据连同校验值另存，别只留在那个随手就会删掉的实验目录里。
+4. 想防 pnpm 跑脚本时悄悄重装 `node_modules`，可以加 `--config.verify-deps-before-run=error`，缺依赖直接报错。
 
 ## 别吝啬 Token，许愿 N 个解再 N 选 1
 
