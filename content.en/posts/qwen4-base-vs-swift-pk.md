@@ -16,39 +16,46 @@ I ran both models through the exact same 37-file frozen 5-task Bubblewrap benchm
 
 Contrary to the worry that distribution shift would hurt acceptance, Swift's thinking acceptance rate actually ticked up slightly over Base:
 
-| Setup | Thinking Acceptance | 3-Slot Aggregate Throughput | Delta |
-| :--- | :---: | :---: | :---: |
-| Base + DFlash2 | 62.22% | 527.04 tok/s | Baseline |
-| Swift + DFlash2 | 63.76% | 528.15 tok/s | +0.21% |
-| Swift + Built-In MTP | - | 376.27 tok/s | -28.8% |
+| Setup | Idle Free VRAM | Thinking 512 Acceptance | 3-Slot Aggregate | Delta |
+| :--- | :---: | :---: | :---: | :---: |
+| Base + DFlash2 | 1,295 MiB | 62.22% (280/450) | 528.06 tok/s | Baseline |
+| Swift + DFlash2 | 1,295 MiB | 63.76% (278/436) | 528.15 tok/s | +0.02% |
+| Swift + Built-In MTP | 2,657 MiB | 72.02% (260/361) | 376.27 tok/s | -28.74% |
 
-There is no reason to fall back to built-in MTP—keeping DFlash2 preserves 528 tok/s across 3 slots.
+Built-in MTP frees 1,362 MiB of VRAM and achieves higher single-stream acceptance, but `--spec 3 --batch-mtp` trails DFlash2 (`--spec 6`) by nearly 29% in 3-slot aggregate throughput. Keeping DFlash2 preserves 528 tok/s across 3 slots.
+
+## Why Speed Alone Isn't Enough
+
+Before the 5-task exam, a natural-termination algorithm probe (shortest subarray with sum ≥ k, negative numbers allowed) showed the risk of short chains: Base spent 19,713 reasoning tokens (50.3 s) and passed all 3,124 exhaustive inputs; Swift + DFlash2 spent 4,530 tokens (12.1 s) but failed 438 inputs; Swift + MTP raised `IndexError` on 2,640 inputs. That made testing both default effort and UkisAI's recommended `reasoning_effort=xhigh` in the frozen 5-task sandbox essential.
 
 ## Five-Task Bubblewrap Blind Benchmark
 
-Running the same 5 engineering tasks (Python `asyncio` scheduler, TypeScript config + event bus, weighted LRU+TTL, streaming NDJSON, batch aggregation CLI) across Base, Swift default, and Swift at `reasoning_effort=xhigh`:
+Before running the exam, I verified that `reasoning_effort=xhigh` was actually rendered into the prompt (`Reasoning effort is set to xhigh.` via `qwen4_dialect.py`), confirmed across all 76 completion requests.
 
-| Metric | Base (`GSQ-RCO IQ3_XXS`) | Swift (Default) | Swift (`reasoning_effort=xhigh`) |
+Per-task results across the same 5 engineering tasks:
+
+| Task | Base (`GSQ-RCO IQ3_XXS`) | Swift (Default) | Swift (`xhigh`) |
 | :--- | :---: | :---: | :---: |
-| Public Tests | 10/10 | 10/10 | 10/10 |
-| Hidden Tests | 35/35 | 32/35 | 34/35 |
-| Task 1 (`asyncio` scheduler) | 7/7 | Missed edge cases | 7/7 |
-| Task 4 8 MiB Probe Extra Alloc | 8.39 MB | 2,210 B | - |
-| Total Reasoning Tokens | 122,446 | 35,558 (-70.96%) | 80,355 (-34.4%) |
-| Total Wall Time | 445.7 s | 155.8 s (-65.04%) | 287.7 s (-35.5%) |
+| 1 · `asyncio` scheduler | 7/7 · 108.5 s · 28,897 tok | 5/7 · 19.7 s · 652 tok | 7/7 · 49.4 s · 13,076 tok |
+| 2 · TS config & events | 7/7 · 127.3 s · 38,104 tok | 7/7 · 24.9 s · 2,317 tok | 7/7 · 83.5 s · 26,181 tok |
+| 3 · weighted LRU + TTL | 7/7 · 89.2 s · 25,924 tok | 7/7 · 51.0 s · 18,895 tok | 7/7 · 44.2 s · 13,040 tok |
+| 4 · streaming NDJSON | 7/7 · 54.5 s · 14,453 tok | 7/7 · 23.0 s · 4,096 tok | 7/7 · 53.8 s · 15,255 tok |
+| 5 · batch aggregation CLI | 7/7 · 66.1 s · 15,068 tok | 6/7 · 37.2 s · 9,602 tok | 6/7 · 56.8 s · 12,803 tok |
+| **Total (all 10/10 public)** | **35/35 · 445.7 s · 122,446 tok** | **32/35 · 155.8 s · 35,562 tok** | **34/35 · 287.7 s · 80,355 tok** |
 
 {{< mermaid >}}
 flowchart LR
-    S["Swift Qwen4-35B-A3B"] --> D["Default Effort (155.8 s, -70.96% reasoning tok)"]
-    D -->|"Task 1 only 652 tok -> missed edge cases"| R1["32/35 Hidden"]
-    S --> X["reasoning_effort=xhigh (287.7 s, -35.5% vs Base)"]
+    S["Swift Qwen4-35B-A3B"] --> D["Default Effort (155.8 s, -71% reasoning tok)"]
+    D -->|"Task 1 only 652 tok -> 5/7"| R1["32/35 Hidden"]
+    S --> X["reasoning_effort=xhigh (287.7 s, -35% vs Base)"]
     X -->|"Task 1 recovered 7/7"| R2["34/35 Hidden -> Production Cutover"]
 {{< /mermaid >}}
 
-The trade-off is clear:
+Key takeaways:
 
-- Default effort is too terse: it slashes total wall time by 65% and even cuts Task 4's 8 MiB probe allocation down to kilobytes (versus megabytes on Base), but it only spent 652 reasoning tokens on Task 1 and missed async cancellation edge cases, dropping to 32/35.
-- Switching to `reasoning_effort=xhigh` hits the sweet spot: Task 1 recovers to 7/7, total hidden score returns to 34/35, and both wall time and reasoning tokens stay ~35% lower than Base.
+- Default effort is too terse: it cuts total wall time by 65% and even drops Task 4's 8 MiB probe allocation to 2,210 B (versus 8.39 MB on Base), but spending only 652 reasoning tokens on Task 1 missed async cancellation edge cases, dropping the score to 32/35.
+- `reasoning_effort=xhigh` hits the sweet spot: Task 1 recovers to 7/7 (13,076 reasoning tokens), hidden score returns to 34/35, and both wall time and reasoning tokens stay ~35% lower than Base.
+- Remaining miss and probe limit: the single miss on `xhigh` is still Task 5's invalid-UTF-8 case (`engine.py` iterates in text mode and raises a decode error with byte offset 10 before line numbering reports `line 2`). On Task 4's 8 MiB probe, `xhigh` peaked at 25.17 MB extra allocation (buffering the full chunk and slicing copies before checking the limit), showing that longer reasoning chains do not automatically guarantee tighter memory bounds.
 
 ---
 

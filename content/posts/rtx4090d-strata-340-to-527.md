@@ -3,35 +3,55 @@ title: "在单卡 RTX 4090 D 上把 Strata 三路并发从 340 提到 527 tok/s"
 slug: "rtx4090d-strata-340-to-527"
 date: "2026-12-13T12:10:00+08:00"
 tags: ["rtx4090d", "strata", "cuda", "qwen4", "dflash2", "cupti", "inference"]
-description: "在单卡 24GB RTX 4090 D（GSQ-RCO 3.25 bpw + BF16 视觉 + 256K 上下文 + 3-slot + DFlash2）上，通过多 slot QSA 批处理、DFlash2 六列共享词表头与干线 GEMM 合批、GDN 提交合批和动态草稿行分配，将三路并发聚合吞吐从 340.26 提到 527.04 tok/s（+54.89%）。"
+description: "在单卡 24GB RTX 4090 D（GSQ-RCO 3.25 bpw + BF16 视觉 + 256K 上下文 + 3-slot + DFlash2）上，从 CUPTI 带宽墙定位到多轮合批、独立预填 slab 与三槽动态草稿行调度，将三路并发聚合吞吐从 340.26 提到 527.04 tok/s（+54.89%）。"
 ---
 
 上一篇在 24GB RTX 4090 D 上定版了 `GSQ-RCO 3.25 bpw` 加 BF16 视觉，三路并发聚合跑在 340 tok/s 上下。单看数字已经能用，不过功耗监控里有个现象：跑 131K 长上下文 prefill 时，整卡功耗死死贴在 420–423.6 W（逼近 425 W 功耗墙）；一进 decode，功耗直接掉到 345–370 W。
 
 拿 CUPTI 抓完 profile 才看明白，单路 `Q6_K` 已经吃到了 915 GB/s，达到 4090 D GDDR6X 理论带宽（1,008 GB/s）的 90.8%。单路已经撞在显存带宽墙上，继续硬抠单路收益很有限，真正的空间在三路并发的调度开销和合批效率。
 
-从上游原版（`2855160a`）出发，在同模型、同 256K 上下文、同 3-slot + DFlash2 配置下做了几轮引擎优化，线上版本（`8e171f0f`）的三路聚合吞吐被推过 527 tok/s，所有改动已整理为 4 条 commit 开源在 [ferstar/Strata (`feat/ad102-4090d-opt`)](https://github.com/ferstar/Strata/tree/feat/ad102-4090d-opt)。
+从上游原版（`2855160a`）出发，在同模型、同 256K 上下文、同 3-slot + DFlash2 配置下做了五轮引擎优化，最终把线上版本（`8e171f0f`）的三路聚合吞吐推过 527 tok/s。所有改动已整理为 4 条 commit 开源在 [ferstar/Strata (`feat/ad102-4090d-opt`)](https://github.com/ferstar/Strata/tree/feat/ad102-4090d-opt)。
 
-## 单路已经顶住，空间在多路合批
+## 第一步：把单路带宽墙和多路发射碎片拆开看
 
-decode 阶段是典型的 memory-bound。CUPTI 实测单路 `Q6_K` 权重读取已经占掉九成显存带宽，GPU 计算单元大部分时间在等显存搬数据，所以功耗顶不到 425 W 墙。
+decode 阶段是典型的 memory-bound。单路 `Q6_K` 权重读取占掉九成显存带宽后，GPU 计算单元大部分时间在等显存搬数据，功耗自然顶不到 425 W。
 
 反过来，三路并发（`--batch 3`）下原本的聚合吞吐甚至还不如单路，说明多 slot 之间不仅没吃满计算复用，还被大量的 kernel launch 和小矩阵碎片拖慢了。
 
-优化落在四件事上：
+第一轮（`0d93a0b1`）先治底层的内核与显存借用：
+
+- 启用面向 114-SM Ada / 384-bit / 72 MiB L2 的特定 B6 MMVQ 验证内核（`STRATA_AD102_OPT=1`），覆盖 `Q6_K` 5/6 列和 `Q5_K`/`Q4_K`/`IQ4_XS` 6 列，固定 K 展开并保留原始归约顺序。
+- 4,096-token fused prefill 划出 1,498 MiB 独立工作区（`STRATA_AD102_RESIDENT_SLAB=1`），不再从专家缓存借用 1,933 个槽（2.13 GiB）。
+- 开启独立 CUDA stream 提前预取下一层流式 KV（`STRATA_KV_PREFETCH=1`），并将三路 batch DFlash2 的 CUDA Graph LRU 上限设为 6。
+
+单这一轮，三路聚合就从 340.26 涨到 396.07 tok/s（+16.40%），32K 冷 prefill 从 9,493.6 涨到 10,526.5 tok/s（+10.88%）。
+
+## 中段合批：砍掉两万次零散 launch
+
+接下来几轮把注意力全放在消除 CPU 发射开销和小矩阵碎片上：
 
 1. 多 slot QSA 批处理：把原本逐 slot 零散提交的注意力 kernel 合并批处理，单次步骤的 launch 次数从 19,910 压到 2,500。
 2. DFlash2 六列共享词表头与干线 GEMM 合批：把投机解码的草稿头与主干矩阵乘合并提交，对应阶段耗时从 83.5 ms 降到 29.5 ms。
-3. GDN 提交合批：将原本 8,849 次零散提交合并为 50 次，砍掉大量 CPU 侧驱动发射开销。
-4. 高接受率三槽动态草稿行分配：根据三个并发 slot 的实际草稿接受率动态分配 draft 行预算，避免高接受率路被低接受率路拖慢。
+3. GDN 提交合批：将原本 8,849 次零散提交合并为 50 次，砍掉大量驱动发射开销。
+
+做到这里，三路聚合已经推到 463–477 tok/s，离 500 门槛只差最后几十毫秒。
+
+## 冲 500 tok/s 的尾段调度与踩坑
+
+拆开三路 160 token 并发的逐事件时间线，发现末尾拖后腿的是负载不平衡：三路 8 个 draft 行原本按槽号静态分 `3/3/2`，第三槽长期少一行。前两槽在 861 ms 和 886 ms 就完成了，第三槽还剩 44 个 token，被迫 `BSTOP` 切回单路 `GEN` 又多花了 130 ms。
+
+为了吃掉这段尾巴，中途试了两个被直接否决的激进补丁：
+
+- 尝试复用首 `GEN` 预填的 `rejected.patch`，三路速度冲到 532–543 tok/s，但在错峰自由文本测试里中文第 28 个 token 发生 ID 偏移，因为复用路径和全量重读路径计算不同，直接否决。
+- 无条件按剩余额度动态给行的 `balance.patch`，速度到了 508 tok/s，但错峰中文第 123 个 token 同样出现偏移，继续否决。
+
+最终留下的 `guard.patch`（`8e171f0f`）加了严格门控：仅在三槽、8 行、未开 suffix 且每槽已尝试至少 12 个草稿、接受率均达到 90% 时才动态调整行预算。结果三路几乎同时结束（932.87 / 933.07 / 933.33 ms），省掉尾槽回切，把三路聚合推过 527 tok/s。
 
 {{< mermaid >}}
 flowchart LR
-    B0["Upstream Baseline (2855160a, 340.26 tok/s)"] --> O1["Multi-Slot QSA Batching (19,910 -> 2,500 launches)"]
-    O1 --> O2["DFlash2 6-Col Shared Head + Trunk GEMM Batch (83.5 -> 29.5 ms)"]
-    O2 --> O3["GDN Submit Batching (8,849 -> 50)"]
-    O3 --> O4["Dynamic Draft Row Allocation (3-Slot)"]
-    O4 --> FIN["Production (8e171f0f, 527.04 tok/s, +54.89%)"]
+    B0["Upstream (2855160a, 340.26 tok/s)"] --> R1["R1: AD102 MMVQ + 1,498 MiB Slab (396.07 tok/s)"]
+    R1 --> R2["R2-R4: QSA / DFlash2 GEMM / GDN Batching (~470 tok/s)"]
+    R2 --> R5["R5: Guarded 3-Slot Dynamic Draft Rows (527.04 tok/s)"]
 {{< /mermaid >}}
 
 ## 上游原版与终版实测对比
@@ -43,9 +63,10 @@ flowchart LR
 | 3 路并发聚合吞吐 | 340.26 tok/s | 527.04 tok/s | +54.89% |
 | 单路代码 decode | 433.62 tok/s | 454.29 tok/s | +4.77% |
 | 32K 冷 prefill | 9,493.6 tok/s | 10,584 tok/s | +11.5% |
-| BF16 视觉端到端 | 基线 | 提速 21%–31% | - |
+| 校准卡视觉（TTFT / 总耗时） | 205.91 / 256.41 ms | 158.43 / 206.69 ms | -23.1% / -19.4% |
+| 包裹标签视觉（TTFT / 总耗时） | 201.56 / 252.46 ms | 134.16 / 182.35 ms | -33.4% / -27.8% |
 
-单路代码 decode 只涨了不到 5%，和前面 CUPTI 看到的显存带宽墙吻合；真正的变化在三路并发聚合——从“三路不如单路”直接拉到 527 tok/s 档位，32K 冷 prefill 和 BF16 视觉端到端也顺带吃到合批与发射精简的好处。
+单路代码 decode 只涨了不到 5%，和前面 CUPTI 看到的显存带宽墙吻合；真正的变化在三路并发聚合、32K 冷 prefill 和两项 BF16 视觉端到端延迟上。
 
 ## 数值一致性与 batch invariance
 
