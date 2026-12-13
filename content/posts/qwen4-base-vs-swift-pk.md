@@ -10,13 +10,13 @@ UkisAI 放出了基于 `Qwen4-35B-A3B` 的后训练微调版 `Swift Qwen4-35B-A3
 
 不过有两个问题没法靠猜：第一，用 Base 模型训练的 DFlash2 投机解码草稿头，套在微调过的 Swift 上会不会掉接受率，要不要改用官方内置的 MTP？第二，Swift 主打更短的思考链，进真实编码盲测到底会省时间还是会漏边界？
 
-直接拉进同一套 37 文件冻结的 5 题 Bubblewrap 盲测考场，在终版 `8e171f0f` 引擎（256K 上下文、3-slot）上跑了完整对照。
+把两个模型放进同一套 37 文件冻结的 5 题 Bubblewrap 盲测，在终版 `8e171f0f` 引擎（256K 上下文、3-slot）上跑了完整对照。
 
 ## 投机解码选 DFlash2 还是官方 MTP
 
 本来担心 Base 训练的 DFlash2 碰到后训练模型会因为分布偏移掉接受率，结果实测刚好相反：Swift 的 Thinking 接受率不仅没掉，还略高于 Base。
 
-三组引擎配置在 3-slot 并发下的聚合吞吐直接拉开了差距：
+三组配置在 3-slot 并发下的聚合吞吐差距明显：
 
 | 配置 | Thinking 接受率 | 3 路并发聚合吞吐 | 相对变化 |
 | :--- | :---: | :---: | :---: |
@@ -24,11 +24,11 @@ UkisAI 放出了基于 `Qwen4-35B-A3B` 的后训练微调版 `Swift Qwen4-35B-A3
 | Swift + DFlash2 | 63.76% | 528.15 tok/s | +0.21% |
 | Swift + 官方内置 MTP | - | 376.27 tok/s | -28.8% |
 
-结论很明确：完全没必要为了微调模型换回官方内置 MTP，继续沿用 DFlash2 能保住 528 tok/s 的三路聚合吞吐。
+所以没必要为了微调模型换回官方内置 MTP，沿用 DFlash2 就能保住 528 tok/s 的三路聚合吞吐。
 
 ## 五题 Bubblewrap 盲测对照
 
-接着在完全相同的 5 题 Bubblewrap 考场（Python `asyncio` 调度器、TypeScript 配置与事件总线、加权 LRU+TTL、流式 NDJSON、批量汇总 CLI）下，对比了 Base、Swift 默认档和 Swift 官方建议的 `reasoning_effort=xhigh` 档：
+同样的 5 题用例（Python `asyncio` 调度器、TypeScript 配置与事件总线、加权 LRU+TTL、流式 NDJSON、批量汇总 CLI）下，对比 Base、Swift 默认档和官方建议的 `reasoning_effort=xhigh` 档：
 
 | 对比项 | Base (`GSQ-RCO IQ3_XXS`) | Swift（默认档） | Swift（`reasoning_effort=xhigh`） |
 | :--- | :---: | :---: | :---: |
@@ -47,7 +47,7 @@ flowchart LR
     X -->|"Task 1 recovered 7/7"| R2["34/35 Hidden -> Production Cutover"]
 {{< /mermaid >}}
 
-这组数据把 Swift 的脾气照得很清楚：
+两个档位的差别很清楚：
 
 - 默认档太省 token 了：五题总耗时直接砍掉 65%，而且在 Task 4 的 8 MiB 超长行探针里，它把额外内存分配压到了 KB 级（此前 Base 是 MB 级）。但它在 Task 1 上只思考了 652 tokens 就急着交卷，漏掉并发取消边界，总分掉到 32/35。
 - 切到 `reasoning_effort=xhigh` 后平衡点出来了：Task 1 立刻回到 7/7 满分，总分 34/35，同时五题总耗时和推理 token 仍比 Base 少约 35%。

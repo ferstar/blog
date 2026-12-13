@@ -6,13 +6,13 @@ tags: ["rtx4090d", "strata", "cuda", "qwen4", "dflash2", "cupti", "inference"]
 description: "Optimizing Strata on a single 24GB RTX 4090 D (GSQ-RCO 3.25 bpw + BF16 vision, 256K context, 3-slot + DFlash2) via multi-slot QSA batching, DFlash2 shared head + trunk GEMM batching, GDN submit batching, and dynamic draft row allocation—lifting 3-slot aggregate throughput from 340.26 to 527.04 tok/s (+54.89%)."
 ---
 
-In my previous setup on a 24GB RTX 4090 D (`GSQ-RCO 3.25 bpw` + BF16 vision), 3-slot aggregate throughput sat around 340 tok/s. Power telemetry showed an interesting split: during 131K prefill, board power stayed pinned at 420–423.6 W (right against the 425 W cap), while decode dropped to 345–370 W.
+In my previous setup on a 24GB RTX 4090 D (`GSQ-RCO 3.25 bpw` + BF16 vision), 3-slot aggregate throughput sat around 340 tok/s. Power telemetry showed a split: during 131K prefill, board power stayed pinned at 420–423.6 W (right against the 425 W cap), while decode dropped to 345–370 W.
 
 CUPTI profiling explained why: single-stream `Q6_K` weight reads were already pulling 915 GB/s—90.8% of the 4090 D's 1,008 GB/s theoretical GDDR6X bandwidth. Single-stream decode was already memory-bound; the real headroom was in multi-slot scheduling overhead and batching efficiency.
 
 Starting from upstream (`2855160a`), I ran several rounds of engine optimizations under the exact same model, 256K context, and 3-slot + DFlash2 config, pushing the production build (`8e171f0f`) past 527 tok/s aggregate. All changes are published as 4 clean commits at [ferstar/Strata (`feat/ad102-4090d-opt`)](https://github.com/ferstar/Strata/tree/feat/ad102-4090d-opt).
 
-## Why Decode Sits at 370 W and Multi-Slot Batching Matters
+## Single Stream Is Capped; The Gain Is in Batching
 
 Decode is memory-bound: with 90% of VRAM bandwidth saturated by single-stream weight reads, compute units spend most of their time waiting on memory, leaving power below the 425 W wall.
 
@@ -49,10 +49,10 @@ Single-stream code decode moved by under 5%, matching the bandwidth wall seen in
 
 ## Numerical Verification and Batch Invariance
 
-Heavy GEMM batching and launch-path refactors can easily introduce silent math bugs. We verified 77.47 million logits bitwise against the baseline to confirm no logical regressions.
+Heavy GEMM batching and launch-path refactors can easily introduce silent math bugs. I verified 77.47 million logits bitwise against the baseline to confirm no logical regressions.
 
 Batching does naturally introduce minor batch-invariance differences: changing batch sizes alters parallel reduction order, producing a few ULPs of floating-point noise in the least significant bits. That is normal IEEE 754 non-associativity and does not degrade greedy or sampled output quality.
 
 ---
 
-The optimized build is now live on the 4090 D, holding 527 tok/s across 3 slots with 256K context and BF16 vision in 24GB of VRAM—getting full mileage out of a single consumer card for parallel local workers.
+The optimized build is now live on the 4090 D: 527 tok/s across 3 slots with 256K context and BF16 vision in 24GB of VRAM. For daily parallel local workers, this card's compute is fully used.
