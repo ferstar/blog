@@ -6,7 +6,7 @@ tags: ["llm", "agent", "inference"]
 description: "A small local model spent 64 minutes cross-checking citations against a multi-thousand-page PDF while the UI showed 1,100+ tok/s. Batching lookups by page index, capping thinking effort at medium, and deferring punctuation fixes cuts both round trips and context bloat."
 ---
 
-I had a small local model revise a draft against a multi-thousand-page PDF: look up details via an index, cross-check every citation against its cited source, and tidy up punctuation and formatting along the way. After 64 minutes it still hadn't finished, even though the UI kept showing `1,100+ tok/s` in the top-right corner.
+Saw a textbook case recently: a small local model was tasked with revising a draft against a multi-thousand-page PDF—looking up details via an index, cross-checking every citation against its cited source, and tidying up punctuation and formatting along the way. After 64 minutes it still hadn't finished, even though the UI kept showing `1,100+ tok/s` in the top-right corner.
 
 That number mixes prefill and decode together. Feed the model a large chunk of source text and the input tokens alone inflate the counter—it is nowhere near actual output speed.
 
@@ -22,7 +22,7 @@ Take citation checking. If the model flips to the cited page, finds the passage,
 
 It wonders if the page number is off, checks two pages before and after, still finds nothing, picks a few keywords to grep the whole document, gets multiple similar hits, and reads surrounding context for each one. Half an hour later, the citation is still unresolved and the rest of the draft hasn't even been touched.
 
-All I wanted there was a quick note: "Not found on this page."
+All it really needed to do there was leave a quick note: "Not found on this page."
 
 Giving a small model high thinking effort is like letting an overeager intern improvise—it usually makes things worse. Especially when the stopping condition isn't explicit, more thinking budget just means more hesitation and self-inflicted detours.
 
