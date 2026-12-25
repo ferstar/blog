@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Trio Pith · HTML to Markdown in Go</title>
     <link rel="icon" href="./mark.svg" />
-    <link rel="stylesheet" href="./style.css" />
-    <script>
+    <script data-cfasync="false">
       {
         const params = new URLSearchParams(location.search);
         const embed = params.get("embed");
         const root = document.documentElement;
+        // Relative module imports and fetches do not inherit the iframe query.
+        root.dataset.version = "?v=" + encodeURIComponent(params.get("v") || "20261225-2");
+        const style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = "./style.css" + root.dataset.version;
+        document.head.append(style);
         if (embed === "playground" || embed === "benchmarks") {
           root.dataset.embed = embed;
         }
         root.classList.toggle("dark", params.get("theme") === "dark");
       }
     </script>
-    <script type="module" src="./main.js"></script>
+    <noscript><link rel="stylesheet" href="./style.css" /></noscript>
+    <script data-cfasync="false" type="module">
+      import("./main.js" + document.documentElement.dataset.version);
+    </script>
   </head>
   <body>
     <header>

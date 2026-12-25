@@ -14,7 +14,12 @@
 </noscript>
 {{- if not (.Page.Store.Get "trio-pith") -}}
   {{- .Page.Store.Set "trio-pith" true -}}
-  <script type="module">
+  {{- $hashes := slice -}}
+  {{- range slice "index.html" "style.css" "main.js" "app.js" "charts.js" "preview.js" "wasm_exec.js" "fixtures/manifest.json" "benchmarks/balanced.json" -}}
+    {{- $hashes = $hashes | append (sha256 (readFile (printf "static/demos/trio-pith/%s" .))) -}}
+  {{- end -}}
+  <script data-cfasync="false" type="module">
+    const version = {{ substr (sha256 (delimit $hashes "")) 0 12 }};
     const frames = Array.from(document.querySelectorAll("iframe[data-trio-pith]"));
     const isDark = () => document.documentElement.classList.contains("dark");
 
@@ -38,7 +43,8 @@
         if (toggle) toggle.hidden = true;
       });
       const theme = isDark() ? "dark" : "light";
-      iframe.src = "/demos/trio-pith/?embed=" + iframe.dataset.trioPith + "&theme=" + theme;
+      const params = new URLSearchParams({ embed: iframe.dataset.trioPith, theme, v: version });
+      iframe.src = "/demos/trio-pith/?" + params;
       iframe.hidden = false;
     }
 

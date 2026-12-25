@@ -1,5 +1,5 @@
-import { node, preview } from "./preview.js";
-import "./wasm_exec.js";
+const { version } = document.documentElement.dataset;
+const { node, preview } = await import("./preview.js" + version);
 
 const $ = (id) => document.getElementById(id);
 const source = $("source");
@@ -78,7 +78,7 @@ function render() {
   $("inspect").hidden = mode !== 2;
   $("chunk").hidden = mode !== 3;
   output.replaceChildren();
-  if (!doc) return;
+  if (!doc) return output.append($("stats").textContent || "Paste HTML to see the result.");
   if (doc.error) return output.append(doc.error);
   if (mode === 4)
     return output.append(node("pre", JSON.stringify(doc, null, 2)));
@@ -125,6 +125,11 @@ let original;
 function extract() {
   clearTimeout(timer);
   if (!engine || loading) return;
+  if (!source.value) {
+    doc = undefined;
+    render();
+    return;
+  }
   const start = performance.now();
   doc = JSON.parse(
     engine.extract(
@@ -173,6 +178,7 @@ function updateDraft() {
   loading = false;
   original = undefined;
   draft = source.value;
+  $("stats").textContent = "";
   select("samples", $("paste"));
   clearTimeout(timer);
   timer = setTimeout(extract, 180);
@@ -183,7 +189,6 @@ function showDraft() {
   updateDraft();
   doc = undefined;
   render();
-  $("stats").textContent = "";
   $("result").scrollTop = 0;
   source.focus();
 }
@@ -193,15 +198,15 @@ async function fixture(page, button) {
   clearTimeout(timer);
   loading = true;
   select("samples", button);
+  $("stats").textContent = "Loading " + page.label + "…";
   doc = undefined;
   render();
   original = undefined;
   source.value = "";
-  $("stats").textContent = "Loading " + page.label + "…";
   try {
     if (!cache.has(page.id)) {
       // Serve snapshots as plain text so the CDN doesn't rewrite their HTML.
-      const response = await fetch("./fixtures/" + page.id + ".txt");
+      const response = await fetch("./fixtures/" + page.id + ".txt?v=" + page.sha256);
       if (!response.ok) throw new Error("HTTP " + response.status);
       const bytes = await response.arrayBuffer();
       if (bytes.byteLength !== page.bytes) throw new Error("Incomplete HTML");
@@ -211,6 +216,7 @@ async function fixture(page, button) {
     if (current === revision) {
       loading = false;
       $("stats").textContent = page.label + " · " + error.message + " · Click to retry";
+      render();
     }
     return;
   }
@@ -223,7 +229,7 @@ async function fixture(page, button) {
 }
 
 async function presets() {
-  const response = await fetch("./fixtures/manifest.json");
+  const response = await fetch("./fixtures/manifest.json" + version);
   if (!response.ok) throw new Error("HTTP " + response.status);
   const pages = await response.json();
   pages.forEach((page) => {
@@ -279,8 +285,9 @@ presets().catch(() => {
 render();
 
 async function load() {
+  await import("./wasm_exec.js" + version);
   const go = new Go();
-  const response = await fetch("./pith.wasm");
+  const response = await fetch("./pith.wasm" + version);
   if (!response.ok) throw new Error("WASM HTTP " + response.status);
   $("status").textContent = "Starting Go runtime…";
   const { instance } = await WebAssembly.instantiate(

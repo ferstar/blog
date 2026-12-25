@@ -1,5 +1,5 @@
 const root = document.documentElement;
-const { embed } = root.dataset;
+const { embed, version } = root.dataset;
 
 if (embed && window.parent !== window) {
   const main = document.querySelector("main");
@@ -26,6 +26,6 @@ if (embed !== "benchmarks") {
     updateThemeIcon();
   };
   updateThemeIcon();
-  import("./app.js");
+  import("./app.js" + version);
 }
-if (embed !== "playground") import("./charts.js");
+if (embed !== "playground") import("./charts.js" + version);

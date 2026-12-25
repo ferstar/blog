@@ -1,7 +1,8 @@
-import { node, table } from "./preview.js";
+const { version } = document.documentElement.dataset;
+const { node, table } = await import("./preview.js" + version);
 
 async function loadBenchmarks() {
-  const response = await fetch("./benchmarks/balanced.json");
+  const response = await fetch("./benchmarks/balanced.json" + version);
   if (!response.ok) throw new Error("Benchmark data unavailable");
   drawDashboard(await response.json());
 }
