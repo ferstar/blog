@@ -9,7 +9,7 @@ draft: false
 
 > I am not a native English speaker; this article was translated by AI.
 
-In [the previous post]({{< relref "rtx4090d-gpu-unlock-strata-benchmark.md" >}}), I unlocked the RTX 4090 D and measured nearly doubled throughput on certain Tensor GEMM workloads. [After sharing the results on X](https://x.com/ferstar_org/status/2114172808305762327?s=20), a friend noted: "This probably does little to nothing for quantized MoE inference."
+In [the previous post]({{< relref "rtx4090d-gpu-unlock-strata-benchmark.md" >}}), I unlocked the RTX 4090 D and measured nearly doubled throughput on certain Tensor GEMM workloads. [After sharing the results on X](https://x.com/ferstar/status/2114172808305762327?s=20), a friend noted: "This probably does little to nothing for quantized MoE inference."
 
 This card mainly runs Strata with an IQ3_S-quantized Qwen3.8-Flash-Next model. Checking the source and logs against actual compute paths confirms that assessment.
 

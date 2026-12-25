@@ -7,7 +7,7 @@ description: "4090 D 解锁翻倍了浮点 Tensor 算力，但跑低比特量化
 draft: false
 ---
 
-[上一篇]({{< relref "rtx4090d-gpu-unlock-strata-benchmark.md" >}})给 RTX 4090 D 解锁了限制，在纯 GEMM 测试里，部分 Tensor 指令吞吐接近翻倍。[发到 X 后](https://x.com/ferstar_org/status/2114172808305762327?s=20)，有朋友提醒：“这对跑 MoE 量化推理可能几乎没用。”
+[上一篇]({{< relref "rtx4090d-gpu-unlock-strata-benchmark.md" >}})给 RTX 4090 D 解锁了限制，在纯 GEMM 测试里，部分 Tensor 指令吞吐接近翻倍。[发到 X 后](https://x.com/ferstar/status/2114172808305762327?s=20)，有朋友提醒：“这对跑 MoE 量化推理可能几乎没用。”
 
 我在家里这张卡上主要跑 Strata + IQ3_S 量化的 Qwen3.8-Flash-Next。翻了源码再拉出运行日志对照，实际情况确实如此。
 

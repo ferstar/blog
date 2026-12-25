@@ -17,7 +17,7 @@
 [[main]]
   identifier = "x-twitter"
   pre = "x-twitter"
-  url = "https://x.com/ferstar_org"
+  url = "https://x.com/ferstar"
   weight = 32
 
 [[main]]
@@ -31,3 +31,9 @@
   pre = "rss"
   url = "/en/index.xml"
   weight = 40
+
+[[footer]]
+  identifier = "x-twitter"
+  name = "X"
+  pre = "x-twitter"
+  url = "https://x.com/ferstar"
