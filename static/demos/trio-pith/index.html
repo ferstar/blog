@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trio Pith · HTML to Markdown in Go</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      {
+        const params = new URLSearchParams(location.search);
+        const embed = params.get("embed");
+        const root = document.documentElement;
+        if (embed === "playground" || embed === "benchmarks") {
+          root.dataset.embed = embed;
+        }
+        root.classList.toggle("dark", params.get("theme") === "dark");
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#"
+          ><img width="30" src="./mark.svg" alt="" />Trio Pith</a
+        >
+        <nav class="row">
+          <a href="#playground">Playground</a
+          ><a href="#benchmarks">Benchmarks</a
+          ><a href="#architecture">Architecture</a
+          ><a href="#cli">CLI &amp; Go</a>
+          <a href="https://github.com/trio-pith/trio-pith">GitHub</a>
+          <a href="https://github.com/trio-pith/trio-pith#readme">Docs</a>
+          <a href="https://www.apache.org/licenses/LICENSE-2.0"
+            >License · Apache-2.0</a
+          >
+          <a href="#method">V1.0</a>
+        </nav>
+        <small id="status" role="status">Loading local WASM…</small>
+        <button id="theme" aria-label="Switch color theme">☾</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <small
+            ><a href="#method">V1.0</a> &nbsp; / &nbsp; BUILT FOR LLM AGENTS
+            &amp; RAG</small
+          >
+          <h1>HTML in.<br /><em>Markdown out.</em></h1>
+          <p>
+            Turn noisy HTML into Markdown with code, tables and an outline.
+            Keep detected login screens and paywalls out of your agent’s
+            context. Run locally with zero uploads.
+          </p>
+          <div class="actions row">
+            <a href="#playground">Try Playground →</a>
+            <a href="#cli">Quick Start</a>
+            <a href="https://github.com/trio-pith/trio-pith">GitHub ↗</a>
+          </div>
+        </div>
+        <aside>
+          <svg
+            viewBox="0 0 400 190"
+            aria-label="HTML layers distilled into a Markdown document"
+            role="img"
+          >
+            <defs>
+              <pattern
+                id="grid"
+                width="12"
+                height="12"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle
+                  cx="6"
+                  cy="6"
+                  r=".9"
+                  fill="currentColor"
+                  opacity=".28"
+                />
+              </pattern>
+              <g id="sheet" stroke="currentColor" stroke-width="1.4">
+                <rect x="-84" y="-57" width="168" height="114" rx="7" />
+              </g>
+            </defs>
+            <rect width="400" height="190" fill="url(#grid)" />
+            <g transform="translate(200 132) matrix(1 .4 -1 .4 0 0)">
+              <use href="#sheet" fill="currentColor" />
+              <g transform="translate(-36 -36)">
+                <use href="#sheet" fill="var(--tint)" />
+                <path
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-dasharray="6 5"
+                  d="M-63 -32H63M-63 -15H63M-63 2H63M-63 19H63M-63 36H63"
+                />
+              </g>
+              <g transform="translate(-72 -72)">
+                <use href="#sheet" fill="var(--card)" />
+                <path
+                  stroke="currentColor"
+                  stroke-width="8"
+                  d="M-63 -34H2M-63 -11H64M-63 6H46M-63 23H60M-63 40H12"
+                />
+                <path
+                  stroke="currentColor"
+                  stroke-width="4"
+                  d="M31 -43V-24M41 -43V-24M26 -38H47M26 -30H47"
+                />
+              </g>
+            </g>
+          </svg>
+          <p>
+            <b>40.9 KiB</b> of static weights for 48 GBDT trees, smaller than a
+            60 KiB favicon.
+          </p>
+          <p>
+            <b>1.96 MiB gzip</b> for the complete browser module, including Go
+            runtime, x/net/html and weights.
+          </p>
+        </aside>
+      </div>
+      <a class="metric-source" href="#benchmarks">70-Page Showdown · 5 Engines · 7 Categories ↓</a>
+      <div class="metrics">
+        <div>
+          <strong>100%</strong>Content recall
+          <small>go-readability 91.0% · go-trafilatura 87.6%</small>
+        </div>
+        <div>
+          <strong>98.3%</strong>Table fidelity
+          <small>59 of 60 intact · WebXtract MD 40 of 60</small>
+        </div>
+        <div>
+          <strong>1.9–4.1×</strong>P95 speedup vs Go peers
+          <small>13.21 ms vs 25.45 ms and 54.17 ms</small>
+        </div>
+        <div>
+          <strong>69.2 <span>MiB</span></strong>Median peak RSS
+          <small>go-readability 74.7 MiB · go-trafilatura 157.5 MiB</small>
+        </div>
+      </div>
+      <section id="playground">
+        <div class="row">
+          <h2>Playground</h2>
+          <small>Local execution · No uploads</small>
+        </div>
+        <div id="samples" class="row">
+          <div id="custom">
+            <button id="paste">Paste HTML</button>
+            <button id="import">Import .html</button>
+            <input id="file" type="file" accept=".html,.htm,text/html" hidden />
+          </div>
+        </div>
+        <div class="panel">
+          <div class="bar" id="stats" role="status">
+            Initializing Go runtime…
+          </div>
+          <div class="split">
+            <div>
+              <div class="bar">
+                HTML5 source <button id="clear">Clear</button>
+              </div>
+              <textarea
+                id="source"
+                spellcheck="false"
+                aria-label="HTML source"
+                placeholder="Paste raw HTML5 here or import an .html file…"
+              ></textarea>
+            </div>
+            <div>
+              <div id="views" class="bar">
+                <button>Rendered</button><button>Raw Markdown</button
+                ><button>GBDT · 34D</button><button>Token Chunker</button
+                ><button>Metadata &amp; JSON</button>
+              </div>
+              <div id="result">
+                <div id="inspect" hidden>
+                  <label
+                    >Threshold
+                    <input
+                      id="threshold"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step=".01" /><output></output
+                  ></label>
+                </div>
+                <div id="chunk" hidden>
+                  <label
+                    >Max tokens
+                    <input
+                      id="budget"
+                      type="range"
+                      min="16"
+                      max="512"
+                      value="96" /><output></output
+                  ></label>
+                  <label
+                    >Overlap
+                    <input
+                      id="overlap"
+                      type="range"
+                      min="0"
+                      max="95"
+                      value="12" /><output></output
+                  ></label>
+                </div>
+                <article id="output"></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="benchmarks">
+        <h2>Benchmarks</h2>
+
+        <h3>All 70 Pages · 5 Engines</h3>
+        <div id="legend" class="row" aria-label="Toggle engines in both charts"></div>
+        <div id="charts">
+          <div class="plot">
+            <div class="plot-head">
+              <b>Pareto frontier</b>
+              <select id="axis" aria-label="Vertical axis">
+                <option value="quality">Extraction quality</option>
+                <option value="recall">Body recall</option>
+                <option value="structure">Structure average</option>
+              </select>
+            </div>
+            <svg id="scatter" aria-label="Quality versus P95 latency"></svg>
+            <p>Quality = 0.5 × recall + 0.5 × mean(code, table, heading).
+              Bubble area represents peak RSS (MiB).</p>
+          </div>
+          <div class="plot">
+            <div class="plot-head"><b>Engine profiles</b><span>Higher is better</span></div>
+            <svg id="radar" viewBox="0 0 380 320" aria-label="Six-axis engine comparison"></svg>
+            <p>Speed and memory use inverse P95 and RSS. The fastest and lightest
+              engines score 100% on their respective axes.</p>
+          </div>
+        </div>
+        <div id="scorecard"></div>
+        <p id="method">
+          Highlights mark column leaders, including ties. ↓ Lower is better.
+          All five engines used the same 70 HTML snapshots, with three content and
+          two noise anchors per page. Plain text scores 0% for Markdown structure.
+          Latency pools three runs. RSS is the median peak across runs.
+          In a separate test, Trio Pith detected all four HTTP 200 login or paywall pages.
+        </p>
+        <div id="plot-tip" role="tooltip" hidden></div>
+      </section>
+      <section id="architecture">
+        <h2>Architecture</h2>
+        <p>
+          One DOM feeds metadata and Markdown. Each block gets a probability
+          from the same Go scorer, within 8.44e-15 of the Python reference.
+        </p>
+        <p>
+          V1.0 uses one scoring pass. An experimental second pass used 30 depth-3
+          trees over neighboring scores and block structure. Headings inherited
+          high-confidence decisions from the following content. Residual noise
+          rose to 22.9% on the frozen set, so the experiment stayed offline.
+        </p>
+        <div class="flow">
+          <div><b>Parse once</b>HTML → DOM<br />Text, links and tables</div>
+          <div>
+            <b>34 features</b>Structure and text only. No domain names or CSS
+            classes.
+          </div>
+          <div>
+            <b>48 trees · depth 4</b>Score each block, then apply the keep
+            threshold and wall checks.
+          </div>
+          <div><b>Export</b>Markdown, outline, metadata and token chunks</div>
+        </div>
+        <a id="inspect-link" href="#playground"
+          >Inspect block scores and all 34 features →</a
+        >
+      </section>
+      <section id="cli">
+        <h2>CLI &amp; Go</h2>
+        <div class="split">
+          <div>
+            <div class="bar">Terminal<button>Copy</button></div>
+            <pre>
+go install github.com/trio-pith/trio-pith/cmd/pith@latest
+pith extract --format frontmatter page.html
+pith chunk --max-tokens 256 article.md</pre>
+          </div>
+          <div>
+            <div class="bar">Go SDK<button>Copy</button></div>
+            <pre>
+import "github.com/trio-pith/trio-pith/pkg/extractor"
+
+doc, err := extractor.Extract(data, extractor.Options{})
+if err != nil { return err }
+println(doc.Markdown)</pre>
+          </div>
+        </div>
+      </section>
+      <footer class="row">
+        © 2026 Trio Pith Contributors <a href="#method">V1.0</a
+        ><a href="https://github.com/trio-pith/trio-pith">GitHub</a>
+        <a href="https://github.com/trio-pith/trio-pith#readme">Docs</a>
+        <a href="https://www.apache.org/licenses/LICENSE-2.0"
+          >License · Apache-2.0</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

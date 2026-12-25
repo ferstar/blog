@@ -333,6 +333,21 @@ header.items-center {
   border-bottom-color: rgba(23, 23, 23, 0.98);
 }
 
+@media (max-width: 27rem) {
+  /* 窄屏下从整组操作按钮左侧展开，避免浮层撑宽文章。 */
+  .article-header-actions {
+    position: relative;
+  }
+
+  .sponsor-button-wrapper {
+    position: static;
+  }
+
+  .sponsor-header-arrow {
+    left: 50%;
+  }
+}
+
 /* --- AI Study Button & Popover --- */
 .ai-study-wrapper {
   position: relative;

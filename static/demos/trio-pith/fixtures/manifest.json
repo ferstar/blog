@@ -1,0 +1,74 @@
+[
+  {
+    "id": "docker",
+    "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+    "bytes": 396694,
+    "sha256": "d888f3cb73baabc9f4ea5ca95db6348bdf02cadbfa3133cc9e2103d312ab8c21",
+    "captured_at": "2026-12-25T01:22:46.341097+00:00",
+    "label": "Tech Docs",
+    "category": "docs"
+  },
+  {
+    "id": "vue",
+    "url": "https://cn.vuejs.org/guide/essentials/reactivity-fundamentals",
+    "bytes": 154885,
+    "sha256": "01d775ee1d029862f860310f520611d1fdc97453a16d67c9a91d82a901b4ada4",
+    "captured_at": "2026-12-25T01:22:46.067983+00:00",
+    "label": "CJK Docs",
+    "category": "cjk-docs"
+  },
+  {
+    "id": "v2ex",
+    "url": "https://v2ex.com/t/1070765",
+    "bytes": 182923,
+    "sha256": "14b78a3025744e1807363110119643acb36718d85b7cdad513ffa19f8720b000",
+    "captured_at": "2026-12-25T01:22:45.835525+00:00",
+    "label": "CJK Forum",
+    "category": "forum"
+  },
+  {
+    "id": "hk",
+    "url": "https://www.info.gov.hk/gia/general/202610/30/P2026102900608.htm",
+    "bytes": 22171,
+    "sha256": "a48aa02e2c4736dbef348cac98b383266b370e782c030b70a422eceab63b1b08",
+    "captured_at": "2026-12-25T01:22:45.893971+00:00",
+    "label": "HK Gov",
+    "category": "finance"
+  },
+  {
+    "id": "macau",
+    "url": "https://www.gov.mo/zh-hant/news/982501/",
+    "bytes": 84905,
+    "sha256": "9aa360df6e858c7beaa7ee25388f0e2b51227b247d6f93e891f9f4b438816641",
+    "captured_at": "2026-12-25T01:22:46.470615+00:00",
+    "label": "Macau Portal",
+    "category": "portal"
+  },
+  {
+    "id": "stanford",
+    "url": "https://plato.stanford.edu/entries/computing-history/",
+    "bytes": 69060,
+    "sha256": "0289b0a20caaaabe838acafe65040faa3b972e052b29795dfa34dcda09bbf286",
+    "captured_at": "2026-12-25T01:22:45.615055+00:00",
+    "label": "EN Longform",
+    "category": "research"
+  },
+  {
+    "id": "fly",
+    "url": "https://fly.io/pricing/",
+    "bytes": 101678,
+    "sha256": "74b79f4e974eea21c31c247d2ac1f46b64ebb6b4658da8b2a0a345bfc45ab5a3",
+    "captured_at": "2026-12-25T01:22:45.702963+00:00",
+    "label": "SaaS Pricing",
+    "category": "pricing"
+  },
+  {
+    "id": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Markdown",
+    "bytes": 336307,
+    "sha256": "4baf6383b5a2aaea33d8ea6334cc5f93bdff1e676ecb3c8df5a3760e4a8975e0",
+    "captured_at": "2026-12-25T01:27:25.402839+00:00",
+    "label": "Wikipedia",
+    "category": "encyclopedia"
+  }
+]

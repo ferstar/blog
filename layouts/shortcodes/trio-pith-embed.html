@@ -1,0 +1,49 @@
+{{- $mode := .Get "mode" -}}
+{{- $height := index (dict "benchmarks" 760 "playground" 780) $mode -}}
+{{- if not $height -}}
+  {{- errorf "Invalid Trio Pith mode %q at %s" $mode .Position -}}
+{{- end -}}
+<iframe
+  hidden
+  data-trio-pith="{{ $mode }}"
+  title="Trio Pith {{ $mode }}"
+  height="{{ $height }}"
+  style="width: 100%; border: 0; border-radius: 12px;"></iframe>
+<noscript>
+  {{ if eq .Page.Lang "en" }}Enable JavaScript to use the Trio Pith {{ $mode }}.{{ else }}请启用 JavaScript 查看 Trio Pith 交互演示。{{ end }}
+</noscript>
+{{- if not (.Page.Store.Get "trio-pith") -}}
+  {{- .Page.Store.Set "trio-pith" true -}}
+  <script type="module">
+    const frames = Array.from(document.querySelectorAll("iframe[data-trio-pith]"));
+    const isDark = () => document.documentElement.classList.contains("dark");
+
+    window.addEventListener("message", (e) => {
+      if (e.origin !== location.origin || e.data?.type !== "trio-pith:resize") return;
+      const { height } = e.data;
+      if (!Number.isFinite(height) || height <= 0) return;
+      const iframe = frames.find(frame => e.source === frame.contentWindow);
+      if (iframe) iframe.style.height = height + "px";
+    });
+
+    // The demo reads the theme at startup. Sync its class in place to preserve edits.
+    function syncTheme(iframe) {
+      iframe.contentDocument?.documentElement.classList.toggle("dark", isDark());
+    }
+
+    for (const iframe of frames) {
+      iframe.addEventListener("load", () => {
+        syncTheme(iframe);
+        const toggle = iframe.contentDocument?.getElementById("theme");
+        if (toggle) toggle.hidden = true;
+      });
+      const theme = isDark() ? "dark" : "light";
+      iframe.src = "/demos/trio-pith/?embed=" + iframe.dataset.trioPith + "&theme=" + theme;
+      iframe.hidden = false;
+    }
+
+    new MutationObserver(() => frames.forEach(syncTheme)).observe(document.documentElement, {
+      attributeFilter: ["class"],
+    });
+  </script>
+{{- end -}}

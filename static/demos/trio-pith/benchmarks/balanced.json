@@ -1,0 +1,59 @@
+{
+  "engines": [{"name": "Trio Pith", "version": "V1.0", "runtime": "Go", "format": "Markdown"}, {"name": "go-trafilatura", "version": "v1.12.2", "runtime": "Go", "format": "text"}, {"name": "go-readability", "version": "v2.1.3", "runtime": "Go", "format": "text"}, {"name": "WebXtract MD", "version": "0.0.6", "runtime": "Node", "format": "Markdown"}, {"name": "Mozilla Readability", "version": "0.6.0", "runtime": "Node", "format": "text"}],
+  "all": [
+    {"recall": 100.0, "noise": 11.4, "code": 98.2, "table": 98.3, "heading": 97.3, "n": 70, "counts": [[210, 16, 443, 59, 1026], [210, 140, 451, 60, 1054]], "empty": 0, "short": 0, "cut": 93.0, "p50": 3.0, "p95": 13.21, "rss": 69.2},
+    {"recall": 87.6, "noise": 4.3, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 70, "counts": [[184, 6, 0, 0, 0], [210, 140, 451, 60, 1054]], "empty": 0, "short": 0, "cut": 95.6, "p50": 7.82, "p95": 54.17, "rss": 157.5},
+    {"recall": 91.0, "noise": 4.3, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 70, "counts": [[191, 6, 0, 0, 0], [210, 140, 451, 60, 1054]], "empty": 0, "short": 0, "cut": 95.1, "p50": 5.53, "p95": 25.45, "rss": 74.7},
+    {"recall": 85.7, "noise": 9.3, "code": 98.0, "table": 66.7, "heading": 60.4, "n": 70, "counts": [[180, 13, 442, 40, 637], [210, 140, 451, 60, 1054]], "empty": 0, "short": 0, "cut": 92.5, "p50": 6.48, "p95": 44.45, "rss": 361.2},
+    {"recall": 89.5, "noise": 4.3, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 70, "counts": [[188, 6, 0, 0, 0], [210, 140, 451, 60, 1054]], "empty": 0, "short": 0, "cut": 95.2, "p50": 56.98, "p95": 312.35, "rss": 894.4}
+  ],
+  "a": [
+    {"recall": 100.0, "noise": 40.0, "code": null, "table": null, "heading": 97.2, "n": 10, "counts": [[30, 8, 0, 0, 35], [30, 20, 0, 0, 36]], "empty": 0, "short": 0, "cut": 91.3, "p50": 1.73, "p95": 8.11, "rss": 35.7},
+    {"recall": 100.0, "noise": 15.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[30, 3, 0, 0, 0], [30, 20, 0, 0, 36]], "empty": 0, "short": 0, "cut": 96.0, "p50": 4.37, "p95": 22.17, "rss": 96.2},
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[30, 0, 0, 0, 0], [30, 20, 0, 0, 36]], "empty": 0, "short": 0, "cut": 96.0, "p50": 3.18, "p95": 18.2, "rss": 25.1},
+    {"recall": 100.0, "noise": 40.0, "code": null, "table": null, "heading": 52.8, "n": 10, "counts": [[30, 8, 0, 0, 19], [30, 20, 0, 0, 36]], "empty": 0, "short": 0, "cut": 85.9, "p50": 4.55, "p95": 24.11, "rss": 194.0},
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[30, 0, 0, 0, 0], [30, 20, 0, 0, 36]], "empty": 0, "short": 0, "cut": 95.8, "p50": 27.06, "p95": 164.01, "rss": 450.7}
+  ],
+  "b": [
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": null, "heading": 98.1, "n": 10, "counts": [[30, 0, 0, 0, 53], [30, 20, 0, 0, 54]], "empty": 0, "short": 0, "cut": 96.6, "p50": 3.01, "p95": 5.65, "rss": 35.7},
+    {"recall": 93.3, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[28, 0, 0, 0, 0], [30, 20, 0, 0, 54]], "empty": 0, "short": 0, "cut": 97.5, "p50": 6.91, "p95": 11.74, "rss": 88.1},
+    {"recall": 96.7, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[29, 0, 0, 0, 0], [30, 20, 0, 0, 54]], "empty": 0, "short": 0, "cut": 97.3, "p50": 5.12, "p95": 8.24, "rss": 26.8},
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": null, "heading": 25.9, "n": 10, "counts": [[30, 0, 0, 0, 14], [30, 20, 0, 0, 54]], "empty": 0, "short": 0, "cut": 96.7, "p50": 4.71, "p95": 8.91, "rss": 144.6},
+    {"recall": 96.7, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[29, 0, 0, 0, 0], [30, 20, 0, 0, 54]], "empty": 0, "short": 0, "cut": 97.3, "p50": 31.65, "p95": 55.02, "rss": 444.4}
+  ],
+  "c": [
+    {"recall": 100.0, "noise": 15.0, "code": 98.7, "table": 75.0, "heading": 100.0, "n": 10, "counts": [[30, 3, 382, 3, 221], [30, 20, 387, 4, 221]], "empty": 0, "short": 0, "cut": 83.6, "p50": 5.68, "p95": 8.35, "rss": 35.7},
+    {"recall": 86.7, "noise": 5.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[26, 1, 0, 0, 0], [30, 20, 387, 4, 221]], "empty": 0, "short": 0, "cut": 87.1, "p50": 15.73, "p95": 23.34, "rss": 94.0},
+    {"recall": 100.0, "noise": 10.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[30, 2, 0, 0, 0], [30, 20, 387, 4, 221]], "empty": 0, "short": 0, "cut": 87.2, "p50": 8.0, "p95": 10.73, "rss": 26.8},
+    {"recall": 100.0, "noise": 0.0, "code": 98.4, "table": 75.0, "heading": 88.7, "n": 10, "counts": [[30, 0, 381, 3, 196], [30, 20, 387, 4, 221]], "empty": 0, "short": 0, "cut": 83.6, "p50": 11.86, "p95": 32.68, "rss": 219.4},
+    {"recall": 100.0, "noise": 10.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[30, 2, 0, 0, 0], [30, 20, 387, 4, 221]], "empty": 0, "short": 0, "cut": 85.6, "p50": 68.48, "p95": 154.86, "rss": 483.9}
+  ],
+  "d": [
+    {"recall": 100.0, "noise": 10.0, "code": 100.0, "table": 100.0, "heading": 100.0, "n": 10, "counts": [[30, 2, 2, 1, 241], [30, 20, 2, 1, 241]], "empty": 0, "short": 0, "cut": 83.0, "p50": 5.78, "p95": 34.29, "rss": 36.3},
+    {"recall": 90.0, "noise": 0.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[27, 0, 0, 0, 0], [30, 20, 2, 1, 241]], "empty": 0, "short": 0, "cut": 92.4, "p50": 18.21, "p95": 94.4, "rss": 127.5},
+    {"recall": 96.7, "noise": 0.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[29, 0, 0, 0, 0], [30, 20, 2, 1, 241]], "empty": 0, "short": 0, "cut": 91.8, "p50": 8.28, "p95": 40.26, "rss": 44.0},
+    {"recall": 93.3, "noise": 0.0, "code": 100.0, "table": 100.0, "heading": 66.8, "n": 10, "counts": [[28, 0, 2, 1, 161], [30, 20, 2, 1, 241]], "empty": 0, "short": 0, "cut": 88.1, "p50": 13.15, "p95": 83.24, "rss": 271.7},
+    {"recall": 96.7, "noise": 0.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[29, 0, 0, 0, 0], [30, 20, 2, 1, 241]], "empty": 0, "short": 0, "cut": 91.8, "p50": 64.23, "p95": 401.67, "rss": 594.8}
+  ],
+  "e": [
+    {"recall": 100.0, "noise": 15.0, "code": 95.2, "table": 100.0, "heading": 98.8, "n": 10, "counts": [[30, 3, 59, 1, 81], [30, 20, 62, 1, 82]], "empty": 0, "short": 0, "cut": 91.7, "p50": 4.23, "p95": 6.84, "rss": 35.7},
+    {"recall": 96.7, "noise": 10.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[29, 2, 0, 0, 0], [30, 20, 62, 1, 82]], "empty": 0, "short": 0, "cut": 93.1, "p50": 11.17, "p95": 17.9, "rss": 90.3},
+    {"recall": 90.0, "noise": 10.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[27, 2, 0, 0, 0], [30, 20, 62, 1, 82]], "empty": 0, "short": 0, "cut": 94.0, "p50": 6.39, "p95": 10.92, "rss": 26.1},
+    {"recall": 80.0, "noise": 5.0, "code": 95.2, "table": 100.0, "heading": 80.5, "n": 10, "counts": [[24, 1, 59, 1, 66], [30, 20, 62, 1, 82]], "empty": 0, "short": 0, "cut": 93.0, "p50": 5.89, "p95": 16.43, "rss": 176.0},
+    {"recall": 90.0, "noise": 10.0, "code": 0.0, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[27, 2, 0, 0, 0], [30, 20, 62, 1, 82]], "empty": 0, "short": 0, "cut": 92.3, "p50": 50.98, "p95": 150.9, "rss": 636.9}
+  ],
+  "f": [
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": 100.0, "heading": 96.0, "n": 10, "counts": [[30, 0, 0, 54, 312], [30, 20, 0, 54, 325]], "empty": 0, "short": 0, "cut": 94.9, "p50": 6.65, "p95": 13.16, "rss": 35.7},
+    {"recall": 63.3, "noise": 0.0, "code": null, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[19, 0, 0, 0, 0], [30, 20, 0, 54, 325]], "empty": 0, "short": 0, "cut": 98.5, "p50": 20.12, "p95": 53.69, "rss": 106.6},
+    {"recall": 53.3, "noise": 0.0, "code": null, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[16, 0, 0, 0, 0], [30, 20, 0, 54, 325]], "empty": 0, "short": 0, "cut": 98.0, "p50": 11.99, "p95": 26.56, "rss": 37.5},
+    {"recall": 36.7, "noise": 0.0, "code": null, "table": 64.8, "heading": 36.6, "n": 10, "counts": [[11, 0, 0, 35, 119], [30, 20, 0, 54, 325]], "empty": 0, "short": 0, "cut": 95.9, "p50": 15.0, "p95": 43.34, "rss": 276.8},
+    {"recall": 43.3, "noise": 0.0, "code": null, "table": 0.0, "heading": 0.0, "n": 10, "counts": [[13, 0, 0, 0, 0], [30, 20, 0, 54, 325]], "empty": 0, "short": 0, "cut": 98.6, "p50": 114.13, "p95": 324.36, "rss": 546.2}
+  ],
+  "g": [
+    {"recall": 100.0, "noise": 0.0, "code": null, "table": null, "heading": 87.4, "n": 10, "counts": [[30, 0, 0, 0, 83], [30, 20, 0, 0, 95]], "empty": 0, "short": 0, "cut": 95.3, "p50": 2.64, "p95": 4.27, "rss": 35.7},
+    {"recall": 83.3, "noise": 0.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[25, 0, 0, 0, 0], [30, 20, 0, 0, 95]], "empty": 0, "short": 0, "cut": 97.2, "p50": 6.31, "p95": 10.88, "rss": 86.2},
+    {"recall": 100.0, "noise": 10.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[30, 2, 0, 0, 0], [30, 20, 0, 0, 95]], "empty": 0, "short": 0, "cut": 96.8, "p50": 3.77, "p95": 7.51, "rss": 25.1},
+    {"recall": 90.0, "noise": 20.0, "code": null, "table": null, "heading": 65.3, "n": 10, "counts": [[27, 4, 0, 0, 62], [30, 20, 0, 0, 95]], "empty": 0, "short": 0, "cut": 91.2, "p50": 4.78, "p95": 10.41, "rss": 158.7},
+    {"recall": 100.0, "noise": 10.0, "code": null, "table": null, "heading": 0.0, "n": 10, "counts": [[30, 2, 0, 0, 0], [30, 20, 0, 0, 95]], "empty": 0, "short": 0, "cut": 96.8, "p50": 31.31, "p95": 65.02, "rss": 401.0}
+  ]
+}

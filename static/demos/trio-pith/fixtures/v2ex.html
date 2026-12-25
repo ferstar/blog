@@ -1,0 +1,2701 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-theme="auto">
+<head>
+    <meta name="Content-Type" content="text/html;charset=utf-8">
+    <meta name="Referrer" content="unsafe-url">
+    <meta content="True" name="HandheldFriendly">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="detectify-verification" content="d0264f228155c7a1f72c3d91c17ce8fb" />
+<meta name="p:domain_verify" content="b87e3b55b409494aab88c1610b05a5f0"/>
+<meta name="msvalidate.01" content="D9B08FEA08E3DA402BF07ABAB61D77DE" />
+<meta name="google-site-verification" content="LM_cJR94XJIqcYJeOCscGVMWdaRUvmyz6cVOqkFplaU" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+     crossorigin="anonymous"></script>
+    
+    <title>写 Go 真的好爽 - V2EX</title>
+    <link rel="dns-prefetch" href="https://static.v2ex.com/" />
+<link rel="dns-prefetch" href="https://cdn.v2ex.com/" />
+<link rel="dns-prefetch" href="https://i.v2ex.co/" />
+<link rel="dns-prefetch" href="https://www.google-analytics.com/" />    
+    <style>
+        body {
+            min-width: 820px;
+            font-family: "Helvetica Neue", "Luxi Sans", "Segoe UI", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Logo";
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/76f679f67cc41533b81587fb5f2815b5aba03465-combo.css?t=1798161600">
+    
+
+
+
+
+
+<link rel="preload" as="style" href="/assets/f1b53d32ce179266fbc575228c0269997b468e94-night.css?t=1798161600">
+<link rel="preload" as="style" href="/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec">
+<link rel="preload" as="style" href="/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f">
+
+<script>
+    function siteThemeMedia(theme) {
+        return {
+            light: {light: 'all', dark: 'not all'},
+            dark: {light: 'not all', dark: 'screen'},
+            auto: {light: '(prefers-color-scheme: light)', dark: 'screen and (prefers-color-scheme: dark)'},
+        }[theme];
+    }
+    function setSiteThemeMedia(theme) {
+        const media = siteThemeMedia(theme);
+        document.documentElement.dataset.siteTheme = theme;
+        document.querySelectorAll('[data-theme-scheme]').forEach(function(element) {
+            element.setAttribute('media', media[element.dataset.themeScheme]);
+        });
+        return window.matchMedia(media.dark).matches;
+    }
+    function storedSiteTheme() {
+        let theme = null;
+        try {
+            theme = localStorage.getItem('siteTheme');
+        } catch (error) {
+            // Storage is blocked: auto.
+        }
+        
+        return ['light', 'dark', 'auto'].includes(theme) ? theme : 'auto';
+    }
+    function storeSiteTheme(theme) {
+        try {
+            localStorage.setItem('siteTheme', theme);
+        } catch (error) {
+            // Storage is blocked: the choice lasts for this page.
+        }
+    }
+    document.documentElement.dataset.siteTheme = storedSiteTheme();
+    
+    document.write("\u003cmeta name=\"theme-color\" content=\"#ffffff\" media=\"$light\" data-theme-scheme=\"light\"\u003e\n\u003cmeta name=\"theme-color\" content=\"#18222d\" media=\"$dark\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$dark\" href=\"/assets/f1b53d32ce179266fbc575228c0269997b468e94-night.css?t=1798161600\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$dark\" href=\"/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$light\" href=\"/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f\" data-theme-scheme=\"light\"\u003e"
+        .replace(/\$light/g, siteThemeMedia(document.documentElement.dataset.siteTheme).light)
+        .replace(/\$dark/g, siteThemeMedia(document.documentElement.dataset.siteTheme).dark));
+    const SITE_NIGHT = window.matchMedia(siteThemeMedia(document.documentElement.dataset.siteTheme).dark).matches ? 1 : 0;
+    
+</script>
+
+<noscript><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-scheme="light">
+<meta name="theme-color" content="#18222d" media="screen and (prefers-color-scheme: dark)" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="screen and (prefers-color-scheme: dark)" href="/assets/f1b53d32ce179266fbc575228c0269997b468e94-night.css?t=1798161600" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="screen and (prefers-color-scheme: dark)" href="/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="(prefers-color-scheme: light)" href="/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f" data-theme-scheme="light"></noscript>
+
+    <link rel="icon" sizes="192x192" href="/static/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png?v=91e795b8b5d9e2cbf2d886c3d4b7d63c">
+    
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/png">
+    
+    
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script>
+        const LANG = 'enus';
+        const FEATURES = ['search', 'favorite-nodes-sort'];
+        const SOLANA_WEB3_URL = '/assets/f6493ddb7835bc10ae580acdd2e161e012a316e4-solana-web3.js?t=1798161600';
+    </script>
+    <script src="/assets/2b7c40a5a9d0adbe49d01a3590a87b5d20d81304-combo.js?t=1798161600" defer></script>
+    <meta name="description" content="Go 编程语言 - @jlak - 写 Go 一个月了，越写越爽，最近开始用上了 Ai 辅助后真倍爽自己也没搞清楚为什么写 Go 就会特别爽有可能是规范和提示，这点动态语言不太完善（但是不知道为什么 TS 就不爱用）即使给程序来">
+    
+    
+    <link rel="canonical" href="https://www.v2ex.com/t/1070765">
+    
+    
+
+
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="写 Go 真的好爽 - V2EX" />
+<meta property="og:description" content="Go 编程语言 - @jlak - 写 Go 一个月了，越写越爽，最近开始用上了 Ai 辅助后真倍爽自己也没搞清楚为什么写 Go 就会特别爽有可能是规范和提示，这点动态语言不太完善（但是不知道为什么 TS 就不爱用）即使给程序来" />
+<meta property="og:url" content="https://www.v2ex.com/t/1070765" />
+<meta property="og:site_name" content="V2EX" />
+
+<meta property="article:tag" content="go" />
+<meta property="article:section" content="Go 编程语言" />
+<meta property="article:published_time" content="2024-09-06T07:56:38Z" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:description" content="Go 编程语言 - @jlak - 写 Go 一个月了，越写越爽，最近开始用上了 Ai 辅助后真倍爽自己也没搞清楚为什么写 Go 就会特别爽有可能是规范和提示，这点动态语言不太完善（但是不知道为什么 TS 就不爱用）即使给程序来" />
+<meta name="twitter:title" content="写 Go 真的好爽 - V2EX" />
+<meta name="twitter:image" content="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=73&d=retro" />
+<meta name="twitter:site" content="@V2EX" />
+<meta name="twitter:creator" content="@V2EX" />
+
+<script type="application/ld+json">{"comment": [{"text": "有可能是因为功能越多，写得越花哨，就越难懂", "datePublished": "2024-09-06T07:58:47Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/huangliu", "@type": "Person", "name": "huangliu"}}, {"text": "go 真的挺好 不知道很多喷 go 的人都用啥先进的语言", "datePublished": "2024-09-06T08:00:16Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/hedwi", "@type": "Person", "name": "hedwi"}}, {"text": "因为 go 最初设计就是，尽量抹平新手和老手之间的理解与认知 gap ，让一个团队里不同水平的工程师都可以互相合作。\n简单点说就是下限和上限差别很大。这点在框架开发上其实蛮牢的，你要么接受设计者的哲学，要么就自己另起炉灶。\n这可能也是 go 在社区口碑两极分化的原因，喜好的人很喜好，不喜欢的人就是不喜欢。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:03:27Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/povsister", "@type": "Person", "name": "povsister"}}, {"text": "心智负担低啊，一切都清清楚楚明明白白。\n缺点是罗嗦、不够简洁，但优点也很明显，全透明，感觉很轻。\n比如 Python 或 Java 里的类和对象，给人的感觉就很“重”，总感觉背着一大坨行李，也不透明，有时夹带魔法。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:03:41Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/QingXuJiaZhi", "@type": "Person", "name": "QingXuJiaZhi"}}, {"text": "go 是世界上最好的语言\n我支持 go ，你们可以打我了", "interactionStatistic": {"userInteractionCount": 3, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:07:46Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/thoo61871", "@type": "Person", "name": "thoo61871"}}, {"text": "我觉得最爽的是直接生成可执行文件，方便部署。docker 镜像也不到 50MB", "interactionStatistic": {"userInteractionCount": 2, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:08:49Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/LieEar", "@type": "Person", "name": "LieEar"}}, {"text": "@cmdOptionKana 用上 AI 后啰嗦也不是缺点了，就一按 Tab 的功夫", "datePublished": "2024-09-06T08:09:54Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@jlak #7 然后变成了 tab 工程师（狗头保命", "datePublished": "2024-09-06T08:11:16Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/wentx", "@type": "Person", "name": "wentx"}}, {"text": "@jlak\n老实说，写 go 也五六年了，除了业务代码 AI 有点用以外，大多数情况我体感是 AI 只能帮倒忙。\n尤其在写一些很底层的部分时，由于变量名称省略较多，经常都是 1-2 个字母的变量名，然后 AI 给你写的代码光给它 debug 就要费劲很多，还容易看错。", "datePublished": "2024-09-06T08:18:18Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/povsister", "@type": "Person", "name": "povsister"}}, {"text": "写过 go,还是觉得 c#舒服", "interactionStatistic": {"userInteractionCount": 6, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:19:50Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/flytsuki", "@type": "Person", "name": "flytsuki"}}, {"text": "我自己的观点，写 go 爽一个是因为并发模型，如果之前没用过这方面做的比较好的语言（比如 java ），就能体会到比较大的进步\n另一个是 go 的多态实现，之前用的是传统 oo 语言，就会觉得很简单直接\n最后是非常简洁，就比如 if 语句不带括号，还是非常舒服的，写 python 也挺爽的\n但是 go 也会有很不爽的时候，比如错误处理，比如缺少模式匹配，比如难用的泛型和 lambda ，比如只有 interfaces 而没有 traits\n另外 go 项目大了也是挺难看懂的，go 的一个风格特点是命名非常简单，项目大了以后，一些名字使用的地方和定义的地方就会隔得比较远，到时候满眼都是 ch, g, m ，就难懂了", "interactionStatistic": {"userInteractionCount": 2, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:20:03Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/csys", "@type": "Person", "name": "csys"}}, {"text": "我也觉得，心智负担低到甚至可以用记事本一遍写出可以通过编译的代码", "datePublished": "2024-09-06T08:23:24Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/henix", "@type": "Person", "name": "henix"}}, {"text": "@povsister 那可能是因为你用的不是 cursor 吧，我用下来在补全方面非常精准，和其他补全有很大差距。\n基本简单的东西都不需要自己写了，比如最基础的 err!=nil 再也不用手动写了", "datePublished": "2024-09-06T08:25:01Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "经常点来点去的 比较像自然语言 会好懂点", "datePublished": "2024-09-06T08:25:10Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/liuliancao", "@type": "Person", "name": "liuliancao"}}, {"text": "写 go ，有啥不懂直接点进去看源码，清清楚楚、明明白白。我写 python 时候那真是噩梦，标准库点进去只看到一个定义，想看参数用法只能找文档，还生怕用错了。被 *args 和 **kwargs 支配的恐惧，就像 go 写函数传参是 func test(arg map[string]any) 一样蛋疼。", "interactionStatistic": {"userInteractionCount": 6, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:31:39Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/body007", "@type": "Person", "name": "body007"}}, {"text": "@csys 我翻了自己几年前写的 Python oo 屎山直呼什么玩意看不懂\n还好 Go 没 this ，self\n简短的变量名官方规范好像是用在局部变量\n像 for 里临时变量里，适用范围小应该还算可以吧", "datePublished": "2024-09-06T08:35:46Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "1. ai 敲 tab 出来的业务逻辑大多数不能用，排查费劲。\n2. go 如果加个 fea 能控制 goroutine 的生命周期就好了。我最近在写 python+django ，那报错信息云里雾里，好几行误导。python mysql client 还依赖底层文件。在一些老系统里装底层依赖真是要了老命；要 java 的话各种 o ，命名还贼长。", "datePublished": "2024-09-06T08:36:38Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/edisonwong", "@type": "Person", "name": "edisonwong"}}, {"text": "我的理解同一个逻辑需求大概率只有一种写法，不是很在意是否为最佳实践，其他语言在这方面包袱很重。\n同时还有 Gofmt 自动格式化比较舒适，所有人的代码是一个格式，没有多余的无效引用和灰色的无用代码。", "datePublished": "2024-09-06T08:37:06Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/8355", "@type": "Person", "name": "8355"}}, {"text": "@edisonwong 业务逻辑肯定不能交给 tab ，我觉得他适合当作 snippets ，一个自动选择的，超大 snippets 集", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T08:38:39Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "Build 后一个可执行文件可太爽了", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T09:10:50Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/vczyh", "@type": "Person", "name": "vczyh"}}, {"text": "一般的业务就是业务逻辑问题，复杂的业务如果不把架构图画好再下手，你就知道 ch 里面的消息飞来飞去有多痛苦了", "datePublished": "2024-09-06T09:31:54Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/dododada", "@type": "Person", "name": "dododada"}}, {"text": "终于看到讨论 Go 爽点的帖了。虽然无意于语言之争，但也搞不懂为啥老是喷的。\n简洁高效，快速上手，丰富的标准库，保证下限的设计，部署 easy ，这些都是有利于工程化的…", "datePublished": "2024-09-06T09:36:54Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/YunFun", "@type": "Person", "name": "YunFun"}}, {"text": "@flytsuki #10\n我先入门的 C#，现在我基本上看不上其他语言了。", "interactionStatistic": {"userInteractionCount": 5, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T09:37:26Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/ktqFDx9m2Bvfq3y4", "@type": "Person", "name": "ktqFDx9m2Bvfq3y4"}}, {"text": "go 是世界上最好的语言！！！", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T09:40:09Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/bunny189", "@type": "Person", "name": "bunny189"}}, {"text": "别说了。新出的仓颉也是一大箩筐。很烦杂，性能还没 go 好。", "datePublished": "2024-09-06T09:47:19Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/wsseo", "@type": "Person", "name": "wsseo"}}, {"text": "感觉不如 rust. 理解概念之后写起来也很爽。", "datePublished": "2024-09-06T10:12:00Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/zwzwzwzwzxt", "@type": "Person", "name": "zwzwzwzwzxt"}}, {"text": "@povsister 有人会不喜欢 go 吗? 除了没学过没用过的喷子", "datePublished": "2024-09-06T10:35:46Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/maladaxia", "@type": "Person", "name": "maladaxia"}}, {"text": "写了几年 Go 之后你再让我回去写 Java 或者什么 SpringBoot ，我都不想写。", "datePublished": "2024-09-06T11:06:10Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/latifrons", "@type": "Person", "name": "latifrons"}}, {"text": "Python 、PHP 等框架比如 Django 、Laraval 很多人都夸很好，其实这类框架非常抽象，而且很多状态在运行时改变，导致很难自定义，尤其是需要改它源码的时候。尤其是那种多重继承、getattr(self, '\u003cI am string\u003e') 这种满天飞，非常难以阅读，同时 IDE 分析也无能为力。当你使用它超出了它本身的功能范围，这类框架就是地狱。这个从我入行以来就非常厌恶 Django 这类框架，更别说 Laravel ，之前都是一直 Flask 为主。\nGo 不仅在于非常简单，而是它设计时刻意排除掉了一些可能被滥用的大坑（继承-\u003e组合，goroutine 解决并发，gofmt 避免风格之争，和 Python 一样做什么都一种方式等等），从而促进整体开发效率、可靠性很高。这也是被人攻击的点，但我觉得 feature 很足的主流语言很多，但 Go 是少有专门做减法的。虽然语言说不上设计优美，有些甚至丑陋，但功能上没有什么大的硬伤，导致开发体验良好。", "interactionStatistic": {"userInteractionCount": 3, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T11:10:28Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Philippa", "@type": "Person", "name": "Philippa"}}, {"text": "难道写个代码还能高潮不成", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T11:11:52Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jiangzm", "@type": "Person", "name": "jiangzm"}}, {"text": "go 写了 5 年\n前不久有些业务使用 python,一边写一边骂,代码追踪能追踪出几十个实现,写变量要跳转回去看看变量类型\ngo 的强关联虽然麻烦,但代码读起来真的是很方便,代码追踪也很准确\n最初 php 换为 go,用了几周才习惯,毕竟 php 弱关联真的想怎么写怎么写,go 的什么都要先定义类型,\n配合上 AI ,go 真的是 tab 工程师了", "datePublished": "2024-09-06T11:13:33Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/iShinku", "@type": "Person", "name": "iShinku"}}, {"text": "@Chad0000 c#的语法确实爽", "interactionStatistic": {"userInteractionCount": 2, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T11:40:51Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/k0r4dji", "@type": "Person", "name": "k0r4dji"}}, {"text": "Go 应该不用过多考虑上下文吧？", "datePublished": "2024-09-06T12:12:33Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/VoiceEXONE", "@type": "Person", "name": "VoiceEXONE"}}, {"text": "go 强制统一了风格，没有那么多的语法糖，看别人代码感觉就是自己写的一样~~", "datePublished": "2024-09-06T12:19:01Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/cokyhe", "@type": "Person", "name": "cokyhe"}}, {"text": "go 的痛点在于反射 然而你要偷懒非得用反射", "datePublished": "2024-09-06T12:22:56Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/james122333", "@type": "Person", "name": "james122333"}}, {"text": "@chen05 python 用上 typing 也挺好", "datePublished": "2024-09-06T13:14:30Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/TheWalkingDead", "@type": "Person", "name": "TheWalkingDead"}}, {"text": "丑陋的语法 + 高效的编译 + 紧凑的运行时", "datePublished": "2024-09-06T13:19:20Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/sagaxu", "@type": "Person", "name": "sagaxu"}}, {"text": "请问 go 可以写客户端吗", "datePublished": "2024-09-06T13:31:07Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/zx9481", "@type": "Person", "name": "zx9481"}}, {"text": "@zx9481\n可以 你桌面端 web 端都可以写 但动态性必须得依靠反射", "datePublished": "2024-09-06T13:38:12Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/james122333", "@type": "Person", "name": "james122333"}}, {"text": "@k0r4dji 不太了解 C#，但经常听他的好评\n局外人请问 他的爽点是在哪里？\n印象里需要额外安装 runtime 比较麻烦", "datePublished": "2024-09-06T13:59:07Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "原来是些啥语言的/", "datePublished": "2024-09-06T14:38:07Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/chaleaochexist", "@type": "Person", "name": "chaleaochexist"}}, {"text": "go 最大的缺点就是语法太丑陋，其他方面都还不错", "datePublished": "2024-09-06T14:45:42Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlkm2010", "@type": "Person", "name": "jlkm2010"}}, {"text": "@jlak 额外安装 runtime 是啥意思？不是所有语言都需要 runtime 吗？你是指部署时吗？ C#部署也可以打包成一个文件。\n至于说爽点，太多了，一时不知道从哪说起，不过别人再怎么说都没用，还是要自己试一试", "datePublished": "2024-09-06T14:49:35Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/liuliuliuliu", "@type": "Person", "name": "liuliuliuliu"}}, {"text": "写了几年 go 写业务逻辑的时候语法糖少会显得很啰嗦\n现在写 ts 了 还是感觉 ts 更适合出活儿 代码写起来更行云流水", "datePublished": "2024-09-06T14:57:02Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/hugepizza", "@type": "Person", "name": "hugepizza"}}, {"text": "@nikenidage1 比如 go 是内置 runtime ，编译好后丢哪里都是直接运行\nC#好像需要安装.Net 或 mono 才能运行吧", "datePublished": "2024-09-06T15:23:58Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "爽的是生成文件比较小的二进制，不爽的是感觉像是在写 01 不了解生态，从 0 写如果找库比如 web 和 orm 主流的比如 gorm 感觉用着不是很舒服，感觉不如不用的感觉脱裤子放屁并没有帮助我解决快速开发反而需要因为了解框架导致不熟悉， 我觉得框架不如更进一步就像有些代码生成器一样做个插件，直接生成 crud 得了", "datePublished": "2024-09-06T15:55:42Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Bingchunmoli", "@type": "Person", "name": "Bingchunmoli"}}, {"text": "@jlak C# 也不需要了", "datePublished": "2024-09-06T16:23:03Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/liuliuliuliu", "@type": "Person", "name": "liuliuliuliu"}}, {"text": "现在 Go 的错误处理方便了么?\n还是得写满屏幕的 if err != nil 么? 主要就是这个难受", "datePublished": "2024-09-06T16:45:11Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/dcoder", "@type": "Person", "name": "dcoder"}}, {"text": "@nikenidage1\n是不是像打包 Python 那样把整个运行时和依赖完整塞进可执行文件\n把整个.Net 运行时塞进可执行文件内感觉还不如安装一下好。。。", "datePublished": "2024-09-06T16:51:02Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@flytsuki #10\n世另我。背景：unity 全栈。\n写业务 c# 起飞，比 go 不知道高到哪去了", "datePublished": "2024-09-06T17:01:16Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "@Chad0000 #23\n先入门的 go ，后面逐渐用 c#。c# 确实强大，写业务比 go 强太多", "datePublished": "2024-09-06T17:02:37Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "@dcoder 有 cursor 后现在方便了，err 不用再自己写，它根据项目函数自动精准生成合适的，去掉写时麻烦这个缺点后显式错误处理我觉得只有优点，对错误管理一目了然", "datePublished": "2024-09-06T17:03:59Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@jlak #45\n这么说吧，你要是写自己的东西，go 确实很爽，云原生。\n但是像我日常都是在公司写业务，工具链什么的又不需要我关心。写业务怎么快怎么来，光是 linq 这一点 c# 就强很多了。\n另外 go 写前端我也折腾过，只能说停留在爱好者的圈子，上不了台面。", "datePublished": "2024-09-06T17:08:17Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "@p1gd0g 所以是强在他的标准库是吗？\nGo 确实没什么特别优秀的 orm", "datePublished": "2024-09-06T17:10:18Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "说说我，本来以 java 为生。\n冲着内存占用低学了 golang ，写了点生产上的东西，\n后面冲着无 gc 又转向了 Rust ，他现在是我最爱的语言。\n今年跳槽，现在以 golang 为生了。我从不贬低我赖以谋生的语言，就像没人会砸自己的饭碗，除非蠢。我承认 golang 有很多独特的优点，但我也要说，golang 不是我认为的优秀的语言。\n最后，作为一个多语言玩家，我不会对任何语言产生非此即彼的偏执偏激的评论。所以我很讨厌论坛里出现什么 java 味太浓的评论。\n但是，就跟审美一样，我不会说服谁改变自己想法。您是对的，不要攻击我。\n年纪大了，争论没有意义", "datePublished": "2024-09-06T17:12:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/arloor", "@type": "Person", "name": "arloor"}}, {"text": "@jlak #54\n已经不是 orm 能解决的问题，只能说是设计思想不同吧。\ngo 加泛型这件事都有很多大佬反对呢，但是对于我们这种 crud boy 来说，泛型还是挺有用的。", "datePublished": "2024-09-06T17:14:23Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "@dcoder #48\n想啥呢，毕竟是 errlang /doge\n如果没有 err 就不是 go 了", "datePublished": "2024-09-06T17:15:32Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "@p1gd0g errlang 大大的好，希望不要引入 try catch\n还好官方明确表态不会引入", "datePublished": "2024-09-06T17:23:14Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@jlak #58\n这点我同意，改了真就不伦不类了", "datePublished": "2024-09-06T17:25:23Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/p1gd0g", "@type": "Person", "name": "p1gd0g"}}, {"text": "毕竟 java 又臭又长", "datePublished": "2024-09-06T23:54:45Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/GeminiPro", "@type": "Person", "name": "GeminiPro"}}, {"text": "@p1gd0g #50 go 没用过，一路都是 C#，用过 DELPHI 和 PHP 语法没得和 C#比。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-06T23:55:10Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/idragonet", "@type": "Person", "name": "idragonet"}}, {"text": "go 的少即是多\n其实是\n语言 特性少了\n我们 编译器 开发工作量少了\n听取社区意见少了\n你写 go 的时候 工作量 多了\n运行时耗时 多了", "interactionStatistic": {"userInteractionCount": 2, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-07T01:04:06Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/user1284", "@type": "Person", "name": "user1284"}}, {"text": "@jlak 准确的说目前大部分 c#应用是需要安装运行时的, 也可以把运行时打包进应用里面自包含运行. 另外.net 8 之后在发力 AOT, 也就是不需要运行时了, 目前还不够成熟, 只能跑一些简单的应用", "datePublished": "2024-09-07T01:14:18Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/niubiman", "@type": "Person", "name": "niubiman"}}, {"text": "php 是世界上最好的语言！谁赞成，谁反对", "datePublished": "2024-09-07T01:37:43Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/fffq", "@type": "Person", "name": "fffq"}}, {"text": "@fffq 没有人, 没有人, 没有人, 通过", "datePublished": "2024-09-07T02:01:51Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/niubiman", "@type": "Person", "name": "niubiman"}}, {"text": "go 没有那么多语法糖，学习难度低。虽然啰嗦，代码量大，但是理解起来简单。\nPython ，TS ，JS ，语法糖太多了，特别是那种，一行代码实现多行操作的那些功能、语法糖，看着这行代码我都要想半天，它到底在干嘛。\n例如：一行代码，循环一个数组，对数组内的值做 xxx ，把结果在提取出来放到变量。", "datePublished": "2024-09-07T02:06:25Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/PaulSamuelson", "@type": "Person", "name": "PaulSamuelson"}}, {"text": "会不会是两个屏幕，一个写 go ，另一个在放毛片？", "datePublished": "2024-09-07T02:07:23Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/hefish", "@type": "Person", "name": "hefish"}}, {"text": "@niubiman #65 为什么你这个有画面 https://i.imgur.com/XKj1Tkx.png", "datePublished": "2024-09-07T02:16:32Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/bboring", "@type": "Person", "name": "bboring"}}, {"text": "几年前刚刚学习的时候一个方法里面差不多一半都是 defer 。", "datePublished": "2024-09-07T02:17:22Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/onikage", "@type": "Person", "name": "onikage"}}, {"text": "can't agree more", "datePublished": "2024-09-07T03:51:50Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/lesismal", "@type": "Person", "name": "lesismal"}}, {"text": "@fffq #64 赞成", "datePublished": "2024-09-07T06:38:10Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/huyiwei", "@type": "Person", "name": "huyiwei"}}, {"text": "@yb2313\n其实还好 如果你会用反射 但它的反射需要考虑该 type 是否为指标 这个做好其实还好 对代码掌控度变\"多\"了 被埋在地底的雷炸到变\"少\"了", "datePublished": "2024-09-07T07:58:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/james122333", "@type": "Person", "name": "james122333"}}, {"text": "@body007 深有同感", "datePublished": "2024-09-07T08:25:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Vonrix", "@type": "Person", "name": "Vonrix"}}, {"text": "@james122333 #72 为了避免反射使用泛型, 然后在泛型里面使用反射;使用反射的时候无法在编译时发现潜在的空指针问题, 那跟写 unsafe 有什么区别. 是因为我掌控变多了我才能这样写而不是这样写会让我掌控变多", "datePublished": "2024-09-07T08:56:06Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/user1284", "@type": "Person", "name": "user1284"}}, {"text": "学完了 rust ，golang ，java ，python ，node 不下 20 种吧。。。回顾了下，现在自己让最赚钱效率最高的还是 c++和 python 。。。", "datePublished": "2024-09-07T09:24:20Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/qweruiop", "@type": "Person", "name": "qweruiop"}}, {"text": "请问用的啥 ide 啊", "datePublished": "2024-09-07T09:36:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/sh3937", "@type": "Person", "name": "sh3937"}}, {"text": "@sh3937 之前用 vscode ，最近换成了 cursor", "datePublished": "2024-09-07T10:22:57Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@yb2313\n当然没办法发现 你要自己写好 这在哪个语言反射都一样 你要先用 Kind()判断它的类型 指针就是 reflect.Ptr 不是则是其它的 判断是否空用其它函数如 IsNil() 判断空值 IsZero() 没有一直用 unsafe 需求 我指的是因为有指标反射变的麻烦", "datePublished": "2024-09-07T10:29:59Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/james122333", "@type": "Person", "name": "james122333"}}, {"text": "一开始学编程就是学的 C#，写过的语言里面 C# 是最舒服的，Java 也能写但是十分不爽，也可能是我菜\nGo 也写过，也非常喜欢，但是写业务还是束手束脚的，没有 C# 爽", "datePublished": "2024-09-07T11:45:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/gowk", "@type": "Person", "name": "gowk"}}, {"text": "我已经看到 go 、rust 、kotlin 了。然而都在说爽，没有一个说明白为啥爽。", "datePublished": "2024-09-07T12:19:40Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/dif", "@type": "Person", "name": "dif"}}, {"text": "@jlak 不是啊，aot 原生编译，不想要运行时......", "datePublished": "2024-09-07T12:24:31Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/liuliuliuliu", "@type": "Person", "name": "liuliuliuliu"}}, {"text": "@dif 别混为一谈，我可说了为什么 go 爽，规范和简单\n跳转快查 bug 简单\n之前写的 python ，js 这样的动态语言，一些参数类型的修改其他地方根本不会提示，所以换到 go 后就觉得很爽，修改一处另一处直接红\n类型系统也（个人）感觉比 TS 好，这点说不清为什么，TS 类型不太会写，Go 简单明了\n还因为不是面向对象少了很多心理负担\n还有我说用 AI 辅助强不是像其他贴那样直接把业务逻辑交给 AI ，让 AI 直接搞定整个函数\n用过的人都清楚，复杂业务交给 Tab 模型简直可笑\n我对 AI 辅助感到的爽是因为他解决了 Go 的“啰嗦”\nGo 很简单，语法很明确，易懂\n但同时这点造就了啰嗦\n很多地方逻辑很少，就只是固定写法\nAI 辅助很好解决这点，像是个超大 snippets 集\n同时因为 Go 语言的简单，有需要 AI 解决方案的时候也能轻松理解逻辑，避免盲目使用 AI 给的函数埋下大雷\n对于那堆量产贴，刚开始一两还好，现在越来越多，还只写个标题毫无内容真心感觉恶心", "datePublished": "2024-09-07T12:39:51Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "@jlak\n使用编译型语言相当于自带了一个简单的测试系统。\n因为有类型系统，配合各种 AI 助手后，生成的 CRUD 代码，比解释型语言体验好不少", "datePublished": "2024-09-07T13:25:05Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/shiweifu", "@type": "Person", "name": "shiweifu"}}, {"text": "怎么突然间多了好多写 XX 好爽的帖子，哈哈。", "datePublished": "2024-09-07T14:19:13Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/yangyangkej", "@type": "Person", "name": "yangyangkej"}}, {"text": "@hedwi c# rust ts", "datePublished": "2024-09-07T18:08:36Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/user1284", "@type": "Person", "name": "user1284"}}, {"text": "@LieEar 太对了，写点小玩意很方便。用别的还要安装环境。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-08T00:10:06Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/gux928", "@type": "Person", "name": "gux928"}}, {"text": "@jlak Go 能写的类型约束 TS 都能写，TS 能写的 Go 不一定能，说“Go 类型系统比 TS 好”没道理的。当然你要说 Go 简单那确实简单，不过对我来说有 TS 的复杂度可以接受。", "datePublished": "2024-09-08T05:01:40Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/pursuer", "@type": "Person", "name": "pursuer"}}, {"text": "怎么感觉这么多写 XX 好爽的帖子", "datePublished": "2024-09-08T07:01:47Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Tianli0", "@type": "Person", "name": "Tianli0"}}, {"text": "直接跨平台编译生成二进制，语法简单，生态也还可以，要是错误处理像 rust 一样就更好了", "datePublished": "2024-09-08T13:12:52Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/star574", "@type": "Person", "name": "star574"}}, {"text": "@pursuer 也有可能正因为 Go 类型系统更简约让我更喜欢吧，之前主力 JS ，没怎么学就上手 TS 虽然好处是很多，但有些类型写的真的很累，开 strict 的时候很多错误根本看不懂为什么\n同样没怎么学的 Go （基本只看了官方 tour of go ）就能写完整的项目，看懂别人的项目，类型也完全无压力", "datePublished": "2024-09-08T13:48:47Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}}, {"text": "用 C 比较多，也用 C++。\n相比 Python ，Go 性能更高，开发效率比 C/C++快不少。C/C++对我也没啥难度，只是开发效率不高。\nRust 语法太恶心了，坚决不用；用 Rust 还不如用 C/C++。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-09T00:28:32Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/codefun666", "@type": "Person", "name": "codefun666"}}, {"text": "编译二进制文件小,启动快,语法简单,确实很爽,虽然也有槽点,但是让人感觉这个语言很轻量", "datePublished": "2024-09-09T01:27:38Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/layxy", "@type": "Person", "name": "layxy"}}, {"text": "Pros:\n- 编译，尤其是跨平台编译\n- 没有坑爹的 DLL hell / Lib hell\n- memory / performance\n- simple\n- go routine\nCons:\n- error code / exception handle\n- ORM / interfaces", "datePublished": "2024-09-09T03:17:22Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/wupher", "@type": "Person", "name": "wupher"}}, {"text": "Go 的整体开发体验是好的，就是最初接触的时候总是能感到一种其设计者将他们认为好的哲学强加给开发者的感觉。但不算缺点。", "interactionStatistic": {"userInteractionCount": 1, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, "datePublished": "2024-09-09T03:43:16Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Subilan", "@type": "Person", "name": "Subilan"}}, {"text": "标题对抄啊，刚看到一个写 rust 爽的，😂，，", "datePublished": "2024-09-09T06:36:33Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/vx7298", "@type": "Person", "name": "vx7298"}}, {"text": "@k0r4dji 写码快乐还有人发钱。比高潮快乐多了。", "datePublished": "2024-10-09T17:51:29Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/twig", "@type": "Person", "name": "twig"}}, {"text": "@vx7298 爽归爽，编译不通过啊。", "datePublished": "2024-10-09T17:52:37Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/twig", "@type": "Person", "name": "twig"}}, {"text": "从 C++、Python 、Java 转到 Go ，感觉很爽，语法简单够用，没有华丽的辞藻，Less is more", "datePublished": "2024-11-12T03:08:01Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/windcode", "@type": "Person", "name": "windcode"}}], "interactionStatistic": [{"userInteractionCount": 17344, "@type": "InteractionCounter", "interactionType": "https://schema.org/ViewAction"}, {"userInteractionCount": 25, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, {"userInteractionCount": 98, "@type": "InteractionCounter", "interactionType": "https://schema.org/ReplyAction"}], "text": "写 Go 一个月了，越写越爽，最近开始用上了 Ai 辅助后真倍爽\n自己也没搞清楚为什么写 Go 就会特别爽\n有可能是规范和提示，这点动态语言不太完善\n（但是不知道为什么 TS 就不爱用）\n即使给程序来个大改也比较轻松不容易出错\n还有代码是真的容易看懂\n自己写的也好别人写的也好从来没想过能这么容易懂", "datePublished": "2024-09-06T07:56:38Z", "commentCount": 98, "mainEntityOfPage": "https://www.v2ex.com/t/1070765", "author": {"url": "https://www.v2ex.com/member/jlak", "@type": "Person", "name": "jlak"}, "headline": "写 Go 真的好爽", "@type": "DiscussionForumPosting", "url": "https://www.v2ex.com/t/1070765", "isPartOf": {"url": "https://www.v2ex.com/go/go", "@type": "WebPage", "name": "Go 编程语言"}, "@context": "https://schema.org", "dateModified": "2024-09-08T15:05:12Z"}</script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "itemListElement": [{"position": 1, "@type": "ListItem", "item": "https://www.v2ex.com/go/go", "name": "Go 编程语言"}, {"position": 2, "@type": "ListItem", "item": "https://www.v2ex.com/t/1070765", "name": "写 Go 真的好爽"}], "@type": "BreadcrumbList"}</script>
+
+<link rel="top" title="Back to Top" href="#">
+
+
+<link rel="amphtml" href="https://www.v2ex.com/amp/t/1070765" />
+<script>
+const topicId = 1070765;
+var once = "26744";
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Whatever the topic's syntax: its replies can be Markdown.
+    highlightCode();
+    // On its own, so a failure here leaves the rest of the page working.
+    try {
+        setupReplyThreads(document.getElementById('topic-replies'));
+    } catch (error) {
+        console.error('Unable to set up reply threads', error);
+    }
+    protectTraffic();
+    expandHubPostCards(document.getElementById('Main'));
+    expandXPosts(document.getElementById('Main'));
+
+    if (typeof reloadTopicTips !== 'undefined') {
+        window.reloadTopicTips = reloadTopicTips;
+    }
+
+    const observer = new IntersectionObserver(
+        ([e]) => e.target.toggleAttribute('stuck', e.intersectionRatio < 1),
+        {threshold: [1]}
+    );
+
+    // A signed-out page, or one its viewer cannot reply on, has no reply box.
+    const replyBox = document.getElementById('reply-box');
+    if (replyBox) {
+        observer.observe(replyBox);
+    }
+
+    $('#Main').on('click', '.no, .ago', function () {
+        location.hash = $(this).parents('.cell').prop('id');
+    });
+
+    
+
+    // refresh once
+    document.addEventListener('visibilitychange', e => {
+        if (document.visibilityState === 'visible') {
+            fetchOnce().then(once => {
+                $('#once').val(once);
+            });
+        }
+    });
+
+    if (location.search.indexOf('p=') > -1) {
+    const p = Number(location.search.split('p=')[1].split('&')[0]);
+    if (p) {
+        const key = 'tp1070765';
+        if (lscache.set(key, p, 60 * 24 * 30)) { // 30 days
+            console.log(`Saved topic page number to ${key}: ` + p);
+        }
+    }
+}
+
+    
+});
+</script>
+<script type="text/javascript">
+function format(tpl) {
+    var index = 1, items = arguments;
+    return (tpl || '').replace(/{(\w*)}/g, function(match, p1) {
+        return items[index++] || p1 || match;
+    });
+}
+function loadCSS(url, callback) {
+    return $('<link type="text/css" rel="stylesheet"/>')
+        .attr({ href: url })
+        .on('load', callback)
+        .appendTo(document.head);
+}
+function lazyGist(element) {
+    var $btn = $(element);
+    var $self = $(element).parent();
+    var $link = $self.find('a');
+    $btn.prop('disabled', 'disabled').text('Loading...');
+    $.getJSON(format('{}.json?callback=?', $link.prop('href').replace($link.prop('hash'), '')))
+        .done(function(data) {
+            loadCSS(data.stylesheet, function() {
+                $self.replaceWith(data.div);
+                $('.gist .gist-file .gist-meta a').filter(function() { return this.href === $link.prop('href'); }).parents('.gist-file').siblings().remove();
+            });
+        })
+        .fail(function() { $self.replaceWith($('<a>').attr('href', url).text(url)); });
+}
+</script>
+
+
+    
+</head>
+<body>
+    
+    
+    <div id="Top">
+        <div class="content">
+            <div class="site-nav">
+                <a href="/" name="top" title="way to explore"><div id="Logo"></div></a>
+                <div id="search-container">
+                    <input id="search" type="text" maxlength="128" autocomplete="off" tabindex="1">
+                    <div id="search-result" class="box"></div>
+                </div>
+                <div class="tools" style="font-size: 13px;">
+                
+                    <a href="/" class="top">Home</a>
+                    <a href="https://edge.v2ex.com/signup" class="top">Sign Up</a>
+                    <a href="https://edge.v2ex.com/signin" class="top">Sign In</a>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="Wrapper">
+    <script>if (SITE_NIGHT) document.getElementById('Wrapper').classList.add('Night');</script>
+        <div class="content">
+            
+            <div id="Leftbar"></div>
+            <div id="Rightbar">
+                <div class="sep20"></div>
+                
+
+
+
+
+
+<div class="box" id="pro-campaign-container">
+    <!-- Campaign content will be loaded here -->
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function safeHttpsUrl(url) {
+        if (url === null || url === undefined) return '';
+        var value = String(url);
+        if (!/^https:\/\//i.test(value)) return '';
+        try {
+            var parsed = new URL(value);
+            if (parsed.protocol !== 'https:') return '';
+            return parsed.href;
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function safeMemberUsername(username) {
+        if (username === null || username === undefined) return '';
+        username = String(username);
+        if (!/^[A-Za-z0-9_-]+$/.test(username)) return '';
+        return username;
+    }
+
+    function bindCampaignLinks(container) {
+        var items = container.querySelectorAll('[data-pro-link]');
+        for (var i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function() {
+                var link = this.getAttribute('data-pro-link');
+                if (link) {
+                    window.open(link, '_blank', 'noopener');
+                }
+            });
+        }
+    }
+
+    function renderCampaign(campaign) {
+        let html = '';
+        let displayFormat = campaign.display_format || 'text-only';
+        let linkUrl = safeHttpsUrl(campaign.link);
+        if (!linkUrl) return '';
+
+        let title = escapeHtml(campaign.title);
+        let description = escapeHtml(campaign.description);
+        let callToAction = escapeHtml(campaign.call_to_action);
+        let link = escapeHtml(linkUrl);
+        let imgSmallUrl = safeHttpsUrl(campaign.img_small_url);
+        let imgBannerUrl = safeHttpsUrl(campaign.img_banner_url);
+        let imgBigUrl = safeHttpsUrl(campaign.img_big_url);
+        let memberUsername = safeMemberUsername(campaign.member && campaign.member.username);
+        let promotedBy = memberUsername ? `Promoted by <a href="/member/${encodeURIComponent(memberUsername)}" target="_blank" rel="noopener noreferrer">${escapeHtml(memberUsername)}</a>` : 'Promoted by V2EX member';
+
+        if (displayFormat === 'small-with-description' && !imgSmallUrl) {
+            displayFormat = 'text-only';
+        } else if (displayFormat === 'banner-only' && !imgBannerUrl) {
+            displayFormat = 'text-only';
+        } else if ((displayFormat === 'big-only' || displayFormat === 'big-with-description' || displayFormat === 'big-with-title-description-button') && !imgBigUrl) {
+            displayFormat = 'text-only';
+        }
+
+        html = `<div class="pro-unit-title">${title}</div>`;
+        switch(displayFormat) {
+            case 'text-only':
+                html += `
+                    <div class="pro-unit">
+                    <div class="pro-unit-description flex-one-row gap10">
+                        <div data-pro-link="${link}">${description}</div>
+                        <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a>
+                        </div>
+                    </div>
+                    </div>
+                `;
+                break;
+
+            case 'small-with-description':
+                html += `<div class="pro-unit flex-one-row">
+                    ${imgSmallUrl ? `<div class="pro-unit-small-image">
+                        <a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgSmallUrl)}" class="pro-unit-img" style="max-width: 130px; max-height: 100px;" alt="" /></a>
+                    </div>` : ''}
+                    <div data-pro-link="${link}" class="pro-unit-description">${description}</div>
+                </div>`;
+                break;
+
+            case 'banner-only':
+                html += `<div class="cell"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBannerUrl)}" class="pro-unit-img" style="max-width: 250px; max-height: 60px; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                break;
+
+            case 'big-only':
+                html += `<div class="cell"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                break;
+
+            case 'big-with-description':
+                html += `<div class="inner" style="padding-bottom: 0px;"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                html += `<div class="pro-unit-description flex-one-row gap10">
+                    <div data-pro-link="${link}">${description}</div>
+                    <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a></div></div>`;
+                break;
+
+            case 'big-with-title-description-button':
+                html += `<div class="inner" style="padding-bottom: 0px;"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                html += `<div class="pro-unit-description">
+                    <div style="text-align: center" data-pro-link="${link}">${description}</div>
+                    </div>`;
+                html += `<div class="pro-unit-cta-container"><a href="${link}" target="_blank" rel="noopener noreferrer" class="pro-unit-cta">${callToAction}</a></div>`;
+                break;
+
+            default:
+                html += `
+                    <div class="pro-unit-description flex-one-row gap10">
+                        <div data-pro-link="${link}">${description}</div>
+                        <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a></div>
+                    </div>
+                `;
+        }
+
+        html += `<div class="pro-unit-from flex-one-row gap10">
+        <div>${promotedBy}</div>
+        <div><a href="/pro/about" target="_blank" rel="noopener noreferrer" class="fade"><i class="fa fa-question-circle fade"></i> <span style="font-size: 12px; color: var(--color-fade)">PRO</span></a></div>
+        </div>`
+
+        return html;
+    }
+
+    // Load campaign from emitter
+    var emitterUrl = '/pro/emitter';
+    var proFormat = null;
+    if (proFormat) {
+        emitterUrl += '?format=' + encodeURIComponent(proFormat);
+    }
+    var proMemberId = null;
+    if (proMemberId) {
+        emitterUrl += (proFormat ? '&' : '?') + 'member_id=' + encodeURIComponent(proMemberId);
+    }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', emitterUrl, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                try {
+                    var campaign = JSON.parse(xhr.responseText);
+                    if (campaign && campaign.id) {
+                        var html = renderCampaign(campaign);
+                        var container = document.getElementById('pro-campaign-container');
+                        if (html) {
+                            container.innerHTML = html;
+                            bindCampaignLinks(container);
+                            container.style.display = '';
+                        } else {
+                            container.style.display = 'none';
+                        }
+                    } else {
+                        document.getElementById('pro-campaign-container').style.display = 'none';
+                    }
+                } catch (e) {
+                    document.getElementById('pro-campaign-container').style.display = 'none';
+                    console.log('Error parsing campaign data: ' + e.message);
+                }
+            } else {
+                document.getElementById('pro-campaign-container').style.display = 'none';
+                console.log('Error loading campaign: HTTP ' + xhr.status);
+            }
+        }
+    };
+
+    xhr.send();
+});
+</script>
+
+
+
+        
+        <div class="sep"></div>
+        <div class="box">
+            <div class="inner" id="node_sidebar">
+                <div class="sidebar_units">
+</div>
+<strong>The Go Programming Language</strong>
+<div class="sep5"></div>
+<span class="chevron">›</span> <a href="http://golang.org/" target="_blank">http://golang.org/</a>
+<div class="sep5"></div>
+<span class="chevron">›</span> <a href="http://play.golang.org/" target="_blank">Go Playground</a>
+<div class="sep10"></div>
+<strong>Go Projects</strong>
+<div class="sep5"></div>
+<span class="chevron">›</span> <a href="http://revel.github.io/" target="_blank">Revel Web Framework</a>
+<div class="sep5"></div>
+                
+            </div>
+            <div class="sidebar_compliance"><a href="/advertise" target="_blank">Advertisement</a></div>
+        </div>
+        
+    
+
+            </div>
+            <div id="Main">
+                <div class="sep20"></div>
+                
+<div class="box" style="border-bottom: 0px;">
+    
+    <div class="header"><div class="fr"><a href="/member/jlak"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=73&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></a></div>
+    <div class="flex-one-row gap10">
+        <div><a href="/">V2EX</a> <span class="chevron">&nbsp;›&nbsp;</span> <a href="/go/go">Go 编程语言</a></div>
+        
+    </div>
+    <div class="sep10"></div>
+    <h1>写 Go 真的好爽</h1>
+    <div id="topic_1070765_votes" class="votes">
+<a href="javascript:" onclick="upVoteTopic(1070765);" class="vote"><li class="fa fa-chevron-up"></li></a> &nbsp;<a href="javascript:" onclick="downVoteTopic(1070765);" class="vote"><li class="fa fa-chevron-down"></li></a></div> &nbsp; <small class="gray"><a href="/member/jlak">jlak</a> · <span title="2024-09-06 15:56:38 +08:00">Sep 6, 2024</span> via iPhone · 17344 views</small>
+    </div>
+    
+    
+    <div class="outdated">This topic created in 839 days ago, the information mentioned may be changed or developed.</div>
+    
+    
+    <div class="cell">
+        
+        <div class="topic_content"><div class="markdown_body">写 Go 一个月了，越写越爽，最近开始用上了 Ai 辅助后真倍爽<br />自己也没搞清楚为什么写 Go 就会特别爽<br />有可能是规范和提示，这点动态语言不太完善<br />（但是不知道为什么 TS 就不爱用）<br />即使给程序来个大改也比较轻松不容易出错<br />还有代码是真的容易看懂<br />自己写的也好别人写的也好从来没想过能这么容易懂</div></div>
+        
+    </div>
+    
+    
+    <div class="cell">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+    crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+    style="display:block; text-align:center;"
+    data-ad-layout="in-article"
+    data-ad-format="fluid"
+    data-ad-client="ca-pub-5060390720525238"
+    data-ad-slot="3793860149"></ins>
+<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+    </div>
+    
+    
+    
+</div>
+
+<!-- SOL tip topic -->
+
+
+<div class="sep20"></div>
+<div id="topic-replies">
+
+
+<div class="box reply-threads reply-threads-off">
+    <div class="cell"><div class="fr" style="margin: -3px -5px 0px 0px;"><a href="/tag/Go" class="tag"><li class="fa fa-tag"></li> Go</a><a href="/tag/爽" class="tag"><li class="fa fa-tag"></li> 爽</a><a href="/tag/AI" class="tag"><li class="fa fa-tag"></li> AI</a></div><span class="gray">98 replies &nbsp;<strong class="snow">•</strong> &nbsp;2024-11-12 11:08:01 +08:00</span>
+    </div>
+    
+
+    <div id="r_15224870" class="cell" data-reply-id="15224870">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/cd29/2a17/354479_normal.png?m=1713092890" class="avatar" border="0" align="default" alt="huangliu" data-uid="354479" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/huangliu" class="dark">huangliu</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 15:58:47 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">1</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">有可能是因为功能越多，写得越花哨，就越难懂</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224881" class="cell" data-reply-id="15224881">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/cf5e/dc8a/515742_normal.png?m=1709606295" class="avatar" border="0" align="default" alt="hedwi" data-uid="515742" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/hedwi" class="dark">hedwi</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:00:16 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">2</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 真的挺好 不知道很多喷 go 的人都用啥先进的语言</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224899" class="cell" data-reply-id="15224899">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/518c/1c96/686080_normal.png?m=1713800759" class="avatar" border="0" align="default" alt="povsister" data-uid="686080" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/povsister" class="dark">povsister</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:03:27 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">3</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">因为 go 最初设计就是，尽量抹平新手和老手之间的理解与认知 gap ，让一个团队里不同水平的工程师都可以互相合作。<br /><br />简单点说就是下限和上限差别很大。这点在框架开发上其实蛮牢的，你要么接受设计者的哲学，要么就自己另起炉灶。<br />这可能也是 go 在社区口碑两极分化的原因，喜好的人很喜好，不喜欢的人就是不喜欢。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224900" class="cell" data-reply-id="15224900">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/07c9/d6c7/439711_normal.png?m=1789631674" class="avatar" border="0" align="default" alt="QingXuJiaZhi" data-uid="439711" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/QingXuJiaZhi" class="dark">QingXuJiaZhi</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:03:41 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">4</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">心智负担低啊，一切都清清楚楚明明白白。<br /><br />缺点是罗嗦、不够简洁，但优点也很明显，全透明，感觉很轻。<br /><br />比如 Python 或 Java 里的类和对象，给人的感觉就很“重”，总感觉背着一大坨行李，也不透明，有时夹带魔法。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224927" class="cell" data-reply-id="15224927">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/6e65/e62a/685669_normal.png?m=1715832312" class="avatar" border="0" align="default" alt="thoo61871" data-uid="685669" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/thoo61871" class="dark">thoo61871</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:07:46 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />3</span></div>
+            <div class="flex-one-row gap10"><span class="no">5</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 是世界上最好的语言<br />我支持 go ，你们可以打我了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+    <div class="reply-ad"><div style="border-bottom: 1px solid var(--box-border-color);">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+        crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display: block; height: 72px;"
+     data-ad-format="fluid"
+     data-ad-layout-key="-hs-19-p-2z+is"
+     data-ad-client="ca-pub-5060390720525238"
+     data-ad-slot="1009394990"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div></div>
+    
+
+    <div id="r_15224930" class="cell" data-reply-id="15224930">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/c022/81e3/668681_normal.png?m=1737544355" class="avatar" border="0" align="default" alt="LieEar" data-uid="668681" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/LieEar" class="dark">LieEar</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:08:49 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />2</span></div>
+            <div class="flex-one-row gap10"><span class="no">6</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">我觉得最爽的是直接生成可执行文件，方便部署。docker 镜像也不到 50MB</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224938" class="cell" data-reply-id="15224938">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 16:09:54 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">7</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/cmdOptionKana">cmdOptionKana</a> 用上 AI 后啰嗦也不是缺点了，就一按 Tab 的功夫</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224947" class="cell" data-reply-id="15224947">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/a73c/2011/111424_normal.png?m=1740547387" class="avatar" border="0" align="default" alt="wentx" data-uid="111424" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/wentx" class="dark">wentx</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:11:16 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">8</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> #7 然后变成了 tab 工程师（狗头保命</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15224998" class="cell" data-reply-id="15224998">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/518c/1c96/686080_normal.png?m=1713800759" class="avatar" border="0" align="default" alt="povsister" data-uid="686080" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/povsister" class="dark">povsister</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:18:18 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">9</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> <br />老实说，写 go 也五六年了，除了业务代码 AI 有点用以外，大多数情况我体感是 AI 只能帮倒忙。<br />尤其在写一些很底层的部分时，由于变量名称省略较多，经常都是 1-2 个字母的变量名，然后 AI 给你写的代码光给它 debug 就要费劲很多，还容易看错。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225008" class="cell" data-reply-id="15225008">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/9d1d22d166f91f2e567191345bc6076d?s=48&d=retro" class="avatar" border="0" align="default" alt="flytsuki" data-uid="544221" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/flytsuki" class="dark">flytsuki</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:19:50 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />6</span></div>
+            <div class="flex-one-row gap10"><span class="no">10</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">写过 go,还是觉得 c#舒服</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225010" class="cell" data-reply-id="15225010">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/fd37e15e292183dbfe2052f41c06d10d?s=48&d=retro" class="avatar" border="0" align="default" alt="csys" data-uid="130057" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/csys" class="dark">csys</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:20:03 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />2</span></div>
+            <div class="flex-one-row gap10"><span class="no">11</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">我自己的观点，写 go 爽一个是因为并发模型，如果之前没用过这方面做的比较好的语言（比如 java ），就能体会到比较大的进步<br />另一个是 go 的多态实现，之前用的是传统 oo 语言，就会觉得很简单直接<br />最后是非常简洁，就比如 if 语句不带括号，还是非常舒服的，写 python 也挺爽的<br /><br />但是 go 也会有很不爽的时候，比如错误处理，比如缺少模式匹配，比如难用的泛型和 lambda ，比如只有 interfaces 而没有 traits<br /><br />另外 go 项目大了也是挺难看懂的，go 的一个风格特点是命名非常简单，项目大了以后，一些名字使用的地方和定义的地方就会隔得比较远，到时候满眼都是 ch, g, m ，就难懂了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225028" class="cell" data-reply-id="15225028">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/41ecaf675f9a963ac47aec132fd468a6?s=48&d=retro" class="avatar" border="0" align="default" alt="henix" data-uid="653377" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/henix" class="dark">henix</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:23:24 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">12</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">我也觉得，心智负担低到甚至可以用记事本一遍写出可以通过编译的代码</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225045" class="cell" data-reply-id="15225045">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 16:25:01 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">13</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/povsister">povsister</a> 那可能是因为你用的不是 cursor 吧，我用下来在补全方面非常精准，和其他补全有很大差距。<br />基本简单的东西都不需要自己写了，比如最基础的 err!=nil 再也不用手动写了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225046" class="cell" data-reply-id="15225046">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/15e6/93a1/544167_normal.png?m=1671781734" class="avatar" border="0" align="default" alt="liuliancao" data-uid="544167" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/liuliancao" class="dark">liuliancao</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:25:10 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">14</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">经常点来点去的 比较像自然语言 会好懂点</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225089" class="cell" data-reply-id="15225089">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3380/9f1c/616616_normal.png?m=1749720052" class="avatar" border="0" align="default" alt="body007" data-uid="616616" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/body007" class="dark">body007</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:31:39 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />6</span></div>
+            <div class="flex-one-row gap10"><span class="no">15</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">写 go ，有啥不懂直接点进去看源码，清清楚楚、明明白白。我写 python 时候那真是噩梦，标准库点进去只看到一个定义，想看参数用法只能找文档，还生怕用错了。被 *args 和 **kwargs 支配的恐惧，就像 go 写函数传参是 func test(arg map[string]any) 一样蛋疼。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225123" class="cell" data-reply-id="15225123">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 16:35:46 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">16</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/csys">csys</a> 我翻了自己几年前写的 Python oo 屎山直呼什么玩意看不懂<br />还好 Go 没 this ，self<br /><br />简短的变量名官方规范好像是用在局部变量<br />像 for 里临时变量里，适用范围小应该还算可以吧</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225130" class="cell" data-reply-id="15225130">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3715/22e9/212571_normal.png?m=1757058478" class="avatar" border="0" align="default" alt="edisonwong" data-uid="212571" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/edisonwong" class="dark">edisonwong</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:36:38 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">17</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">1. ai 敲 tab 出来的业务逻辑大多数不能用，排查费劲。  <br />2. go 如果加个 fea 能控制 goroutine 的生命周期就好了。我最近在写 python+django ，那报错信息云里雾里，好几行误导。python mysql client 还依赖底层文件。在一些老系统里装底层依赖真是要了老命；要 java 的话各种 o ，命名还贼长。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225134" class="cell" data-reply-id="15225134">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/dbd3/6c22/210254_normal.png?m=1715407255" class="avatar" border="0" align="default" alt="8355" data-uid="210254" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/8355" class="dark">8355</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 16:37:06 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">18</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">我的理解同一个逻辑需求大概率只有一种写法，不是很在意是否为最佳实践，其他语言在这方面包袱很重。<br />同时还有 Gofmt 自动格式化比较舒适，所有人的代码是一个格式，没有多余的无效引用和灰色的无用代码。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225155" class="cell" data-reply-id="15225155">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 16:38:39 +08:00">Sep 6, 2024 via iPhone</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">19</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/edisonwong">edisonwong</a> 业务逻辑肯定不能交给 tab ，我觉得他适合当作 snippets ，一个自动选择的，超大 snippets 集</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225383" class="cell" data-reply-id="15225383">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3e9f/06fd/469815_normal.png?m=1796394192" class="avatar" border="0" align="default" alt="vczyh" data-uid="469815" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/vczyh" class="dark">vczyh</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:10:50 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">20</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Build 后一个可执行文件可太爽了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+    <div class="reply-ad"><div style="border-bottom: 1px solid var(--box-border-color);">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+        crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display: block; height: 72px;"
+     data-ad-format="fluid"
+     data-ad-layout-key="-hs-19-p-2z+is"
+     data-ad-client="ca-pub-5060390720525238"
+     data-ad-slot="1009394990"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div></div>
+    
+
+    <div id="r_15225520" class="cell" data-reply-id="15225520">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/2def/a0c9/58056_normal.png?m=1751881489" class="avatar" border="0" align="default" alt="dododada" data-uid="58056" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/dododada" class="dark">dododada</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:31:54 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">21</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">一般的业务就是业务逻辑问题，复杂的业务如果不把架构图画好再下手，你就知道 ch 里面的消息飞来飞去有多痛苦了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225560" class="cell" data-reply-id="15225560">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ef4a/0595/707097_normal.png?m=1776959790" class="avatar" border="0" align="default" alt="YunFun" data-uid="707097" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/YunFun" class="dark">YunFun</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:36:54 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">22</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">终于看到讨论 Go 爽点的帖了。虽然无意于语言之争，但也搞不懂为啥老是喷的。<br />简洁高效，快速上手，丰富的标准库，保证下限的设计，部署 easy ，这些都是有利于工程化的…</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225566" class="cell" data-reply-id="15225566">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/static/img/avatar_normal.png" class="avatar" border="0" align="default" alt="ktqFDx9m2Bvfq3y4" data-uid="538559" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/ktqFDx9m2Bvfq3y4" class="dark">ktqFDx9m2Bvfq3y4</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:37:26 +08:00">Sep 6, 2024 via iPhone</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />5</span></div>
+            <div class="flex-one-row gap10"><span class="no">23</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/flytsuki">flytsuki</a> #10<br />我先入门的 C#，现在我基本上看不上其他语言了。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225579" class="cell" data-reply-id="15225579">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/8f2759b68b20ddbba243c0c9a162f3d4?s=48&d=retro" class="avatar" border="0" align="default" alt="bunny189" data-uid="352277" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/bunny189" class="dark">bunny189</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:40:09 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">24</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 是世界上最好的语言！！！</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225621" class="cell" data-reply-id="15225621">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/76d2c2c844d4bfb2b4fbec4d2151b02f?s=48&d=retro" class="avatar" border="0" align="default" alt="wsseo" data-uid="351577" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/wsseo" class="dark">wsseo</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 17:47:19 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">25</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">别说了。新出的仓颉也是一大箩筐。很烦杂，性能还没 go 好。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225747" class="cell" data-reply-id="15225747">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/0a0a/a8a5/539067_normal.png?m=1786428396" class="avatar" border="0" align="default" alt="zwzwzwzwzxt" data-uid="539067" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/zwzwzwzwzxt" class="dark">zwzwzwzwzxt</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 18:12:00 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">26</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">感觉不如 rust. 理解概念之后写起来也很爽。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225839" class="cell" data-reply-id="15225839">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/dbb265f9f43d4d836439ad96d76e2011?s=48&d=retro" class="avatar" border="0" align="default" alt="maladaxia" data-uid="611124" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/maladaxia" class="dark">maladaxia</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 18:35:46 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">27</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/povsister">povsister</a> 有人会不喜欢 go 吗? 除了没学过没用过的喷子</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225904" class="cell" data-reply-id="15225904">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/cd39e71a75728485cd05e707491558c4?s=48&d=retro" class="avatar" border="0" align="default" alt="latifrons" data-uid="344699" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/latifrons" class="dark">latifrons</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 19:06:10 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">28</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">写了几年 Go 之后你再让我回去写 Java 或者什么 SpringBoot ，我都不想写。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225922" class="cell" data-reply-id="15225922">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/30406fd1968dc51a99a723eb4d2bedc4?s=48&d=retro" class="avatar" border="0" align="default" alt="Philippa" data-uid="277176" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Philippa" class="dark">Philippa</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 19:10:28 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />3</span></div>
+            <div class="flex-one-row gap10"><span class="no">29</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Python 、PHP 等框架比如 Django 、Laraval 很多人都夸很好，其实这类框架非常抽象，而且很多状态在运行时改变，导致很难自定义，尤其是需要改它源码的时候。尤其是那种多重继承、getattr(self, '&lt;I am string&gt;') 这种满天飞，非常难以阅读，同时 IDE 分析也无能为力。当你使用它超出了它本身的功能范围，这类框架就是地狱。这个从我入行以来就非常厌恶 Django 这类框架，更别说 Laravel ，之前都是一直 Flask 为主。<br /><br />Go 不仅在于非常简单，而是它设计时刻意排除掉了一些可能被滥用的大坑（继承-&gt;组合，goroutine 解决并发，gofmt 避免风格之争，和 Python 一样做什么都一种方式等等），从而促进整体开发效率、可靠性很高。这也是被人攻击的点，但我觉得 feature 很足的主流语言很多，但 Go 是少有专门做减法的。虽然语言说不上设计优美，有些甚至丑陋，但功能上没有什么大的硬伤，导致开发体验良好。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225927" class="cell" data-reply-id="15225927">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/1421/149f/434602_normal.png?m=1702373761" class="avatar" border="0" align="default" alt="jiangzm" data-uid="434602" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jiangzm" class="dark">jiangzm</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 19:11:52 +08:00">Sep 6, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">30</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">难道写个代码还能高潮不成</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225931" class="cell" data-reply-id="15225931">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/528e/de5b/660495_normal.png?m=1766806844" class="avatar" border="0" align="default" alt="iShinku" data-uid="660495" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/iShinku" class="dark">iShinku</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 19:13:33 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">31</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 写了 5 年<br />前不久有些业务使用 python,一边写一边骂,代码追踪能追踪出几十个实现,写变量要跳转回去看看变量类型<br />go 的强关联虽然麻烦,但代码读起来真的是很方便,代码追踪也很准确 <br />最初 php 换为 go,用了几周才习惯,毕竟 php 弱关联真的想怎么写怎么写,go 的什么都要先定义类型,<br /><br />配合上 AI ,go 真的是 tab 工程师了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15225978" class="cell" data-reply-id="15225978">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/5e33/ffc9/646261_normal.png?m=1725678178" class="avatar" border="0" align="default" alt="k0r4dji" data-uid="646261" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/k0r4dji" class="dark">k0r4dji</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 19:40:51 +08:00">Sep 6, 2024 via Android</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />2</span></div>
+            <div class="flex-one-row gap10"><span class="no">32</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/Chad0000">Chad0000</a> c#的语法确实爽</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226025" class="cell" data-reply-id="15226025">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/9000/a5e7/398207_normal.png?m=1756976085" class="avatar" border="0" align="default" alt="VoiceEXONE" data-uid="398207" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/VoiceEXONE" class="dark">VoiceEXONE</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 20:12:33 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">33</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Go 应该不用过多考虑上下文吧？</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226037" class="cell" data-reply-id="15226037">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/6d12c606f4ec41400c00a0e946d1bd87?s=48&d=retro" class="avatar" border="0" align="default" alt="cokyhe" data-uid="121118" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/cokyhe" class="dark">cokyhe</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 20:19:01 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">34</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 强制统一了风格，没有那么多的语法糖，看别人代码感觉就是自己写的一样~~</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226042" class="cell" data-reply-id="15226042">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/c31bcf9f1085a2105a3824e90c219a9f?s=48&d=retro" class="avatar" border="0" align="default" alt="james122333" data-uid="392053" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/james122333" class="dark">james122333</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 20:22:56 +08:00">Sep 6, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">35</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 的痛点在于反射 然而你要偷懒非得用反射</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226111" class="cell" data-reply-id="15226111">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/8de4/8463/340069_normal.png?m=1754736082" class="avatar" border="0" align="default" alt="TheWalkingDead" data-uid="340069" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/TheWalkingDead" class="dark">TheWalkingDead</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 21:14:30 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">36</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/chen05">chen05</a> python 用上 typing 也挺好</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226120" class="cell" data-reply-id="15226120">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/a4b7/3b82/200123_normal.png?m=1735644881" class="avatar" border="0" align="default" alt="sagaxu" data-uid="200123" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/sagaxu" class="dark">sagaxu</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 21:19:20 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">37</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">丑陋的语法 + 高效的编译 + 紧凑的运行时</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226137" class="cell" data-reply-id="15226137">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/943b/33bb/265618_normal.png?m=1758071286" class="avatar" border="0" align="default" alt="zx9481" data-uid="265618" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/zx9481" class="dark">zx9481</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 21:31:07 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">38</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">请问 go 可以写客户端吗</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226151" class="cell" data-reply-id="15226151">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/c31bcf9f1085a2105a3824e90c219a9f?s=48&d=retro" class="avatar" border="0" align="default" alt="james122333" data-uid="392053" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/james122333" class="dark">james122333</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 21:38:12 +08:00">Sep 6, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">39</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/zx9481">zx9481</a> <br /><br />可以 你桌面端 web 端都可以写 但动态性必须得依靠反射</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226196" class="cell" data-reply-id="15226196">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 21:59:07 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">40</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/k0r4dji">k0r4dji</a> 不太了解 C#，但经常听他的好评<br />局外人请问 他的爽点是在哪里？<br />印象里需要额外安装 runtime 比较麻烦</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226249" class="cell" data-reply-id="15226249">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/7fd3/2e05/313174_normal.png?m=1710590092" class="avatar" border="0" align="default" alt="chaleaochexist" data-uid="313174" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/chaleaochexist" class="dark">chaleaochexist</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 22:38:07 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">41</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">原来是些啥语言的/</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226267" class="cell" data-reply-id="15226267">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/f39c/6352/167945_normal.png?m=1774601706" class="avatar" border="0" align="default" alt="jlkm2010" data-uid="167945" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlkm2010" class="dark">jlkm2010</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 22:45:42 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">42</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 最大的缺点就是语法太丑陋，其他方面都还不错</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226276" class="cell" data-reply-id="15226276">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3ae7/24e3/631769_normal.png?m=1779938498" class="avatar" border="0" align="default" alt="liuliuliuliu" data-uid="631769" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/liuliuliuliu" class="dark">liuliuliuliu</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 22:49:35 +08:00">Sep 6, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">43</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> 额外安装 runtime 是啥意思？不是所有语言都需要 runtime 吗？你是指部署时吗？ C#部署也可以打包成一个文件。<br />至于说爽点，太多了，一时不知道从哪说起，不过别人再怎么说都没用，还是要自己试一试</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226295" class="cell" data-reply-id="15226295">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/0b02/a004/423608_normal.png?m=1745474998" class="avatar" border="0" align="default" alt="hugepizza" data-uid="423608" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/hugepizza" class="dark">hugepizza</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 22:57:02 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">44</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">写了几年 go 写业务逻辑的时候语法糖少会显得很啰嗦<br />现在写 ts 了 还是感觉 ts 更适合出活儿 代码写起来更行云流水</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226344" class="cell" data-reply-id="15226344">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-06 23:23:58 +08:00">Sep 6, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">45</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/nikenidage1">nikenidage1</a> 比如 go 是内置 runtime ，编译好后丢哪里都是直接运行<br />C#<a target="_blank" href="http://好像需要安装.Net" rel="nofollow noopener">好像需要安装.Net</a> 或 mono 才能运行吧</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226388" class="cell" data-reply-id="15226388">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/faa0023bee4387558764dfb6745140e9?s=48&d=retro" class="avatar" border="0" align="default" alt="Bingchunmoli" data-uid="568441" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Bingchunmoli" class="dark">Bingchunmoli</a></strong><div class="badges"></div><span class="ago" title="2024-09-06 23:55:42 +08:00">Sep 6, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">46</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">爽的是生成文件比较小的二进制，不爽的是感觉像是在写 01 不了解生态，从 0 写如果找库比如 web 和 orm 主流的比如 gorm 感觉用着不是很舒服，感觉不如不用的感觉脱裤子放屁并没有帮助我解决快速开发反而需要因为了解框架导致不熟悉，  我觉得框架不如更进一步就像有些代码生成器一样做个插件，直接生成 crud 得了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226428" class="cell" data-reply-id="15226428">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3ae7/24e3/631769_normal.png?m=1779938498" class="avatar" border="0" align="default" alt="liuliuliuliu" data-uid="631769" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/liuliuliuliu" class="dark">liuliuliuliu</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 00:23:03 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">47</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> C# 也不需要了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226446" class="cell" data-reply-id="15226446">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/a204977c46e5f372d2ff8d4194f62b16?s=48&d=retro" class="avatar" border="0" align="default" alt="dcoder" data-uid="28237" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/dcoder" class="dark">dcoder</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 00:45:11 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">48</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">现在 Go 的错误处理方便了么? <br />还是得写满屏幕的 if err != nil 么? 主要就是这个难受</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226459" class="cell" data-reply-id="15226459">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 00:51:02 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">49</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/nikenidage1">nikenidage1</a> <br />是不是像打包 Python 那样把整个运行时和依赖完整塞进可执行文件<br /><a target="_blank" href="http://把整个.Net" rel="nofollow noopener">把整个.Net</a> 运行时塞进可执行文件内感觉还不如安装一下好。。。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226472" class="cell" data-reply-id="15226472">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:01:16 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">50</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/flytsuki">flytsuki</a> #10 <br />世另我。背景：unity 全栈。<br />写业务 c# 起飞，比 go 不知道高到哪去了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226473" class="cell" data-reply-id="15226473">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:02:37 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">51</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/Chad0000">Chad0000</a> #23 <br />先入门的 go ，后面逐渐用 c#。c# 确实强大，写业务比 go 强太多</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226478" class="cell" data-reply-id="15226478">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 01:03:59 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">52</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/dcoder">dcoder</a> 有 cursor 后现在方便了，err 不用再自己写，它根据项目函数自动精准生成合适的，去掉写时麻烦这个缺点后显式错误处理我觉得只有优点，对错误管理一目了然</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226481" class="cell" data-reply-id="15226481">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:08:17 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">53</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> #45 <br />这么说吧，你要是写自己的东西，go 确实很爽，云原生。<br />但是像我日常都是在公司写业务，工具链什么的又不需要我关心。写业务怎么快怎么来，光是 linq 这一点 c# 就强很多了。<br />另外 go 写前端我也折腾过，只能说停留在爱好者的圈子，上不了台面。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226484" class="cell" data-reply-id="15226484">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 01:10:18 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">54</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/p1gd0g">p1gd0g</a> 所以是强在他的标准库是吗？<br />Go 确实没什么特别优秀的 orm</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226485" class="cell" data-reply-id="15226485">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ecd0/fe9b/381624_normal.png?m=1768049191" class="avatar" border="0" align="default" alt="arloor" data-uid="381624" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/arloor" class="dark">arloor</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:12:36 +08:00">Sep 7, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">55</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">说说我，本来以 java 为生。<br />冲着内存占用低学了 golang ，写了点生产上的东西，<br />后面冲着无 gc 又转向了 Rust ，他现在是我最爱的语言。<br />今年跳槽，现在以 golang 为生了。我从不贬低我赖以谋生的语言，就像没人会砸自己的饭碗，除非蠢。我承认 golang 有很多独特的优点，但我也要说，golang 不是我认为的优秀的语言。<br />最后，作为一个多语言玩家，我不会对任何语言产生非此即彼的偏执偏激的评论。所以我很讨厌论坛里出现什么 java 味太浓的评论。<br />但是，就跟审美一样，我不会说服谁改变自己想法。您是对的，不要攻击我。<br />年纪大了，争论没有意义</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226488" class="cell" data-reply-id="15226488">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:14:23 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">56</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> #54 <br />已经不是 orm 能解决的问题，只能说是设计思想不同吧。<br />go 加泛型这件事都有很多大佬反对呢，但是对于我们这种 crud boy 来说，泛型还是挺有用的。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226491" class="cell" data-reply-id="15226491">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:15:32 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">57</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/dcoder">dcoder</a> #48 <br />想啥呢，毕竟是 errlang /doge<br />如果没有 err 就不是 go 了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226502" class="cell" data-reply-id="15226502">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 01:23:14 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">58</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/p1gd0g">p1gd0g</a> errlang 大大的好，希望不要引入 try catch<br />还好官方明确表态不会引入</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226507" class="cell" data-reply-id="15226507">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ac2e/cdfa/207689_normal.png?m=1760954852" class="avatar" border="0" align="default" alt="p1gd0g" data-uid="207689" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/p1gd0g" class="dark">p1gd0g</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 01:25:23 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">59</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> #58 <br />这点我同意，改了真就不伦不类了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226596" class="cell" data-reply-id="15226596">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/5cea/a3d7/417019_normal.png?m=1785310856" class="avatar" border="0" align="default" alt="GeminiPro" data-uid="417019" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/GeminiPro" class="dark">GeminiPro</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 07:54:45 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">60</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">毕竟 java 又臭又长</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226597" class="cell" data-reply-id="15226597">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3acd/5809/429891_normal.png?m=1716195208" class="avatar" border="0" align="default" alt="idragonet" data-uid="429891" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/idragonet" class="dark">idragonet</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 07:55:10 +08:00">Sep 7, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">61</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/p1gd0g">p1gd0g</a> #50 go 没用过，一路都是 C#，用过 DELPHI 和 PHP 语法没得和 C#比。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226681" class="cell" data-reply-id="15226681">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/abf0/0140/661302_normal.png?m=1758672931" class="avatar" border="0" align="default" alt="user1284" data-uid="661302" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/user1284" class="dark">user1284</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 09:04:06 +08:00">Sep 7, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />2</span></div>
+            <div class="flex-one-row gap10"><span class="no">62</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 的少即是多<br /><br />其实是<br /><br />语言 特性少了<br /><br />我们 编译器 开发工作量少了<br /><br />听取社区意见少了<br /><br />你写 go 的时候 工作量 多了<br /><br />运行时耗时 多了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226705" class="cell" data-reply-id="15226705">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/c9e5/c651/312505_normal.png?m=1721460904" class="avatar" border="0" align="default" alt="niubiman" data-uid="312505" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/niubiman" class="dark">niubiman</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 09:14:18 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">63</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> 准确的说目前大部分 c#应用是需要安装运行时的, 也可以把运行时打包进应用里面自包含运行. <a target="_blank" href="http://另外.net" rel="nofollow noopener">另外.net</a> 8 之后在发力 AOT, 也就是不需要运行时了, 目前还不够成熟, 只能跑一些简单的应用</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226749" class="cell" data-reply-id="15226749">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/c532ce725b10d767f990b74d8780eb9a?s=48&d=retro" class="avatar" border="0" align="default" alt="fffq" data-uid="657343" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/fffq" class="dark">fffq</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 09:37:43 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">64</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">php 是世界上最好的语言！谁赞成，谁反对</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226805" class="cell" data-reply-id="15226805">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/c9e5/c651/312505_normal.png?m=1721460904" class="avatar" border="0" align="default" alt="niubiman" data-uid="312505" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/niubiman" class="dark">niubiman</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 10:01:51 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">65</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/fffq">fffq</a> 没有人, 没有人, 没有人, 通过</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226819" class="cell" data-reply-id="15226819">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/34e3/99df/595818_normal.png?m=1718186819" class="avatar" border="0" align="default" alt="PaulSamuelson" data-uid="595818" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/PaulSamuelson" class="dark">PaulSamuelson</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 10:06:25 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">66</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">go 没有那么多语法糖，学习难度低。虽然啰嗦，代码量大，但是理解起来简单。<br />Python ，TS ，JS ，语法糖太多了，特别是那种，一行代码实现多行操作的那些功能、语法糖，看着这行代码我都要想半天，它到底在干嘛。<br />例如：一行代码，循环一个数组，对数组内的值做 xxx ，把结果在提取出来放到变量。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226826" class="cell" data-reply-id="15226826">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3c5f/0aa1/167579_normal.png?m=1769244110" class="avatar" border="0" align="default" alt="hefish" data-uid="167579" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/hefish" class="dark">hefish</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 10:07:23 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">67</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">会不会是两个屏幕，一个写 go ，另一个在放毛片？</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226857" class="cell" data-reply-id="15226857">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/6a5e/3590/637277_normal.png?m=1740359634" class="avatar" border="0" align="default" alt="bboring" data-uid="637277" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/bboring" class="dark">bboring</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 10:16:32 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">68</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/niubiman">niubiman</a> #65 为什么你这个有画面 <a target="_blank" href="https://i.imgur.com/XKj1Tkx.png" rel="nofollow noopener" target="_blank"><img src="https://i.imgur.com/XKj1Tkx.png" class="embedded_image" rel="noreferrer"></a></div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15226860" class="cell" data-reply-id="15226860">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/f76bfd13ec000af0db2765d861eaa7fb?s=48&d=retro" class="avatar" border="0" align="default" alt="onikage" data-uid="98809" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/onikage" class="dark">onikage</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 10:17:22 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">69</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">几年前刚刚学习的时候一个方法里面差不多一半都是 defer 。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227101" class="cell" data-reply-id="15227101">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/a296/b6c2/497905_normal.png?m=1760327488" class="avatar" border="0" align="default" alt="lesismal" data-uid="497905" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/lesismal" class="dark">lesismal</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 11:51:50 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">70</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">can't agree more</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227469" class="cell" data-reply-id="15227469">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3ce9/7c7e/62219_normal.png?m=1779702500" class="avatar" border="0" align="default" alt="huyiwei" data-uid="62219" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/huyiwei" class="dark">huyiwei</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 14:38:10 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">71</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/fffq">fffq</a> #64 赞成</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227635" class="cell" data-reply-id="15227635">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/c31bcf9f1085a2105a3824e90c219a9f?s=48&d=retro" class="avatar" border="0" align="default" alt="james122333" data-uid="392053" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/james122333" class="dark">james122333</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 15:58:36 +08:00">Sep 7, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">72</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/yb2313">yb2313</a> <br /><br />其实还好 如果你会用反射 但它的反射需要考虑该 type 是否为指标 这个做好其实还好 对代码掌控度变"多"了 被埋在地底的雷炸到变"少"了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227692" class="cell" data-reply-id="15227692">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/aad5eae2226f12ba4e68cf86168baedc?s=48&d=retro" class="avatar" border="0" align="default" alt="Vonrix" data-uid="633342" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Vonrix" class="dark">Vonrix</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 16:25:36 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">73</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/body007">body007</a> 深有同感</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227757" class="cell" data-reply-id="15227757">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/abf0/0140/661302_normal.png?m=1758672931" class="avatar" border="0" align="default" alt="user1284" data-uid="661302" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/user1284" class="dark">user1284</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 16:56:06 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">74</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/james122333">james122333</a> #72 为了避免反射使用泛型, 然后在泛型里面使用反射;使用反射的时候无法在编译时发现潜在的空指针问题, 那跟写 unsafe 有什么区别. 是因为我掌控变多了我才能这样写而不是这样写会让我掌控变多</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227806" class="cell" data-reply-id="15227806">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/d6c7/d64e/634178_normal.png?m=1704960981" class="avatar" border="0" align="default" alt="qweruiop" data-uid="634178" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/qweruiop" class="dark">qweruiop</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 17:24:20 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">75</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">学完了 rust ，golang ，java ，python ，node 不下 20 种吧。。。回顾了下，现在自己让最赚钱效率最高的还是 c++和 python 。。。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227829" class="cell" data-reply-id="15227829">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/6e03fdc3553b0bb88d300c3aabb3ed1d?s=48&d=retro" class="avatar" border="0" align="default" alt="sh3937" data-uid="548625" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/sh3937" class="dark">sh3937</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 17:36:36 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">76</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">请问用的啥 ide 啊</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227894" class="cell" data-reply-id="15227894">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 18:22:57 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">77</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/sh3937">sh3937</a> 之前用 vscode ，最近换成了 cursor</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15227900" class="cell" data-reply-id="15227900">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/c31bcf9f1085a2105a3824e90c219a9f?s=48&d=retro" class="avatar" border="0" align="default" alt="james122333" data-uid="392053" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/james122333" class="dark">james122333</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 18:29:59 +08:00">Sep 7, 2024 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">78</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/yb2313">yb2313</a> <br /><br />当然没办法发现 你要自己写好 这在哪个语言反射都一样 你要先用 Kind()判断它的类型 指针就是 reflect.Ptr 不是则是其它的 判断是否空用其它函数如 IsNil() 判断空值 IsZero() 没有一直用 unsafe 需求 我指的是因为有指标反射变的麻烦</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228003" class="cell" data-reply-id="15228003">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/ad11/5d27/123841_normal.png?m=1748350949" class="avatar" border="0" align="default" alt="gowk" data-uid="123841" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/gowk" class="dark">gowk</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 19:45:36 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">79</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">一开始学编程就是学的 C#，写过的语言里面 C# 是最舒服的，Java 也能写但是十分不爽，也可能是我菜<br />Go 也写过，也非常喜欢，但是写业务还是束手束脚的，没有 C# 爽</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228055" class="cell" data-reply-id="15228055">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/71d4/5261/215205_normal.png?m=1785026453" class="avatar" border="0" align="default" alt="dif" data-uid="215205" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/dif" class="dark">dif</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 20:19:40 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">80</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">我已经看到 go 、rust 、kotlin 了。然而都在说爽，没有一个说明白为啥爽。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228065" class="cell" data-reply-id="15228065">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/3ae7/24e3/631769_normal.png?m=1779938498" class="avatar" border="0" align="default" alt="liuliuliuliu" data-uid="631769" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/liuliuliuliu" class="dark">liuliuliuliu</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 20:24:31 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">81</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> 不是啊，aot 原生编译，不想要运行时......</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228089" class="cell" data-reply-id="15228089">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-07 20:39:51 +08:00">Sep 7, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">82</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/dif">dif</a> 别混为一谈，我可说了为什么 go 爽，规范和简单<br />跳转快查 bug 简单<br />之前写的 python ，js 这样的动态语言，一些参数类型的修改其他地方根本不会提示，所以换到 go 后就觉得很爽，修改一处另一处直接红<br />类型系统也（个人）感觉比 TS 好，这点说不清为什么，TS 类型不太会写，Go 简单明了<br />还因为不是面向对象少了很多心理负担<br /><br />还有我说用 AI 辅助强不是像其他贴那样直接把业务逻辑交给 AI ，让 AI 直接搞定整个函数<br />用过的人都清楚，复杂业务交给 Tab 模型简直可笑<br />我对 AI 辅助感到的爽是因为他解决了 Go 的“啰嗦”<br />Go 很简单，语法很明确，易懂<br />但同时这点造就了啰嗦<br />很多地方逻辑很少，就只是固定写法<br />AI 辅助很好解决这点，像是个超大 snippets 集<br />同时因为 Go 语言的简单，有需要 AI 解决方案的时候也能轻松理解逻辑，避免盲目使用 AI 给的函数埋下大雷<br /><br />对于那堆量产贴，刚开始一两还好，现在越来越多，还只写个标题毫无内容真心感觉恶心</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228158" class="cell" data-reply-id="15228158">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/2632/5336/11830_normal.png?m=1693721319" class="avatar" border="0" align="default" alt="shiweifu" data-uid="11830" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/shiweifu" class="dark">shiweifu</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 21:25:05 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">83</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> <br /><br />使用编译型语言相当于自带了一个简单的测试系统。<br /><br />因为有类型系统，配合各种 AI 助手后，生成的 CRUD 代码，比解释型语言体验好不少</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228230" class="cell" data-reply-id="15228230">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/cb169ec5fb7067873666b156b932b4c2?s=48&d=retro" class="avatar" border="0" align="default" alt="yangyangkej" data-uid="189857" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/yangyangkej" class="dark">yangyangkej</a></strong><div class="badges"></div><span class="ago" title="2024-09-07 22:19:13 +08:00">Sep 7, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">84</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">怎么突然间多了好多写 XX 好爽的帖子，哈哈。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228467" class="cell" data-reply-id="15228467">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/abf0/0140/661302_normal.png?m=1758672931" class="avatar" border="0" align="default" alt="user1284" data-uid="661302" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/user1284" class="dark">user1284</a></strong><div class="badges"></div><span class="ago" title="2024-09-08 02:08:36 +08:00">Sep 8, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">85</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/hedwi">hedwi</a> c# rust ts</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15228566" class="cell" data-reply-id="15228566">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/9725a1cac3ae6afbb94d76d3106a6f92?s=48&d=retro" class="avatar" border="0" align="default" alt="gux928" data-uid="122630" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/gux928" class="dark">gux928</a></strong><div class="badges"></div><span class="ago" title="2024-09-08 08:10:06 +08:00">Sep 8, 2024 via iPhone</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">86</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/LieEar">LieEar</a> 太对了，写点小玩意很方便。用别的还要安装环境。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15229152" class="cell" data-reply-id="15229152">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/e05f/47c0/358584_normal.png?m=1731737892" class="avatar" border="0" align="default" alt="pursuer" data-uid="358584" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/pursuer" class="dark">pursuer</a></strong><div class="badges"></div><span class="ago" title="2024-09-08 13:01:40 +08:00">Sep 8, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">87</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/jlak">jlak</a> Go 能写的类型约束 TS 都能写，TS 能写的 Go 不一定能，说“Go 类型系统比 TS 好”没道理的。当然你要说 Go 简单那确实简单，不过对我来说有 TS 的复杂度可以接受。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15229390" class="cell" data-reply-id="15229390">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/78f7/fae1/699853_normal.png?m=1720613564" class="avatar" border="0" align="default" alt="Tianli0" data-uid="699853" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Tianli0" class="dark">Tianli0</a></strong><div class="badges"></div><span class="ago" title="2024-09-08 15:01:47 +08:00">Sep 8, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">88</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">怎么感觉这么多写 XX 好爽的帖子</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15230026" class="cell" data-reply-id="15230026">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/d9e3890e411224ec8fc3b059fee2ffba?s=48&d=retro" class="avatar" border="0" align="default" alt="star574" data-uid="593836" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/star574" class="dark">star574</a></strong><div class="badges"></div><span class="ago" title="2024-09-08 21:12:52 +08:00">Sep 8, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">89</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">直接跨平台编译生成二进制，语法简单，生态也还可以，要是错误处理像 rust 一样就更好了</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15230125" class="cell" data-reply-id="15230125">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/af4396573c1aa9be96b20d2ff8b1907d?s=48&d=retro" class="avatar" border="0" align="default" alt="jlak" data-uid="296573" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/jlak" class="dark">jlak</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2024-09-08 21:48:47 +08:00">Sep 8, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">90</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/pursuer">pursuer</a> 也有可能正因为 Go 类型系统更简约让我更喜欢吧，之前主力 JS ，没怎么学就上手 TS 虽然好处是很多，但有些类型写的真的很累，开 strict 的时候很多错误根本看不懂为什么<br />同样没怎么学的 Go （基本只看了官方 tour of go ）就能写完整的项目，看懂别人的项目，类型也完全无压力</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15230660" class="cell" data-reply-id="15230660">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/d47d59254c2495c2b220b40eda73ed03?s=48&d=retro" class="avatar" border="0" align="default" alt="codefun666" data-uid="580214" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/codefun666" class="dark">codefun666</a></strong><div class="badges"></div><span class="ago" title="2024-09-09 08:28:32 +08:00">Sep 9, 2024</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">91</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">用 C 比较多，也用 C++。<br /><br />相比 Python ，Go 性能更高，开发效率比 C/C++快不少。C/C++对我也没啥难度，只是开发效率不高。 <br /><br />Rust 语法太恶心了，坚决不用；用 Rust 还不如用 C/C++。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15230997" class="cell" data-reply-id="15230997">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/57b94f7f153f3745286c0b8db7131786?s=48&d=retro" class="avatar" border="0" align="default" alt="layxy" data-uid="428568" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/layxy" class="dark">layxy</a></strong><div class="badges"></div><span class="ago" title="2024-09-09 09:27:38 +08:00">Sep 9, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">92</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">编译二进制文件小,启动快,语法简单,确实很爽,虽然也有槽点,但是让人感觉这个语言很轻量</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15232103" class="cell" data-reply-id="15232103">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/afe7/0644/18969_normal.png?m=1511516251" class="avatar" border="0" align="default" alt="wupher" data-uid="18969" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/wupher" class="dark">wupher</a></strong><div class="badges"></div><span class="ago" title="2024-09-09 11:17:22 +08:00">Sep 9, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">93</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Pros: <br /><br />- 编译，尤其是跨平台编译<br />- 没有坑爹的 DLL hell / Lib hell<br />- memory / performance<br />- simple<br />- go routine<br /><br />Cons:<br /><br />- error code / exception handle<br />- ORM / interfaces</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15232389" class="cell" data-reply-id="15232389">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/6695/2a0f/479146_normal.png?m=1713501349" class="avatar" border="0" align="default" alt="Subilan" data-uid="479146" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Subilan" class="dark">Subilan</a></strong><div class="badges"></div><span class="ago" title="2024-09-09 11:43:16 +08:00">Sep 9, 2024 via iPhone</span><span class="small fade flex-one-row gap5"><img src="/static/img/heart_20250818.png?v=c3415183a0b3e9ab1576251be69d7d6d" width="14" alt="❤️" />1</span></div>
+            <div class="flex-one-row gap10"><span class="no">94</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Go 的整体开发体验是好的，就是最初接触的时候总是能感到一种其设计者将他们认为好的哲学强加给开发者的感觉。但不算缺点。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15233449" class="cell" data-reply-id="15233449">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/f77e/f7d0/592687_normal.png?m=1749136339" class="avatar" border="0" align="default" alt="vx7298" data-uid="592687" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/vx7298" class="dark">vx7298</a></strong><div class="badges"></div><span class="ago" title="2024-09-09 14:36:33 +08:00">Sep 9, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">95</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">标题对抄啊，刚看到一个写 rust 爽的，😂，，</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15356257" class="cell" data-reply-id="15356257">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/17bf/2076/547688_normal.png?m=1755543712" class="avatar" border="0" align="default" alt="twig" data-uid="547688" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/twig" class="dark">twig</a></strong><div class="badges"></div><span class="ago" title="2024-10-10 01:51:29 +08:00">Oct 10, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">96</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/k0r4dji">k0r4dji</a> 写码快乐还有人发钱。比高潮快乐多了。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15356258" class="cell" data-reply-id="15356258">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/17bf/2076/547688_normal.png?m=1755543712" class="avatar" border="0" align="default" alt="twig" data-uid="547688" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/twig" class="dark">twig</a></strong><div class="badges"></div><span class="ago" title="2024-10-10 01:52:37 +08:00">Oct 10, 2024 via iPhone</span></div>
+            <div class="flex-one-row gap10"><span class="no">97</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/vx7298">vx7298</a> 爽归爽，编译不通过啊。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_15520789" class="cell" data-reply-id="15520789">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/d0931bf1b8a4d97c74cf16b4d486daaf?s=48&d=retro" class="avatar" border="0" align="default" alt="windcode" data-uid="210147" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/windcode" class="dark">windcode</a></strong><div class="badges"></div><span class="ago" title="2024-11-12 11:08:01 +08:00">Nov 12, 2024</span></div>
+            <div class="flex-one-row gap10"><span class="no">98</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">从 C++、Python 、Java 转到 Go ，感觉很爽，语法简单够用，没有华丽的辞藻，Less is more</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+    <div class="reply-ad"><div style="border-bottom: 1px solid var(--box-border-color);">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+        crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display: block; height: 72px;"
+     data-ad-format="fluid"
+     data-ad-layout-key="-hs-19-p-2z+is"
+     data-ad-client="ca-pub-5060390720525238"
+     data-ad-slot="1009394990"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div></div>
+    
+
+
+
+</div>
+<div class="sep20"></div>
+
+</div>
+
+
+
+
+
+            </div>
+            
+            
+        </div>
+        <div class="c"></div>
+        <div class="sep20"></div>
+    </div>
+    <div id="Bottom">
+        <div class="content">
+            <div class="inner">
+                <div class="sep10"></div>
+                    <div class="fr">
+                        <a href="https://www.digitalocean.com/?refcode=1b51f1a7651d" target="_blank"><div id="DigitalOcean"></div></a>
+                    </div>
+                    <strong><a href="/about" class="dark" target="_self">About</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/help" class="dark" target="_self">Help</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/pro/about" class="dark" target="_self">Advertise</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/help/api" class="dark" target="_self">API</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/faq" class="dark" target="_self">FAQ</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/privacy" class="dark" target="_self">Privacy</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/solana" class="dark" target="_self">Solana</a> &nbsp; <span class="snow">·</span> &nbsp; 4401 Online</strong> &nbsp; <span class="fade">Highest 6679</span> &nbsp; <span class="snow">·</span> &nbsp; <a href="/select/language" class="f11"><img src="/static/img/language.png?v=6a5cfa731dc71a3769f6daace6784739" width="16" align="absmiddle" id="ico-select-language" /> &nbsp; Select Language</a>
+                    <div class="sep20"></div>
+                    创意工作者们的社区
+                    <div class="sep5"></div>
+                    World is powered by solitude
+                    <div class="sep20"></div>
+                    <span class="small fade">VERSION: 3.9.8.5 · 18ms · <a href="/worldclock#utc">UTC 01:22</a> · <a href="/worldclock#pvg">PVG 09:22</a> · <a href="/worldclock#lax">LAX 17:22</a> · <a href="/worldclock#jfk">JFK 20:22</a><br />♥ Do have faith in what you're doing.</span>
+                <div class="sep10"></div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+
+    
+    <script src="/b/i/v2.375.2.1798161765.C0yVpjiPNBsgF1VCnIfQmg"></script>
+    
+
+    
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-11940834-2', 'v2ex.com');
+      ga('send', 'pageview');
+      
+
+ga('send', 'event', 'Node', 'topic', 'go');
+
+
+
+    </script>
+    
+
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        attachCodeCopyButtons({ alwaysVisible: false, copiedMessage: "Copied to clipboard" });
+        
+        setupThemeSwitches();
+        setupInlineVideos();
+    });
+    </script>
+<button class="scroll-top" data-scroll="up" type="button"><span>❯<span></button>
+</body>
+</html>
