@@ -31,9 +31,3 @@
   pre = "rss"
   url = "/index.xml"
   weight = 40
-
-[[footer]]
-  identifier = "x-twitter"
-  name = "X"
-  pre = "x-twitter"
-  url = "https://x.com/ferstar"
