@@ -1,3 +1,6 @@
 # Preserve the exact evidence bytes referenced by SHA256SUMS.
 static/downloads/rtx4090d-gpu-unlock/** -text
 static/downloads/tensor-unlock-moe/** -text
+
+# Preserve mixed line endings and byte counts from the Playground manifest.
+static/demos/trio-pith/fixtures/*.txt binary

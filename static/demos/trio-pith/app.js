@@ -200,7 +200,8 @@ async function fixture(page, button) {
   $("stats").textContent = "Loading " + page.label + "…";
   try {
     if (!cache.has(page.id)) {
-      const response = await fetch("./fixtures/" + page.id + ".html");
+      // Serve snapshots as plain text so the CDN doesn't rewrite their HTML.
+      const response = await fetch("./fixtures/" + page.id + ".txt");
       if (!response.ok) throw new Error("HTTP " + response.status);
       const bytes = await response.arrayBuffer();
       if (bytes.byteLength !== page.bytes) throw new Error("Incomplete HTML");
